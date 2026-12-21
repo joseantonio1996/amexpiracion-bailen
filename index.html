@@ -269,8 +269,8 @@ html.motion .uni-cruce{transform:translateY(-50%) translateX(calc((.5 - var(--p)
 .lista{list-style:none;margin-top:2rem;columns:2;column-gap:4rem}
 .lista li{break-inside:avoid;display:flex;align-items:baseline;gap:.9rem;padding:.62rem 0;border-bottom:1px solid rgba(154,146,130,.16)}
 .lista .num{font-family:var(--rotulo);font-size:.62rem;letter-spacing:.14em;color:var(--piedra2);min-width:2rem}
-.lista .tit{font-family:var(--serif);font-size:1.16rem;line-height:1.25}
-.lista .comp{margin-left:auto;text-align:right;color:var(--piedra);font-size:.86rem;max-width:46%}
+.lista .tit{font-family:var(--serif);font-size:1.16rem;line-height:1.25;min-width:0}
+.lista .comp{margin-left:auto;text-align:right;color:var(--piedra);font-size:.86rem;max-width:46%;min-width:0;overflow-wrap:break-word}
 .lista li[hidden]{display:none}
 .sin-resultados{display:none;padding:2.4rem 0;color:var(--marfil2);font-family:var(--serif);font-size:1.3rem;font-style:italic}
 .sin-resultados.visible{display:block}
@@ -1957,6 +1957,30 @@ body{overflow-anchor:none}
 .leyenda-propia .rombo{width:.5rem;height:.5rem}
 .leyenda-cuenta{margin-left:auto;color:var(--oro);letter-spacing:.3em}
 .filtros button[hidden],.leyenda-propia[hidden]{display:none}
+/* leyenda de propias + desplegable con todos los autores: los chips
+   son solo los compositores frecuentes, nadie queda fuera del filtro */
+.autores-fila{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 2rem;
+  margin:1.15rem 0 .85rem}
+.autores-fila .leyenda-propia{margin:0;flex:1 1 auto}
+.autor-select{position:relative;margin-left:auto;max-width:100%}
+.autor-select select{appearance:none;-webkit-appearance:none;max-width:100%;
+  background:rgba(23,20,16,.65);border:1px solid rgba(201,162,75,.45);
+  border-radius:999px;color:var(--marfil2);font-family:var(--rotulo);
+  font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;
+  min-height:44px;padding:.6rem 2.6rem .6rem 1.1rem;cursor:pointer;
+  transition:color .3s,border-color .3s,background .3s}
+.autor-select select:hover{color:var(--marfil);border-color:var(--oro)}
+.autor-select::after{content:"▾";position:absolute;right:1rem;top:50%;
+  transform:translateY(-50%);color:var(--oro2);pointer-events:none;font-size:.8rem}
+.autor-select.activo select{background:var(--rojo);border-color:var(--rojo);color:var(--marfil)}
+.autor-select.activo::after{color:var(--marfil)}
+.autor-select option{background:#171410;color:#f0e7d3;
+  font-family:var(--sans);letter-spacing:normal;text-transform:none}
+@media (max-width:900px){
+  .autores-fila{flex-direction:column;align-items:stretch;gap:.7rem}
+  .autor-select{margin-left:0}
+  .autor-select select{width:100%}
+}
 .buscador .lista{margin-top:0}
 .lista{position:relative}
 .lista-envoltura{position:relative}
@@ -2481,43 +2505,51 @@ body{overflow-anchor:none}
       <p class="cuenta" id="cuenta" aria-hidden="true"><b id="cuentaNum">70</b> <span id="cuentaPalabra">MARCHAS</span></p>
       <span class="solo-lector" id="cuentaSr" role="status">70 marchas</span>
     </div>
-    <div class="filtros" role="group" aria-label="Filtrar por compositor">
+    <div class="filtros" role="group" aria-label="Marchas propias y compositores frecuentes">
       <button type="button" data-filtro="" class="activo" aria-pressed="true">TODOS</button>
       <button type="button" data-filtro="__propia__" class="chip-propia" aria-pressed="false" aria-label="Solo las marchas propias, las que solo interpreta la agrupación"><span class="rombo" aria-hidden="true"></span>PROPIAS</button>
       <button type="button" data-filtro="mena hervas" aria-pressed="false">MENA HERVÁS</button>
       <button type="button" data-filtro="cebrero" aria-pressed="false">CEBRERO ARIAS</button>
       <button type="button" data-filtro="sanchez crespillo" aria-pressed="false">SÁNCHEZ CRESPILLO</button>
-      <button type="button" data-filtro="ignacio" aria-pressed="false">IGNACIO J. GARCÍA</button>
+      <button type="button" data-filtro="ignacio garcia perez" aria-pressed="false">IGNACIO GARCÍA PÉREZ</button>
       <button type="button" data-filtro="alejandro blanco" aria-pressed="false">ALEJANDRO BLANCO</button>
     </div>
     </div>
-    <p class="leyenda-propia"><span class="rombo" aria-hidden="true"></span><b>Propia</b>&nbsp;· composición que solo interpreta la Expiración <span class="leyenda-cuenta" id="leyendaCuenta">7 de 70</span></p>
+    <div class="autores-fila">
+      <p class="leyenda-propia"><span class="rombo" aria-hidden="true"></span><b>Propia</b>&nbsp;· composición que solo interpreta la Expiración <span class="leyenda-cuenta" id="leyendaCuenta">7 de 70</span></p>
+      <div class="autor-select">
+        <label class="solo-lector" for="autorSelect">Filtrar por autor</label>
+        <select id="autorSelect">
+          <option value="">Todos los autores</option>
+        </select>
+      </div>
+    </div>
     <div class="lista-envoltura" id="listaEnvoltura">
     <!-- REGLA PERMANENTE: el destacado dorado «PROPIA» se deriva solo del
          tag de cada marcha en data-tags (p. ej. data-tags="Propias", como
          viene de Glissandoo). No marcar filas a mano: si una marcha gana o
          pierde ese tag, destacado, sello, contador y filtro lo siguen solos. -->
     <ul class="lista" id="lista">
-        <li data-buscar="1980 - llegan los reyes javier cebrero"><span class="num">01</span><span class="tit">1980 - Llegan los Reyes</span><span class="comp">Javier Cebrero</span></li>
-        <li data-buscar="a jesus por maria javier cebrero arias"><span class="num">02</span><span class="tit">A Jesús por María</span><span class="comp">Javier Cebrero Arias</span></li>
+        <li data-buscar="1980 - llegan los reyes francisco javier cebrero arias"><span class="num">01</span><span class="tit">1980 - Llegan los Reyes</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
+        <li data-buscar="a jesus por maria francisco javier cebrero arias"><span class="num">02</span><span class="tit">A Jesús por María</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
         <li data-buscar="a la gloria miguel a. font"><span class="num">03</span><span class="tit">A la Gloria</span><span class="comp">Miguel A. Font</span></li>
         <li data-tags="Propias" data-buscar="a mis pequenos jose manuel sanchez molero"><span class="num">04</span><span class="tit">A mis Pequeños</span><span class="comp">José Manuel Sánchez Molero</span></li>
         <li data-buscar="al compas de la laguna miguel a. font y francisco carrasco"><span class="num">05</span><span class="tit">Al Compás de la Laguna</span><span class="comp">Miguel A. Font y Francisco Carrasco</span></li>
-        <li data-buscar="al rey de los reyes javier cebrero arias"><span class="num">06</span><span class="tit">Al Rey de los Reyes</span><span class="comp">Javier Cebrero Arias</span></li>
+        <li data-buscar="al rey de los reyes francisco javier cebrero arias"><span class="num">06</span><span class="tit">Al Rey de los Reyes</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
         <li data-buscar="alma de dios manuel rodriguez ruiz"><span class="num">07</span><span class="tit">Alma de Dios</span><span class="comp">Manuel Rodríguez Ruiz</span></li>
         <li data-buscar="bailen emilio cebrian"><span class="num">08</span><span class="tit">Bailén</span><span class="comp">Emilio Cebrián</span></li>
         <li data-buscar="beso y traicion jose manuel mena hervas"><span class="num">09</span><span class="tit">Beso y Traición</span><span class="comp">José Manuel Mena Hervás</span></li>
         <li data-buscar="bulerias en la plazuela rafael villen rincon"><span class="num">10</span><span class="tit">Bulerías en la Plazuela</span><span class="comp">Rafael Villén Rincón</span></li>
         <li data-buscar="cerca de ti lowell mason"><span class="num">11</span><span class="tit">Cerca de ti</span><span class="comp">Lowell Mason</span></li>
-        <li data-buscar="cinco llagas antonio velasco arr. raul delgado"><span class="num">12</span><span class="tit">Cinco Llagas</span><span class="comp">Antonio Velasco Arr. Raúl Delgado</span></li>
+        <li data-buscar="cinco llagas antonio velasco arr. raul delgado perera"><span class="num">12</span><span class="tit">Cinco Llagas</span><span class="comp">Antonio Velasco Arr. Raúl Delgado Perera</span></li>
         <li data-buscar="consuelo gitano antonio velasco"><span class="num">13</span><span class="tit">Consuelo Gitano</span><span class="comp">Antonio Velasco</span></li>
         <li data-buscar="contigo francisco javier cebrero arias"><span class="num">14</span><span class="tit">Contigo</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
         <li data-buscar="costaleros del amor alejandro moreno"><span class="num">15</span><span class="tit">Costaleros del Amor</span><span class="comp">Alejandro Moreno</span></li>
-        <li data-buscar="cristo de la salud y buen viaje amodeo ojeda"><span class="num">16</span><span class="tit">Cristo de la Salud y Buen Viaje</span><span class="comp">Amodeo Ojeda</span></li>
+        <li data-buscar="cristo de la salud y buen viaje antonio amodeo ojeda"><span class="num">16</span><span class="tit">Cristo de la Salud y Buen Viaje</span><span class="comp">Antonio Amodeo Ojeda</span></li>
         <li data-buscar="dios cautivo jose manuel sanchez crespillo"><span class="num">17</span><span class="tit">Dios Cautivo</span><span class="comp">José Manuel Sánchez Crespillo</span></li>
-        <li data-tags="Propias" data-buscar="el sinodo ignacio j. garcia"><span class="num">18</span><span class="tit">El Sínodo</span><span class="comp">Ignacio J. García</span></li>
-        <li data-tags="Propias" data-buscar="el triunfo de la fe ignacio j. garcia"><span class="num">19</span><span class="tit">El Triunfo de la Fe</span><span class="comp">Ignacio J. García</span></li>
-        <li data-buscar="en la cena del senor j.m. mena hervas"><span class="num">20</span><span class="tit">En la Cena del Señor</span><span class="comp">J.M. Mena Hervás</span></li>
+        <li data-tags="Propias" data-buscar="el sinodo ignacio garcia perez"><span class="num">18</span><span class="tit">El Sínodo</span><span class="comp">Ignacio García Pérez</span></li>
+        <li data-tags="Propias" data-buscar="el triunfo de la fe ignacio garcia perez"><span class="num">19</span><span class="tit">El Triunfo de la Fe</span><span class="comp">Ignacio García Pérez</span></li>
+        <li data-buscar="en la cena del senor jose manuel mena hervas"><span class="num">20</span><span class="tit">En la Cena del Señor</span><span class="comp">José Manuel Mena Hervás</span></li>
         <li data-buscar="en la gloria dios te salve jose maria sanchez martin"><span class="num">21</span><span class="tit">En la gloria Dios te Salve</span><span class="comp">José María Sánchez Martín</span></li>
         <li data-buscar="entrando en jerusalen jose manuel mena hervas"><span class="num">22</span><span class="tit">Entrando en Jerusalén</span><span class="comp">José Manuel Mena Hervás</span></li>
         <li data-buscar="eterna alianza luis fernandez ramos"><span class="num">23</span><span class="tit">Eterna Alianza</span><span class="comp">Luis Fernández Ramos</span></li>
@@ -2532,10 +2564,10 @@ body{overflow-anchor:none}
         <li data-buscar="la saeta j.m. serrat"><span class="num">32</span><span class="tit">La Saeta</span><span class="comp">J.M. Serrat</span></li>
         <li data-buscar="la salve mateo jose martin martin"><span class="num">33</span><span class="tit">La Salve</span><span class="comp">Mateo José Martín Martín</span></li>
         <li data-buscar="melodias de viernes santo manuel j. guerrero"><span class="num">34</span><span class="tit">Melodías de Viernes Santo</span><span class="comp">Manuel J. Guerrero</span></li>
-        <li data-buscar="mi senor de la oracion ignacio j. garcia"><span class="num">35</span><span class="tit">Mi Señor de la Oración</span><span class="comp">Ignacio J. García</span></li>
+        <li data-buscar="mi senor de la oracion ignacio garcia perez"><span class="num">35</span><span class="tit">Mi Señor de la Oración</span><span class="comp">Ignacio García Pérez</span></li>
         <li data-buscar="nazareno y gitano pascual gonzalez"><span class="num">36</span><span class="tit">Nazareno y Gitano</span><span class="comp">Pascual González</span></li>
         <li data-buscar="nuestro padre jesus de la victoria jose manuel mena hervas"><span class="num">37</span><span class="tit">Nuestro Padre Jesús de la Victoria</span><span class="comp">José Manuel Mena Hervás</span></li>
-        <li data-buscar="nuestro senor ignacio j. garcia"><span class="num">38</span><span class="tit">Nuestro Señor</span><span class="comp">Ignacio J. García</span></li>
+        <li data-buscar="nuestro senor ignacio garcia perez"><span class="num">38</span><span class="tit">Nuestro Señor</span><span class="comp">Ignacio García Pérez</span></li>
         <li data-buscar="oracion jose manuel mena hervas"><span class="num">39</span><span class="tit">Oración</span><span class="comp">José Manuel Mena Hervás</span></li>
         <li data-buscar="padre mio manuel j. guerrero"><span class="num">40</span><span class="tit">Padre Mío</span><span class="comp">Manuel J. Guerrero</span></li>
         <li data-buscar="patrem et filium juan carlos fernandez gutierrez y rafael garcia galan"><span class="num">41</span><span class="tit">Patrem et Filium</span><span class="comp">Juan Carlos Fernández Gutiérrez y Rafael García Galán</span></li>
@@ -2553,8 +2585,8 @@ body{overflow-anchor:none}
         <li data-buscar="rey de los angeles jose manuel sanchez crespillo"><span class="num">53</span><span class="tit">Rey de los Ángeles</span><span class="comp">José Manuel Sánchez Crespillo</span></li>
         <li data-buscar="rosario hnos jimenez cabeza hermanos jimenez-cabeza"><span class="num">54</span><span class="tit">Rosario</span><span class="comp">Hnos. Jiménez-Cabeza</span></li>
         <li data-buscar="salud de san bernardo manuel rodriguez ruiz"><span class="num">55</span><span class="tit">Salud de San Bernardo</span><span class="comp">Manuel Rodríguez Ruiz</span></li>
-        <li data-buscar="salud para los enfermos javier cebrero arias"><span class="num">56</span><span class="tit">Salud para los enfermos</span><span class="comp">Javier Cebrero Arias</span></li>
-        <li data-tags="Propias" data-buscar="sentencia en santa maria fco. javier cebrero arias"><span class="num">57</span><span class="tit">Sentencia en Santa María</span><span class="comp">Fco. Javier Cebrero Arias</span></li>
+        <li data-buscar="salud para los enfermos francisco javier cebrero arias"><span class="num">56</span><span class="tit">Salud para los enfermos</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
+        <li data-tags="Propias" data-buscar="sentencia en santa maria francisco javier cebrero arias"><span class="num">57</span><span class="tit">Sentencia en Santa María</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
         <li data-buscar="seres de luz anonimo"><span class="num">58</span><span class="tit">Seres de Luz</span><span class="comp">Anónimo</span></li>
         <li data-buscar="senor de san roman emilio munoz serna"><span class="num">59</span><span class="tit">Señor de San Román</span><span class="comp">Emilio Muñoz Serna</span></li>
         <li data-tags="Propias" data-buscar="tu divina mirada jose manuel sanchez crespillo"><span class="num">60</span><span class="tit">Tu Divina Mirada</span><span class="comp">José Manuel Sánchez Crespillo</span></li>
@@ -2567,11 +2599,11 @@ body{overflow-anchor:none}
         <li data-buscar="y dicto sentencia ignacio garcia perez"><span class="num">67</span><span class="tit">Y Dictó Sentencia</span><span class="comp">Ignacio García Pérez</span></li>
         <li data-buscar="¡crucificalo! cristobal lopez gandara"><span class="num">68</span><span class="tit">¡Crucifícalo!</span><span class="comp">Cristóbal López Gándara</span></li>
         <li data-buscar="¡oh! bendita estrella jose manuel mena hervas"><span class="num">69</span><span class="tit">¡Oh! Bendita Estrella</span><span class="comp">José Manuel Mena Hervás</span></li>
-        <li data-buscar="¡oh! pecador frederik van pallandt - antonio amodeo"><span class="num">70</span><span class="tit">¡Oh! Pecador</span><span class="comp">Frederik Van Pallandt - Antonio Amodeo</span></li>
+        <li data-buscar="¡oh! pecador frederik van pallandt - antonio amodeo ojeda"><span class="num">70</span><span class="tit">¡Oh! Pecador</span><span class="comp">Frederik Van Pallandt - Antonio Amodeo Ojeda</span></li>
       
     </ul>
     <div class="sin-resultados" id="sinResultados">
-      <p>Ninguna marcha coincide con esa búsqueda.</p>
+      <p>Ninguna marcha coincide con esa búsqueda y los filtros activos.</p>
       <button type="button" class="btn-fantasma" id="limpiarFiltros">LIMPIAR BÚSQUEDA Y FILTROS</button>
     </div>
     </div>
@@ -3071,7 +3103,19 @@ body{overflow-anchor:none}
   if(document.fonts&&document.fonts.ready)
     document.fonts.ready.then(function(){ window.dispatchEvent(new Event("resize")); });
   function clamp(v){ return Math.min(1,Math.max(0,v)); }
-  function normaliza(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+  /* Una sola normalización para consulta e índice: minúsculas, sin
+     acentos ni diéresis (ñ→n), sin puntuación y con los espacios
+     colapsados. Así «jose María Sánchez Martín», «JOSE  MARIA
+     SANCHEZ-MARTIN» y el índice de la fila hablan el mismo idioma. */
+  function normaliza(s){
+    return String(s||"").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g,"")
+      .replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+  }
+  function tokensDe(s){
+    var n=normaliza(s);
+    return n?n.split(" "):[];
+  }
 
 
   /* ---------- luz de cirio: pausa fuera de pantalla o en 2.º plano ---------- */
@@ -3221,14 +3265,151 @@ body{overflow-anchor:none}
       leyendaPropia=document.querySelector(".leyenda-propia");
   if(chipPropias) chipPropias.hidden=totalPropias===0;
   if(leyendaPropia) leyendaPropia.hidden=totalPropias===0;
+  /* ---------- índice de búsqueda y censo de autores ----------
+     El índice de cada fila se construye desde lo que se ve (título
+     y compositor) más data-buscar, todo con la misma normalización
+     que la consulta: ningún autor visible puede quedar fuera de la
+     búsqueda. Las variantes confirmadas de un mismo autor se
+     unifican en buscar, filtrar, censo y contadores, y las filas
+     muestran el nombre canónico: Francisco Javier Cebrero Arias
+     (Javier Cebrero / Javier Cebrero Arias / Fco. Javier Cebrero
+     Arias, 6 marchas), José Manuel Mena Hervás (J.M. Mena Hervás,
+     7), Ignacio García Pérez (Ignacio J. García, 5), Antonio
+     Amodeo Ojeda (Amodeo Ojeda / Antonio Amodeo, 2, con Frederik
+     Van Pallandt como coautor donde consta) y Raúl Delgado
+     Perera —nunca Perea— también como
+     arreglista, sin convertirlo en autor principal donde solo
+     arregla. Manuel Rodríguez Ruiz y Antonio Velasco ya constan
+     con su acento correcto; la búsqueda ignora acentos en ambos
+     sentidos. El desplegable «Todos los autores» se puebla desde
+     las propias filas —también coautores, y los arreglistas con
+     su rol—, ordenado alfabéticamente y con su número de
+     marchas; los chips quedan como atajo a los frecuentes. */
+  function aliasDe(compNorm){
+    var extra=[];
+    if(compNorm.indexOf("mena hervas")!==-1)
+      extra.push("jose manuel mena hervas j m jm");
+    if(compNorm.indexOf("cebrero")!==-1)
+      extra.push("francisco javier cebrero arias fco javier cebrero");
+    if(compNorm.indexOf("raul delgado")!==-1)
+      extra.push("raul delgado perera raul delgado perea");
+    if(compNorm.indexOf("hnos jimenez cabeza")!==-1)
+      extra.push("hermanos jimenez cabeza");
+    if(compNorm.indexOf("j m serrat")!==-1)
+      extra.push("jm serrat joan manuel serrat");
+    /* Confirmado por Jose: Ignacio J. García (y la errata
+       «Ignació») es Ignacio García Pérez, y Amodeo Ojeda es
+       Antonio Amodeo Ojeda; cualquier variante encuentra todas
+       sus marchas. */
+    if(compNorm.indexOf("ignacio garcia perez")!==-1)
+      extra.push("ignacio j garcia");
+    if(compNorm.indexOf("amodeo")!==-1)
+      extra.push("amodeo ojeda antonio amodeo");
+    /* nombres completos tal como constan en los carteles de la sala */
+    if(compNorm.indexOf("manuel j guerrero")!==-1)
+      extra.push("manuel jesus guerrero marin");
+    if(compNorm.indexOf("rafael garcia galan")!==-1)
+      extra.push("rafael maria garcia galan");
+    return extra.join(" ");
+  }
+  var AUTOR_CANONICO={
+    "j m mena hervas":["jose-manuel-mena-hervas","José Manuel Mena Hervás"],
+    "jose manuel mena hervas":["jose-manuel-mena-hervas","José Manuel Mena Hervás"],
+    "javier cebrero":["javier-cebrero-arias","Francisco Javier Cebrero Arias"],
+    "javier cebrero arias":["javier-cebrero-arias","Francisco Javier Cebrero Arias"],
+    "francisco javier cebrero arias":["javier-cebrero-arias","Francisco Javier Cebrero Arias"],
+    "fco javier cebrero arias":["javier-cebrero-arias","Francisco Javier Cebrero Arias"],
+    "raul delgado":["raul-delgado-perera","Raúl Delgado Perera"],
+    "raul delgado perera":["raul-delgado-perera","Raúl Delgado Perera"],
+    "ignacio j garcia":["ignacio-garcia-perez","Ignacio García Pérez"],
+    "ignacio garcia perez":["ignacio-garcia-perez","Ignacio García Pérez"],
+    "amodeo ojeda":["antonio-amodeo-ojeda","Antonio Amodeo Ojeda"],
+    "antonio amodeo":["antonio-amodeo-ojeda","Antonio Amodeo Ojeda"],
+    "antonio amodeo ojeda":["antonio-amodeo-ojeda","Antonio Amodeo Ojeda"]
+  };
+  /* Autor y arreglista son roles distintos: tras «Arr.» nadie se
+     convierte en autor principal de esa marcha. */
+  function autoresDe(compTexto){
+    var entradas=[];
+    compTexto.split("·").forEach(function(parte){
+      parte=parte.trim()
+        .replace(/^armonización de /i,"")
+        .replace(/^revisión y orquestación de /i,"")
+        .replace(/\s*\(\d{4}\)\s*$/,"");
+      parte.split(/\s+Arr\.\s+/).forEach(function(segmento,indice){
+        var rol=indice===0?"autor":"arreglista";
+        segmento.split(/\s+y\s+|\s+-\s+/).forEach(function(nombre){
+          nombre=nombre.trim();
+          if(nombre) entradas.push({nombre:nombre,rol:rol});
+        });
+      });
+    });
+    return entradas;
+  }
+  var autoresMap={};
+  filas.forEach(function(li){
+    var tit=li.querySelector(".tit"), comp=li.querySelector(".comp");
+    var compTexto=comp?comp.textContent:"";
+    li._indice=normaliza(
+      (tit?tit.textContent:"")+" "+compTexto+" "+
+      (li.dataset.buscar||"")+" "+aliasDe(normaliza(compTexto))+
+      (li._esPropia?" propia propias":""));
+    li._palabras=li._indice.split(" ");
+    li._compacto=li._indice.replace(/ /g,"");
+    li._autores={};
+    autoresDe(compTexto).forEach(function(entrada){
+      var claveNorm=normaliza(entrada.nombre),
+          canon=AUTOR_CANONICO[claveNorm];
+      var clave=(canon?canon[0]:claveNorm.replace(/ /g,"-"))+
+        (entrada.rol==="arreglista"?"--arreglista":"");
+      if(li._autores[clave]) return;
+      li._autores[clave]=true;
+      if(!autoresMap[clave])
+        autoresMap[clave]={clave:clave,cuenta:0,
+          nombre:(canon?canon[1]:entrada.nombre)+
+            (entrada.rol==="arreglista"?" (arreglista)":"")};
+      autoresMap[clave].cuenta++;
+    });
+  });
+  var autorSelect=document.getElementById("autorSelect"), filtroAutor="";
+  if(autorSelect){
+    Object.keys(autoresMap).map(function(k){ return autoresMap[k]; })
+      .sort(function(a,b){
+        return normaliza(a.nombre).localeCompare(normaliza(b.nombre),"es");
+      })
+      .forEach(function(autor){
+        var op=document.createElement("option");
+        op.value=autor.clave;
+        op.textContent=autor.nombre+" · "+autor.cuenta;
+        autorSelect.appendChild(op);
+      });
+  }
   var cuentaActual=filas.length, animCuenta=null, animAltura=null,
       clones=[], timerFoco=null;
   var CURVA_FLIP="cubic-bezier(.22,.75,.25,1)";
-  function coincide(li,texto){
-    if(texto&&li.dataset.buscar.indexOf(texto)===-1) return false;
+  /* Búsqueda por tokens en orden libre: cada palabra de la consulta
+     debe aparecer como subcadena en título+autor, así «sanchez
+     martin», «martin jose» y «jose maria sanchez martin» encuentran
+     la misma marcha, y un título parcial también. La versión sin
+     espacios del índice cubre consultas pegadas («sanchezmartin»,
+     «jm mena»). Una inicial suelta («j») solo coincide como palabra
+     entera, para no arrastrar cualquier título con esa letra. */
+  function tokenCoincide(li,token){
+    if(token.length===1) return li._palabras.indexOf(token)!==-1;
+    return li._indice.indexOf(token)!==-1||
+           li._compacto.indexOf(token)!==-1;
+  }
+  function coincide(li,tokens){
+    var i;
+    for(i=0;i<tokens.length;i++)
+      if(!tokenCoincide(li,tokens[i])) return false;
+    if(filtroAutor&&!li._autores[filtroAutor]) return false;
     if(!filtroActivo) return true;
     if(filtroActivo==="__propia__") return !!li._esPropia;
-    return li.dataset.buscar.indexOf(filtroActivo)!==-1;
+    var tokensFiltro=tokensDe(filtroActivo);
+    for(i=0;i<tokensFiltro.length;i++)
+      if(!tokenCoincide(li,tokensFiltro[i])) return false;
+    return true;
   }
   function limpiaClones(){
     clones.forEach(function(c){ if(c.parentNode) c.parentNode.removeChild(c); });
@@ -3259,7 +3440,7 @@ body{overflow-anchor:none}
   }
   function cerca(rect,vh){ return rect.bottom>-60&&rect.top<vh+60; }
   function aplicaBusqueda(modo){
-    var texto=normaliza(q.value.trim()), visibles=0;
+    var tokens=tokensDe(q.value), visibles=0;
     var tecleo=modo==="tecleo";
     var animar=!reducido&&modo!=="instantaneo"&&!!lista.animate;
     var vh=window.innerHeight;
@@ -3283,7 +3464,7 @@ body{overflow-anchor:none}
       envoltura.classList.add("filtrando");
     }
     filas.forEach(function(fila){
-      var ok=coincide(fila,texto);
+      var ok=coincide(fila,tokens);
       fila.hidden=!ok;
       if(ok) visibles++;
     });
@@ -3375,10 +3556,26 @@ body{overflow-anchor:none}
     timerFoco=setTimeout(function(){
       window.dispatchEvent(new Event("resize")); },durAltura+80);
   }
+  /* Estado de filtros: texto libre + chip (TODOS / PROPIAS /
+     compositor frecuente) + autor del desplegable. PROPIAS se
+     combina con el autor elegido y con el texto; un chip de
+     compositor y el desplegable se sustituyen entre sí, y TODOS
+     lo limpia todo. */
+  function pintaChips(){
+    chips.forEach(function(c){
+      var on=(c.dataset.filtro||"")===filtroActivo&&
+             !(filtroAutor&&!filtroActivo);
+      c.classList.toggle("activo",on);
+      c.setAttribute("aria-pressed",on?"true":"false");
+    });
+    if(autorSelect){
+      autorSelect.value=filtroAutor;
+      autorSelect.parentNode.classList.toggle("activo",!!filtroAutor);
+    }
+  }
   function limpiaTodo(){
-    q.value=""; filtroActivo="";
-    chips.forEach(function(c){ c.classList.toggle("activo",!c.dataset.filtro);
-      c.setAttribute("aria-pressed",!c.dataset.filtro?"true":"false"); });
+    q.value=""; filtroActivo=""; filtroAutor="";
+    pintaChips();
     aplicaBusqueda("suave");
   }
   q.addEventListener("input",function(){ aplicaBusqueda("tecleo"); });
@@ -3387,17 +3584,25 @@ body{overflow-anchor:none}
   document.getElementById("limpiarFiltros").addEventListener("click",function(){ limpiaTodo(); q.focus(); });
   chips.forEach(function(c){
     c.addEventListener("click",function(){
-      filtroActivo=c.dataset.filtro||"";
-      chips.forEach(function(o){ var on=o===c; o.classList.toggle("activo",on);
-        o.setAttribute("aria-pressed",on?"true":"false"); });
+      var nuevo=c.dataset.filtro||"";
+      if(nuevo===""){ filtroActivo=""; filtroAutor=""; }
+      else if(nuevo==="__propia__"){ filtroActivo=nuevo; }
+      else { filtroActivo=nuevo; filtroAutor=""; }
+      pintaChips();
       aplicaBusqueda("suave");
     });
   });
+  if(autorSelect) autorSelect.addEventListener("change",function(){
+    filtroAutor=autorSelect.value;
+    if(filtroAutor&&filtroActivo&&filtroActivo!=="__propia__")
+      filtroActivo="";
+    pintaChips();
+    aplicaBusqueda("suave");
+  });
   document.querySelectorAll("[data-ver-marcha]").forEach(function(btn){
     btn.addEventListener("click",function(){
-      filtroActivo="";
-      chips.forEach(function(c){ var on=!c.dataset.filtro; c.classList.toggle("activo",on);
-        c.setAttribute("aria-pressed",on?"true":"false"); });
+      filtroActivo=""; filtroAutor="";
+      pintaChips();
       q.value=btn.dataset.verMarcha;
       aplicaBusqueda("suave");
       var fila=filas.filter(function(li){ return !li.hidden; })[0];
