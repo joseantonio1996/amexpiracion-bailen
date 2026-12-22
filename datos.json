@@ -1,0 +1,666 @@
+{
+ "actualizado": "2026-12-22T10:14:52Z",
+ "actuaciones": [
+  {
+   "titulo": "Cabalgata de Reyes",
+   "inicio": "2027-01-05T18:00:00+00:00",
+   "fin": "2027-01-05T20:00:00+00:00",
+   "lugar": "Paseo de las Palmeras, Bailén"
+  },
+  {
+   "titulo": "Concierto Benéfico San José Obrero",
+   "inicio": "2027-01-24T12:00:00+00:00",
+   "fin": "2027-01-24T13:00:00+00:00",
+   "lugar": "Parroquia de San José Obrero"
+  },
+  {
+   "titulo": "Certamen Jódar",
+   "inicio": "2027-02-20T11:00:00+00:00",
+   "fin": "2027-02-20T16:00:00+00:00",
+   "lugar": "Jódar"
+  },
+  {
+   "titulo": "Certamen Linares-Baeza",
+   "inicio": "2027-03-07T13:00:00+00:00",
+   "fin": "2027-03-07T14:00:00+00:00",
+   "lugar": "Estación Linares-Baeza"
+  },
+  {
+   "titulo": "Así Reza Bailén",
+   "inicio": "2027-03-12T19:00:00+00:00",
+   "fin": "2027-03-12T21:00:00+00:00",
+   "lugar": "Casa de la Cultura de Bailén, Calle Héroes de Bailén, Bailén"
+  }
+ ],
+ "composiciones": [
+  {
+   "titulo": "1980 - Llegan los Reyes",
+   "autor": "Francisco Javier Cebrero Arias",
+   "etiquetas": [
+    "Ordinaria",
+    "JavierCebrero"
+   ]
+  },
+  {
+   "titulo": "A Jesús por María",
+   "autor": "Francisco Javier Cebrero Arias",
+   "etiquetas": [
+    "Virgen de los Reyes",
+    "repertorio.ss",
+    "JavierCebrero"
+   ]
+  },
+  {
+   "titulo": "A la Gloria",
+   "autor": "Miguel A. Font",
+   "etiquetas": [
+    "repertorio.ss",
+    "Miguel A. Font",
+    "Virgen de los Reyes"
+   ]
+  },
+  {
+   "titulo": "A mis Pequeños",
+   "autor": "José Manuel Sánchez Molero",
+   "etiquetas": [
+    "repertorio.ss",
+    "Ordinario",
+    "Molero",
+    "Propia"
+   ]
+  },
+  {
+   "titulo": "Al Compás de la Laguna",
+   "autor": "Miguel A. Font y Francisco Carrasco",
+   "etiquetas": [
+    "repertorio.ss",
+    "Virgen de los Reyes",
+    "Miguel A. Font",
+    "Francisco Carrasco"
+   ]
+  },
+  {
+   "titulo": "Al Rey de los Reyes",
+   "autor": "Francisco Javier Cebrero Arias",
+   "etiquetas": [
+    "repertorio.ss",
+    "JavierCebrero",
+    "Virgen de los Reyes"
+   ]
+  },
+  {
+   "titulo": "Alma de Dios",
+   "autor": "Manuel Rodriguez Ruiz",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "Bailén",
+   "autor": "Emilio Cebrián",
+   "etiquetas": [
+    "emiliocebrian",
+    "Ordinaria"
+   ]
+  },
+  {
+   "titulo": "Beso y Traición",
+   "autor": "José Manuel Mena Hervás",
+   "etiquetas": [
+    "DespojadoJaén",
+    "repertorio.ss",
+    "Jose Manuel Mena Hervás"
+   ]
+  },
+  {
+   "titulo": "Bulerías en la Plazuela",
+   "autor": "Rafael Villén Rincón",
+   "etiquetas": [
+    "amlasentencia",
+    "Rafael Villén Rincón"
+   ]
+  },
+  {
+   "titulo": "Cerca de ti",
+   "autor": "",
+   "etiquetas": [
+    "repertorio.ss",
+    "Clásico"
+   ]
+  },
+  {
+   "titulo": "Cinco Llagas",
+   "autor": "Antonio Velasco Arr. Raúl Delgado",
+   "etiquetas": [
+    "repertorio.ss",
+    "RaulDelgado",
+    "Clásico"
+   ]
+  },
+  {
+   "titulo": "Consuelo Gitano",
+   "autor": "Antonio Velásco",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss",
+    "Antonio Velasco"
+   ]
+  },
+  {
+   "titulo": "Contigo",
+   "autor": "Francisco Javier Cebrero Arias",
+   "etiquetas": [
+    "repertorio.ss",
+    "nueva",
+    "Cebrero",
+    "Virgen de los Reyes"
+   ]
+  },
+  {
+   "titulo": "Costaleros del Amor",
+   "autor": "Alejandro Moreno",
+   "etiquetas": [
+    "repertorio.ss",
+    "DespojadoJaén",
+    "Alejandro Moreno"
+   ]
+  },
+  {
+   "titulo": "Cristo de la Salud y Buen Viaje",
+   "autor": "Antonio Amodeo Ojeda",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "Dios Cautivo",
+   "autor": "José Manuel Sánchez Crespillo",
+   "etiquetas": [
+    "repertorio.ss",
+    "nueva",
+    "Santa María Magdalena de Arahal",
+    "Crespillo"
+   ]
+  },
+  {
+   "titulo": "El Sínodo",
+   "autor": "Ignacio García Pérez",
+   "etiquetas": [
+    "repertorio.ss",
+    "propias",
+    "IgnacioGarcia"
+   ]
+  },
+  {
+   "titulo": "El Triunfo de la Fe",
+   "autor": "Ignacio García Pérez",
+   "etiquetas": [
+    "propias",
+    "IgnacioGarcia",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "En la Cena del Señor",
+   "autor": "José Manuel Mena Hervás",
+   "etiquetas": [
+    "repertorio.ss",
+    "J.M. Mena",
+    "Redención de Córdoba"
+   ]
+  },
+  {
+   "titulo": "En la gloria Dios te Salve",
+   "autor": "José María Sánchez Martín",
+   "etiquetas": [
+    "DespojadoJaén",
+    "repertorio.ss",
+    "Jose María Sanchez Martín"
+   ]
+  },
+  {
+   "titulo": "Entrando en Jerusalén",
+   "autor": "José Manuel Mena Hervás",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss",
+    "Jose Manuel Mena Hervás"
+   ]
+  },
+  {
+   "titulo": "Eterna Alianza",
+   "autor": "Luis Fernández Ramos",
+   "etiquetas": [
+    "DespojadoJaén",
+    "repertorio.ss",
+    "L.F.Ramos"
+   ]
+  },
+  {
+   "titulo": "Himno Nacional",
+   "autor": "Viva España",
+   "etiquetas": [
+    "Himno",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "INRI",
+   "autor": "José Manuel Sánchez Molero",
+   "etiquetas": [
+    "Propia",
+    "repertorio.ss",
+    "molero"
+   ]
+  },
+  {
+   "titulo": "Jesús Despojado",
+   "autor": "Gualberto García",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "Jesús en Jerusalén",
+   "autor": "David Alvarez Barroso",
+   "etiquetas": [
+    "DespojadoJaén",
+    "repertorio.ss",
+    "D.A. Barroso"
+   ]
+  },
+  {
+   "titulo": "La Devoción de un Pueblo",
+   "autor": "José Manuel Sánchez Crespillo",
+   "etiquetas": [
+    "Crespillo",
+    "SS27",
+    "nueva",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "La Esencia de un Barrio",
+   "autor": "Sergio Larrinaga Soler",
+   "etiquetas": [
+    "repertorio.ss",
+    "LagrimasSanFernando",
+    "Larry"
+   ]
+  },
+  {
+   "titulo": "La Esperanza de María",
+   "autor": "Alejandro Blanco",
+   "etiquetas": [
+    "Virgen de los Reyes",
+    "Alejandro Blanco",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "La Oración en el Huerto",
+   "autor": "Agripino Lozano Perea",
+   "etiquetas": [
+    "Agripino Lozano Perea",
+    "repertorio.ss",
+    "Clásico"
+   ]
+  },
+  {
+   "titulo": "La Saeta",
+   "autor": "J.M. Serrat",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss",
+    "DespojadoJaén"
+   ]
+  },
+  {
+   "titulo": "La Salve",
+   "autor": "Mateo José Martín Martín",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "Melodías de Viernes Santo",
+   "autor": "Manuel J. Guerrero",
+   "etiquetas": [
+    "repertorio.ss",
+    "amlasentencia",
+    "Manuel J. Guerrero"
+   ]
+  },
+  {
+   "titulo": "Mi Señor de la Oración",
+   "autor": "Ignacio García Pérez",
+   "etiquetas": [
+    "repertorio.ss",
+    "Santa María Magdalena de Arahal",
+    "IgnacioGarcia"
+   ]
+  },
+  {
+   "titulo": "Nazareno y Gitano",
+   "autor": "Pascual Gonzalez",
+   "etiquetas": [
+    "Clásico",
+    "Pascual Gonzalez"
+   ]
+  },
+  {
+   "titulo": "Nuestro Padre Jesús de la Victoria",
+   "autor": "José Manuel Mena Hervás",
+   "etiquetas": [
+    "Clásico",
+    "Encarnación de San Benito",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "Nuestro Señor",
+   "autor": "Ignacio García Pérez",
+   "etiquetas": [
+    "Santa María Magdalena de Arahal",
+    "repertorio.ss",
+    "IgnacioGarcia"
+   ]
+  },
+  {
+   "titulo": "Oración",
+   "autor": "José Manuel Mena Hervás",
+   "etiquetas": [
+    "Clásico",
+    "Jose Manuel Mena Hervás",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "Padre Mío",
+   "autor": "Manuel J. Guerrero",
+   "etiquetas": [
+    "Manuel J. Guerrero",
+    "repertorio.ss",
+    "2026"
+   ]
+  },
+  {
+   "titulo": "Patrem et Filium",
+   "autor": "Juan Carlos Fernández Gutiérrez y Rafael García Galán",
+   "etiquetas": [
+    "repertorio.ss",
+    "nueva",
+    "Sentencia de Jerez",
+    "2027"
+   ]
+  },
+  {
+   "titulo": "Perdona a tu pueblo",
+   "autor": "Bernardo Velado Graña y Antonio Alcalde Fernández",
+   "etiquetas": [
+    "Clásico"
+   ]
+  },
+  {
+   "titulo": "Pescador de Hombres",
+   "autor": "Cesáreo Gabárain Azurmendi",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss",
+    "C.Gabarain"
+   ]
+  },
+  {
+   "titulo": "Por los Siglos de los Siglos",
+   "autor": "Alejandro Blanco",
+   "etiquetas": [
+    "repertorio.ss",
+    "Alejandro Blanco"
+   ]
+  },
+  {
+   "titulo": "Prendimiento de Jesús",
+   "autor": "Alejandro Cubero Romero",
+   "etiquetas": [
+    "Alejandro Cubero Romero",
+    "Clásico",
+    "DespojadoJaén",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "Presentado a Sevilla",
+   "autor": "Antonio José López Escalante",
+   "etiquetas": [
+    "Clásico",
+    "EncarnaciónSevilla",
+    "A.J.LopezEscalante",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "Protégenos Señor",
+   "autor": "Raul Delgado Perea",
+   "etiquetas": [
+    "repertorio.ss",
+    "RaulDelgado",
+    "Propia"
+   ]
+  },
+  {
+   "titulo": "Redención",
+   "autor": "Emilio Muñoz Serna",
+   "etiquetas": [
+    "repertorio.ss",
+    "EmilioMuñoz",
+    "Redención de Sevilla"
+   ]
+  },
+  {
+   "titulo": "Redención, Pasión y Amargura",
+   "autor": "José Manuel Mena Hervás",
+   "etiquetas": [
+    "Pasión de Linares",
+    "Clásico",
+    "repertorio.ss",
+    "Jose Manuel Mena Hervás"
+   ]
+  },
+  {
+   "titulo": "Reina de Reyes",
+   "autor": "Alejandro Blanco",
+   "etiquetas": [
+    "Virgen de los Reyes",
+    "repertorio.ss",
+    "Alejandro Blanco"
+   ]
+  },
+  {
+   "titulo": "Reo de Muerte",
+   "autor": "Nicolas Barbero Rivas",
+   "etiquetas": [
+    "Pasión de Linares",
+    "Nicolas Barbero Rivas",
+    "Clásico",
+    "repertorio.ss"
+   ]
+  },
+  {
+   "titulo": "Resucitó",
+   "autor": "Francisco José Gómez Argüello Wirtz",
+   "etiquetas": [
+    "Despojado",
+    "repertorio.ss",
+    "Francisco José Gómez Argüello Wirtz"
+   ]
+  },
+  {
+   "titulo": "Rey de los Ángeles",
+   "autor": "José Manuel Sánchez Crespillo",
+   "etiquetas": [
+    "Crespillo",
+    "repertorio.ss",
+    "nueva"
+   ]
+  },
+  {
+   "titulo": "Rosario",
+   "autor": "Jonathan & Christian Jiménez",
+   "etiquetas": [
+    "Jonathan & Christian Jiménez",
+    "repertorio.ss",
+    "Nueva",
+    "ss27",
+    "Redención de Sevilla"
+   ]
+  },
+  {
+   "titulo": "Salud de San Bernardo",
+   "autor": "Manuel Rodríguez Ruiz",
+   "etiquetas": [
+    "repertorio.ss",
+    "Clásico",
+    "Manuel Rodriguez Ruiz",
+    "Redención"
+   ]
+  },
+  {
+   "titulo": "Salud para los enfermos",
+   "autor": "Francisco Javier Cebrero Arias",
+   "etiquetas": [
+    "Virgen de los Reyes",
+    "repertorio.ss",
+    "JavierCebrero"
+   ]
+  },
+  {
+   "titulo": "Sentencia en Santa María",
+   "autor": "Francisco Javier Cebrero Arias",
+   "etiquetas": [
+    "Propia",
+    "repertorio.ss",
+    "Cebrero"
+   ]
+  },
+  {
+   "titulo": "Seres de Luz",
+   "autor": "Anónimo",
+   "etiquetas": [
+    "repertorio.ss",
+    "Redención de Sevilla",
+    "anónimo"
+   ]
+  },
+  {
+   "titulo": "Señor de San Román",
+   "autor": "Emilio Muñoz Serna",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss",
+    "Redencion",
+    "EmilioMuñozSerna"
+   ]
+  },
+  {
+   "titulo": "Tu Divina Mirada",
+   "autor": "José Manuel Sánchez Crespillo",
+   "etiquetas": [
+    "Crespillo",
+    "repertorio.ss",
+    "Propia"
+   ]
+  },
+  {
+   "titulo": "Virgen de Araceli",
+   "autor": "Juan López Caballero",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss",
+    "Juan Lopez Caballero"
+   ]
+  },
+  {
+   "titulo": "Virgen de la Estrella",
+   "autor": "Antonio José Mejías López Arr. Raúl Delgado Perera",
+   "etiquetas": [
+    "Clásico",
+    "RaulDelgado"
+   ]
+  },
+  {
+   "titulo": "Virgen de la Hiniesta",
+   "autor": "Antonio Gallego Dianez",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss",
+    "AntonioGallegoDianez"
+   ]
+  },
+  {
+   "titulo": "Virgen de las Angustias",
+   "autor": "Manuel Rodríguez Ruiz",
+   "etiquetas": [
+    "repertorio.ss",
+    "Clásico"
+   ]
+  },
+  {
+   "titulo": "Volver",
+   "autor": "Alejandro Blanco",
+   "etiquetas": [
+    "Alejandro Blanco",
+    "repertorio.ss",
+    "Virgen de los Reyes"
+   ]
+  },
+  {
+   "titulo": "Volver a Verte",
+   "autor": "Raúl Delgado Perera",
+   "etiquetas": [
+    "RaulDelgado",
+    "repertorio.ss",
+    "DespojadoJaén"
+   ]
+  },
+  {
+   "titulo": "Y Dictó Sentencia",
+   "autor": "Ignacio García Pérez",
+   "etiquetas": [
+    "ArroquiaMartinez",
+    "repertorio.ss",
+    "IgnacioGarcia"
+   ]
+  },
+  {
+   "titulo": "¡Crucifícalo!",
+   "autor": "Cristóbal López Gándara",
+   "etiquetas": [
+    "EncarnaciónSevilla",
+    "2026",
+    "nueva"
+   ]
+  },
+  {
+   "titulo": "¡Oh! Bendita Estrella",
+   "autor": "José Manuel Mena Hervás",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss",
+    "Jose Manuel Mena Hervás",
+    "Redención de Sevilla"
+   ]
+  },
+  {
+   "titulo": "¡Oh! Pecador",
+   "autor": "Frederik Van Pallandt - Antonio Amodeo",
+   "etiquetas": [
+    "Clásico",
+    "repertorio.ss"
+   ]
+  }
+ ]
+}

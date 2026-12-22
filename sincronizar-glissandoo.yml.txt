@@ -1,0 +1,30 @@
+name: Sincronizar agenda y repertorio
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sincronizar-glissandoo
+  cancel-in-progress: false
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar datos.json desde Glissandoo
+        env:
+          GLISSANDOO_API_KEY: ${{ secrets.GLISSANDOO_API_KEY }}
+        run: python3 herramientas/sincronizar_glissandoo.py
+      - name: Publicar si hay cambios
+        run: |
+          if git diff --quiet -- datos.json; then
+            echo "Sin cambios"
+          else
+            git config user.name "Sincronización automática"
+            git config user.email "actions@github.com"
+            git add datos.json
+            git commit -m "Agenda y repertorio actualizados"
+            git push
+          fi
