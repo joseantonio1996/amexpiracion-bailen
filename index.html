@@ -3214,7 +3214,11 @@ body{overflow-anchor:none}
       sin=document.getElementById("sinResultados"),
       limpiar=document.getElementById("limpiar"),
       chips=Array.prototype.slice.call(document.querySelectorAll(".filtros button"));
-  var filas=Array.prototype.slice.call(lista.children), filtroActivo="";
+  var filas=[], filtroActivo="";
+  /* ganchos para re-renderizar agenda y repertorio con los datos
+     descargados al abrir la página, sin perder el foco
+     cinematográfico ni las transiciones del buscador */
+  var registraFoco=null, desregistraFoco=null, actosVivos=null;
   /* REGLA PERMANENTE — tag «Propias»: el destacado dorado, el sello
      «PROPIA», el contador y el filtro PROPIAS se derivan solo del tag
      de cada marcha en data-tags (como viene de Glissandoo), nunca de
@@ -3228,46 +3232,6 @@ body{overflow-anchor:none}
       return t==="propia"||t==="propias";
     });
   }
-  var totalPropias=0;
-  filas.forEach(function(li){
-    var propia=tieneTagPropias(li);
-    li._esPropia=propia;
-    li.classList.toggle("propia",propia);
-    var tit=li.querySelector(".tit"),
-        sello=tit?tit.querySelector(".sello-propia"):null;
-    if(propia){
-      totalPropias++;
-      if(tit&&!sello){
-        sello=document.createElement("span");
-        sello.className="sello-propia";
-        sello.innerHTML='<i aria-hidden="true"></i>PROPIA';
-        tit.appendChild(document.createTextNode(" "));
-        tit.appendChild(sello);
-      }
-      if(li.dataset.buscar.indexOf("propia")===-1)
-        li.dataset.buscar+=" propia propias";
-    }else if(sello){
-      sello.parentNode.removeChild(sello);
-    }
-  });
-  var leyendaCuenta=document.getElementById("leyendaCuenta");
-  if(leyendaCuenta)
-    leyendaCuenta.textContent=totalPropias+" de "+filas.length;
-  var propiasTexto=document.getElementById("propiasTexto");
-  if(propiasTexto){
-    var palabras=["ninguna","una","dos","tres","cuatro","cinco","seis",
-      "siete","ocho","nueve","diez","once","doce","trece","catorce",
-      "quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
-    var nPropias=palabras[totalPropias]||String(totalPropias);
-    propiasTexto.innerHTML=totalPropias===1
-      ? nPropias+" es <strong>propia</strong>"
-      : nPropias+" son <strong>propias</strong>";
-  }
-  /* sin ninguna propia, ni chip ni leyenda tienen sentido */
-  var chipPropias=document.querySelector(".filtros .chip-propia"),
-      leyendaPropia=document.querySelector(".leyenda-propia");
-  if(chipPropias) chipPropias.hidden=totalPropias===0;
-  if(leyendaPropia) leyendaPropia.hidden=totalPropias===0;
   /* ---------- índice de búsqueda y censo de autores ----------
      El índice de cada fila se construye desde lo que se ve (título
      y compositor) más data-buscar, todo con la misma normalización
@@ -3349,7 +3313,79 @@ body{overflow-anchor:none}
     });
     return entradas;
   }
-  var autoresMap={};
+  /* Nombre visible canónico: si el listado descargado trae una
+     variante confirmada (Javier Cebrero, Ignacio J. García,
+     Amodeo Ojeda…), la fila muestra el nombre completo de siempre,
+     también entre coautores y tras «Arr.». */
+  function autorVisible(texto){
+    return String(texto||"").split(/(·|\s+Arr\.\s+|\s+y\s+|\s+-\s+)/)
+      .map(function(parte,i){
+        if(i%2===1) return parte;
+        var limpio=parte.trim(), prefijo="", sufijo="";
+        var m=limpio.match(/^(armonización de |revisión y orquestación de )(.*)$/i);
+        var base=m?m[2]:limpio;
+        if(m) prefijo=m[1];
+        var m2=base.match(/^(.*?)(\s*\(\d{4}\))$/);
+        if(m2){ base=m2[1]; sufijo=m2[2]; }
+        var norm=normaliza(base);
+        if(norm==="raul delgado perea")
+          return prefijo+"Raúl Delgado Perera"+sufijo;
+        if(norm==="hnos jimenez cabeza"||norm==="hermanos jimenez cabeza")
+          return prefijo+"Hnos. Jiménez-Cabeza"+sufijo;
+        var canon=AUTOR_CANONICO[norm];
+        return canon?prefijo+canon[1]+sufijo:parte;
+      }).join("");
+  }
+  var autorSelect=document.getElementById("autorSelect"), filtroAutor="";
+  /* Prepara las filas que haya en el listado: sello PROPIA desde
+     data-tags, índice de búsqueda, censo de autores, desplegable y
+     contadores. Se ejecuta al abrir con el listado estático y otra
+     vez si llega el listado descargado, conservando búsqueda,
+     filtro y autor elegidos. */
+  var totalPropias=0, autoresMap={};
+  function preparaFilas(){
+  filas=Array.prototype.slice.call(lista.children);
+  totalPropias=0;
+  filas.forEach(function(li){
+    var propia=tieneTagPropias(li);
+    li._esPropia=propia;
+    li.classList.toggle("propia",propia);
+    var tit=li.querySelector(".tit"),
+        sello=tit?tit.querySelector(".sello-propia"):null;
+    if(propia){
+      totalPropias++;
+      if(tit&&!sello){
+        sello=document.createElement("span");
+        sello.className="sello-propia";
+        sello.innerHTML='<i aria-hidden="true"></i>PROPIA';
+        tit.appendChild(document.createTextNode(" "));
+        tit.appendChild(sello);
+      }
+      if(li.dataset.buscar.indexOf("propia")===-1)
+        li.dataset.buscar+=" propia propias";
+    }else if(sello){
+      sello.parentNode.removeChild(sello);
+    }
+  });
+  var leyendaCuenta=document.getElementById("leyendaCuenta");
+  if(leyendaCuenta)
+    leyendaCuenta.textContent=totalPropias+" de "+filas.length;
+  var propiasTexto=document.getElementById("propiasTexto");
+  if(propiasTexto){
+    var palabras=["ninguna","una","dos","tres","cuatro","cinco","seis",
+      "siete","ocho","nueve","diez","once","doce","trece","catorce",
+      "quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
+    var nPropias=palabras[totalPropias]||String(totalPropias);
+    propiasTexto.innerHTML=totalPropias===1
+      ? nPropias+" es <strong>propia</strong>"
+      : nPropias+" son <strong>propias</strong>";
+  }
+  /* sin ninguna propia, ni chip ni leyenda tienen sentido */
+  var chipPropias=document.querySelector(".filtros .chip-propia"),
+      leyendaPropia=document.querySelector(".leyenda-propia");
+  if(chipPropias) chipPropias.hidden=totalPropias===0;
+  if(leyendaPropia) leyendaPropia.hidden=totalPropias===0;
+  autoresMap={};
   filas.forEach(function(li){
     var tit=li.querySelector(".tit"), comp=li.querySelector(".comp");
     var compTexto=comp?comp.textContent:"";
@@ -3374,8 +3410,9 @@ body{overflow-anchor:none}
       autoresMap[clave].cuenta++;
     });
   });
-  var autorSelect=document.getElementById("autorSelect"), filtroAutor="";
   if(autorSelect){
+    var autorPrevio=filtroAutor;
+    while(autorSelect.options.length>1) autorSelect.remove(1);
     Object.keys(autoresMap).map(function(k){ return autoresMap[k]; })
       .sort(function(a,b){
         return normaliza(a.nombre).localeCompare(normaliza(b.nombre),"es");
@@ -3386,9 +3423,17 @@ body{overflow-anchor:none}
         op.textContent=autor.nombre+" · "+autor.cuenta;
         autorSelect.appendChild(op);
       });
+    filtroAutor=autorPrevio&&autoresMap[autorPrevio]?autorPrevio:"";
+    autorSelect.value=filtroAutor;
   }
-  var cuentaActual=filas.length, animCuenta=null, animAltura=null,
+  cuentaActual=filas.length;
+  cuentaNum.textContent=filas.length;
+  cuentaPalabra.textContent=filas.length===1?"MARCHA":"MARCHAS";
+  cuentaSr.textContent=filas.length+(filas.length===1?" marcha":" marchas");
+  }
+  var cuentaActual=0, animCuenta=null, animAltura=null,
       clones=[], timerFoco=null;
+  preparaFilas();
   var CURVA_FLIP="cubic-bezier(.22,.75,.25,1)";
   /* Búsqueda por tokens en orden libre: cada palabra de la consulta
      debe aparecer como subcadena en título+autor, así «sanchez
@@ -3634,32 +3679,245 @@ body{overflow-anchor:none}
     {titulo:"Así reza Bailén — A. M. Expiración de Bailén",inicio:"20270312T200000",fin:"20270312T220000",lugar:"Casa de la Cultura de Bailén, Calle Héroes de Bailén, Bailén"}
   ];
   function escIcs(s){ return s.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,"); }
-  document.querySelectorAll("[data-cal]").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      var a=ACTOS[parseInt(btn.dataset.cal,10)]; if(!a) return;
-      var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//A.M. Expiracion de Bailen//Agenda//ES",
-        "BEGIN:VEVENT","UID:expiracion-"+a.inicio+"@amexpiracionbailen",
-        "DTSTAMP:"+a.inicio,"DTSTART:"+a.inicio,"DTEND:"+a.fin,
-        "SUMMARY:"+escIcs(a.titulo),"LOCATION:"+escIcs(a.lugar),
-        "DESCRIPTION:"+escIcs("Actuación de la Agrupación Musical Santísimo Cristo de la Expiración de Bailén."),
-        "END:VEVENT","END:VCALENDAR"].join("\r\n");
-      var url=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
-      var enlace=document.createElement("a");
-      enlace.href=url; enlace.download="expiracion-bailen-"+a.inicio.slice(0,8)+".ics";
-      document.body.appendChild(enlace); enlace.click(); enlace.remove();
-      setTimeout(function(){ URL.revokeObjectURL(url); },4000);
-      var original=btn.innerHTML;
-      btn.innerHTML="✓ AÑADIDO";
-      setTimeout(function(){ btn.innerHTML=original; },2600);
-    });
+  /* delegación: los botones de calendario re-renderizados con los
+     datos descargados funcionan sin volver a enlazarlos */
+  document.addEventListener("click",function(e){
+    var btn=e.target&&e.target.closest?e.target.closest("[data-cal]"):null;
+    if(!btn) return;
+    var a=ACTOS[parseInt(btn.dataset.cal,10)]; if(!a) return;
+    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//A.M. Expiracion de Bailen//Agenda//ES",
+      "BEGIN:VEVENT","UID:expiracion-"+a.inicio+"@amexpiracionbailen",
+      "DTSTAMP:"+(a.sello||a.inicio),"DTSTART:"+a.inicio,"DTEND:"+a.fin,
+      "SUMMARY:"+escIcs(a.titulo),"LOCATION:"+escIcs(a.lugar),
+      "DESCRIPTION:"+escIcs("Actuación de la Agrupación Musical Santísimo Cristo de la Expiración de Bailén."),
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    var url=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
+    var enlace=document.createElement("a");
+    enlace.href=url;
+    enlace.download="expiracion-bailen-"+(a.archivo||a.inicio.slice(0,8))+".ics";
+    document.body.appendChild(enlace); enlace.click(); enlace.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+    var original=btn.innerHTML;
+    btn.innerHTML="✓ AÑADIDO";
+    setTimeout(function(){ btn.innerHTML=original; },2600);
   });
   var cuentaAtras=document.getElementById("cuentaAtras");
-  if(cuentaAtras){
-    var objetivo=new Date(2027,0,5,19,0,0), ahora=new Date();
-    var dias=Math.ceil((objetivo-ahora)/86400000);
+  function pintaCuentaAtras(objetivo){
+    if(!cuentaAtras) return;
+    var dias=Math.ceil((objetivo-new Date())/86400000);
     cuentaAtras.textContent = dias>1 ? "FALTAN "+dias+" DÍAS" :
       dias===1 ? "ES MAÑANA" : dias===0 ? "ES HOY" : "";
-    if(!cuentaAtras.textContent) cuentaAtras.hidden=true;
+    cuentaAtras.hidden=!cuentaAtras.textContent;
+  }
+  pintaCuentaAtras(new Date(2027,0,5,19,0,0));
+
+  /* ---------- agenda y repertorio al día al abrir la página ----------
+     Al renderizarse, la web consulta sin caché el archivo público
+     de datos (solo actuaciones y composiciones, sin ninguna clave)
+     y re-renderiza la agenda, la próxima actuación de portada y el
+     listado de marchas con lo que traiga. Si la consulta falla o
+     tarda más de ocho segundos, se queda el contenido estático de
+     la página como respaldo, sin errores visibles. Las horas se
+     muestran siempre en horario de Bailén (Europe/Madrid). */
+  var fmtMadrid=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",
+    weekday:"long",day:"2-digit",month:"long",year:"numeric",
+    hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+  var MES_CORTO={enero:"ENE",febrero:"FEB",marzo:"MAR",abril:"ABR",
+    mayo:"MAY",junio:"JUN",julio:"JUL",agosto:"AGO",septiembre:"SEP",
+    octubre:"OCT",noviembre:"NOV",diciembre:"DIC"};
+  var MES_NUM={enero:"01",febrero:"02",marzo:"03",abril:"04",mayo:"05",
+    junio:"06",julio:"07",agosto:"08",septiembre:"09",octubre:"10",
+    noviembre:"11",diciembre:"12"};
+  function partesMadrid(fecha){
+    var p={};
+    fmtMadrid.formatToParts(fecha).forEach(function(x){ p[x.type]=x.value; });
+    if(p.hour==="24") p.hour="00";
+    return p;
+  }
+  function horaMadrid(p){ return p.hour+":"+p.minute; }
+  function capitaliza(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
+  function icsUtc(fecha){
+    return fecha.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  }
+  function el(tag,clase,texto){
+    var n=document.createElement(tag);
+    if(clase) n.className=clase;
+    if(texto!=null) n.textContent=texto;
+    return n;
+  }
+  function renderAgenda(actuaciones){
+    if(!Array.isArray(actuaciones)) return;
+    var ahora=Date.now();
+    var validas=actuaciones.map(function(a){
+      if(!a||!a.titulo||!a.inicio) return null;
+      var inicio=new Date(a.inicio);
+      if(isNaN(inicio)) return null;
+      var fin=a.fin?new Date(a.fin):null;
+      if(!fin||isNaN(fin)||fin<=inicio)
+        fin=new Date(inicio.getTime()+2*3600000);
+      return {titulo:String(a.titulo).trim(),inicio:inicio,fin:fin,
+              lugar:String(a.lugar||"").trim()};
+    }).filter(function(a){ return a&&a.titulo&&a.fin.getTime()>=ahora; })
+      .sort(function(a,b){ return a.inicio-b.inicio; });
+    if(!validas.length) return;
+    var contenedor=document.getElementById("actos");
+    if(!contenedor) return;
+    ACTOS=validas.map(function(a){
+      var p=partesMadrid(a.inicio);
+      return {titulo:a.titulo+" — A. M. Expiración de Bailén",
+        inicio:icsUtc(a.inicio),fin:icsUtc(a.fin),sello:icsUtc(new Date()),
+        lugar:a.lugar,
+        archivo:p.year+MES_NUM[normaliza(p.month)]+p.day};
+    });
+    var viejos=Array.prototype.slice.call(contenedor.querySelectorAll(".acto"));
+    if(desregistraFoco) desregistraFoco(viejos);
+    viejos.forEach(function(n){ n.parentNode.removeChild(n); });
+    var nuevos=validas.map(function(a,i){
+      var p=partesMadrid(a.inicio);
+      var art=el("article","acto"+(reducido?" activo":""));
+      var fecha=el("div","fecha");
+      fecha.appendChild(el("p","dia",p.day));
+      fecha.appendChild(el("p","mes",capitaliza(p.month)+" "+p.year));
+      art.appendChild(fecha);
+      var centro=el("div");
+      if(i===0) centro.appendChild(el("span","insignia","PRÓXIMA"));
+      centro.appendChild(el("h3",null,a.titulo));
+      if(a.lugar)
+        centro.appendChild(el("p","donde",a.lugar.replace(/,\s*/g," · ")));
+      art.appendChild(centro);
+      var hora=el("p","hora",horaMadrid(p));
+      hora.appendChild(el("small",null,p.weekday.toUpperCase()));
+      art.appendChild(hora);
+      var acciones=el("div","acciones");
+      var btn=el("button","btn-fantasma","＋ AÑADIR AL CALENDARIO");
+      btn.type="button"; btn.dataset.cal=i;
+      acciones.appendChild(btn);
+      art.appendChild(acciones);
+      contenedor.appendChild(art);
+      return art;
+    });
+    actosVivos=nuevos;
+    if(registraFoco) registraFoco(nuevos);
+    /* próxima actuación de portada */
+    var proxima=document.querySelector(".proxima");
+    if(proxima){
+      var a=validas[0], p=partesMadrid(a.inicio);
+      var que=proxima.querySelector(".que");
+      if(que) que.textContent=a.titulo;
+      var tiempo=proxima.querySelector(".fecha time");
+      if(tiempo){
+        tiempo.setAttribute("datetime",a.inicio.toISOString());
+        tiempo.textContent="";
+        tiempo.appendChild(document.createTextNode(
+          parseInt(p.day,10)+" · "+MES_CORTO[normaliza(p.month)]+" "));
+        tiempo.appendChild(el("span","ano","· "+p.year));
+        tiempo.appendChild(document.createTextNode(
+          " — "+horaMadrid(p)+" h"));
+      }
+      var partes=a.lugar.split(/\s*·\s*|\s*,\s*/)
+        .filter(function(x){ return x; });
+      var lugarEl=proxima.querySelector(".lugar");
+      if(lugarEl) lugarEl.textContent=partes[0]||"";
+      var ciudadEl=proxima.querySelector(".ciudad");
+      if(ciudadEl){
+        var ciudad=partes.slice(1).join(" · ");
+        ciudadEl.textContent=ciudad;
+        ciudadEl.hidden=!ciudad;
+        var salto=ciudadEl.nextElementSibling;
+        if(salto&&salto.tagName==="BR") salto.hidden=!ciudad;
+      }
+      pintaCuentaAtras(a.inicio);
+    }
+  }
+  function numeroEnLetra(n){
+    var u=["cero","uno","dos","tres","cuatro","cinco","seis","siete",
+      "ocho","nueve","diez","once","doce","trece","catorce","quince",
+      "dieciséis","diecisiete","dieciocho","diecinueve","veinte",
+      "veintiuno","veintidós","veintitrés","veinticuatro","veinticinco",
+      "veintiséis","veintisiete","veintiocho","veintinueve"];
+    if(n<30) return u[n];
+    var d=["","","","treinta","cuarenta","cincuenta","sesenta",
+      "setenta","ochenta","noventa"];
+    if(n<100)
+      return d[Math.floor(n/10)]+(n%10?" y "+u[n%10]:"");
+    if(n===100) return "cien";
+    if(n<200) return "ciento "+numeroEnLetra(n-100);
+    return String(n);
+  }
+  function actualizaContadoresMarchas(n){
+    var menu=document.querySelector('.menu-movil a[href="#repertorio"] small');
+    if(menu) menu.textContent=n+" MARCHAS";
+    var titular=document.querySelector(".repertorio h2 .linea span");
+    if(titular)
+      titular.textContent=capitaliza(numeroEnLetra(n))+" marchas,";
+    var texto=document.querySelector(".repertorio .texto strong");
+    if(texto) texto.textContent=n+" marchas";
+    var buscar=document.querySelector('.rep-accesos a[href="#buscador"]');
+    if(buscar&&buscar.firstChild)
+      buscar.firstChild.textContent="BUSCAR ENTRE "+n;
+    var sala=document.querySelector(".sala-a-buscador");
+    if(sala&&sala.firstChild) sala.firstChild.textContent="LAS "+n;
+    var cierre=document.querySelector(".cierre .texto");
+    if(cierre) Array.prototype.forEach.call(cierre.childNodes,function(nodo){
+      if(nodo.nodeType===3)
+        nodo.textContent=nodo.textContent.replace(/\b\d+ marchas\b/,n+" marchas");
+    });
+    var meta=document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute("content",meta.getAttribute("content")
+      .replace(/repertorio de \d+ marchas/,"repertorio de "+n+" marchas"));
+  }
+  function renderComposiciones(composiciones){
+    if(!Array.isArray(composiciones)) return;
+    var validas=composiciones.filter(function(c){
+      return c&&c.titulo&&String(c.titulo).trim();
+    });
+    if(!validas.length) return;
+    var viejas=filas.slice();
+    limpiaClones();
+    if(animAltura){ animAltura.cancel(); animAltura=null; }
+    envoltura.style.height="";
+    envoltura.classList.remove("filtrando");
+    lista.innerHTML="";
+    validas.forEach(function(c,i){
+      var li=document.createElement("li");
+      var etiquetas=Array.isArray(c.etiquetas)
+        ? c.etiquetas.join(", ") : String(c.etiquetas||"");
+      if(etiquetas.trim()) li.dataset.tags=etiquetas;
+      var autor=autorVisible(c.autor||"");
+      li.dataset.buscar=normaliza(String(c.titulo).trim()+" "+autor);
+      li.appendChild(el("span","num",(i+1<10?"0":"")+(i+1)));
+      li.appendChild(el("span","tit",String(c.titulo).trim()));
+      li.appendChild(el("span","comp",autor));
+      lista.appendChild(li);
+    });
+    if(desregistraFoco) desregistraFoco(viejas);
+    preparaFilas();
+    if(registraFoco) registraFoco(filas);
+    pintaChips();
+    aplicaBusqueda("instantaneo");
+    actualizaContadoresMarchas(validas.length);
+  }
+  if(window.fetch){
+    var control=("AbortController" in window)?new AbortController():null;
+    var temporizador=control
+      ? setTimeout(function(){ control.abort(); },8000) : null;
+    fetch("https://joseantonio1996.github.io/amexpiracion-bailen/datos.json",
+      {cache:"no-store",signal:control?control.signal:undefined})
+      .then(function(r){
+        if(!r.ok) throw new Error("datos no disponibles");
+        return r.json();
+      })
+      .then(function(datos){
+        if(temporizador) clearTimeout(temporizador);
+        if(!datos||typeof datos!=="object") return;
+        try{ renderAgenda(datos.actuaciones); }catch(e){}
+        try{ renderComposiciones(datos.composiciones); }catch(e){}
+        window.dispatchEvent(new Event("resize"));
+      })
+      .catch(function(){
+        if(temporizador) clearTimeout(temporizador);
+        /* sin datos: se queda el contenido estático como respaldo */
+      });
   }
 
   /* ---------- visor de galería y carteles ---------- */
@@ -4012,7 +4270,7 @@ body{overflow-anchor:none}
   var trazo=document.getElementById("trazo"), largoTrazo=0;
   if(trazo){ largoTrazo=trazo.getTotalLength();
     trazo.style.strokeDasharray=largoTrazo; trazo.style.strokeDashoffset=largoTrazo; }
-  var actos=Array.prototype.slice.call(document.querySelectorAll(".acto"));
+  actosVivos=Array.prototype.slice.call(document.querySelectorAll(".acto"));
   var aplicadores={
     historia:function(p){
       var pos=p*(capitulos.length-1), activa=Math.round(pos);
@@ -4042,7 +4300,7 @@ body{overflow-anchor:none}
       if(trazo) trazo.style.strokeDashoffset=(largoTrazo*(1-p)).toFixed(1);
     },
     agenda:function(p){
-      actos.forEach(function(a,i){ a.classList.toggle("activo",p>=(i+.15)/actos.length); });
+      actosVivos.forEach(function(a,i){ a.classList.toggle("activo",p>=(i+.15)/actosVivos.length); });
     }
   };
   var escenas=Array.prototype.slice.call(document.querySelectorAll("[data-scene]")).map(function(el){
@@ -4172,8 +4430,9 @@ body{overflow-anchor:none}
     itemsFoco.forEach(function(item){ if(item.activo) objetivoFoco(item); });
     if(!focoCorriendo){ focoCorriendo=true; focoAntes=0; requestAnimationFrame(pasoFoco); }
   }
+  var ioFoco=null;
   if("IntersectionObserver" in window){
-    var ioFoco=new IntersectionObserver(function(es){
+    ioFoco=new IntersectionObserver(function(es){
       es.forEach(function(e){
         var item=itemsFoco.filter(function(i){ return i.el===e.target; })[0];
         if(!item) return;
@@ -4187,6 +4446,29 @@ body{overflow-anchor:none}
   }else{
     itemsFoco.forEach(function(item){ item.activo=true; item.el.classList.add("en-vista"); });
   }
+  /* los elementos re-renderizados con los datos descargados entran
+     en el mismo foco cinematográfico que los estáticos */
+  registraFoco=function(els){
+    els.forEach(function(elm){
+      if(elm.classList.contains("focus-item")) return;
+      elm.classList.add("focus-item");
+      var item={el:elm,foco:1,objetivo:1,desplaza:0,
+                desplazaObjetivo:0,activo:false};
+      itemsFoco.push(item);
+      objetivoFoco(item);
+      item.foco=item.objetivo; item.desplaza=item.desplazaObjetivo;
+      pintaFoco(item);
+      if(ioFoco) ioFoco.observe(elm);
+      else{ item.activo=true; elm.classList.add("en-vista"); }
+    });
+    despiertaFoco();
+  };
+  desregistraFoco=function(els){
+    els.forEach(function(elm){ if(ioFoco) ioFoco.unobserve(elm); });
+    itemsFoco=itemsFoco.filter(function(item){
+      return els.indexOf(item.el)===-1;
+    });
+  };
   window.addEventListener("scroll",despiertaFoco,{passive:true});
   window.addEventListener("resize",despiertaFoco);
   window.addEventListener("load",despiertaFoco);
