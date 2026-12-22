@@ -3221,7 +3221,7 @@ body{overflow-anchor:none}
   var registraFoco=null, desregistraFoco=null, actosVivos=null;
   /* REGLA PERMANENTE — tag «Propias»: el destacado dorado, el sello
      «PROPIA», el contador y el filtro PROPIAS se derivan solo del tag
-     de cada marcha en data-tags (como viene de Glissandoo), nunca de
+     de cada marcha en data-tags (como llega en los datos), nunca de
      una lista de títulos. Si una marcha gana o pierde ese tag en una
      futura actualización del repertorio, todo lo sigue sin tocar
      código. El tag se normaliza (mayúsculas y acentos) y admite
@@ -3712,12 +3712,16 @@ body{overflow-anchor:none}
   pintaCuentaAtras(new Date(2027,0,5,19,0,0));
 
   /* ---------- agenda y repertorio al día al abrir la página ----------
-     Al renderizarse, la web consulta sin caché el archivo público
-     de datos (solo actuaciones y composiciones, sin ninguna clave)
-     y re-renderiza la agenda, la próxima actuación de portada y el
-     listado de marchas con lo que traiga. Si la consulta falla o
-     tarda más de ocho segundos, se queda el contenido estático de
-     la página como respaldo, sin errores visibles. Las horas se
+     En cada carga, la web consulta primero el endpoint propio del
+     servidor, «api/datos» en el mismo dominio: allí vive la clave y
+     la respuesta trae solo actuaciones y composiciones, con las que
+     se re-renderizan la agenda, la próxima actuación de portada, el
+     calendario y el listado de marchas. Si ese endpoint no responde
+     o no devuelve los datos en el formato esperado —como ocurre
+     mientras la web vive fuera del servidor final—, se consulta
+     como respaldo el archivo público de datos, y si tampoco
+     responde se queda el contenido estático de la página. En ningún
+     caso hay clave en la página ni errores visibles. Las horas se
      muestran siempre en horario de Bailén (Europe/Madrid). */
   var fmtMadrid=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",
     weekday:"long",day:"2-digit",month:"long",year:"numeric",
@@ -3897,25 +3901,50 @@ body{overflow-anchor:none}
     aplicaBusqueda("instantaneo");
     actualizaContadoresMarchas(validas.length);
   }
-  if(window.fetch){
-    var control=("AbortController" in window)?new AbortController():null;
-    var temporizador=control
-      ? setTimeout(function(){ control.abort(); },8000) : null;
-    fetch("https://joseantonio1996.github.io/amexpiracion-bailen/datos.json",
-      {cache:"no-store",signal:control?control.signal:undefined})
-      .then(function(r){
-        if(!r.ok) throw new Error("datos no disponibles");
-        return r.json();
+  function datosValidos(datos,completos){
+    if(!datos||typeof datos!=="object"||Array.isArray(datos))
+      return false;
+    var actuaciones=Array.isArray(datos.actuaciones),
+        composiciones=Array.isArray(datos.composiciones);
+    /* al endpoint propio se le exige el formato completo; del
+       respaldo basta con que traiga alguna de las dos listas */
+    return completos ? actuaciones&&composiciones
+                     : actuaciones||composiciones;
+  }
+  function pideDatos(url,espera,completos){
+    return new Promise(function(resolve,reject){
+      var control=("AbortController" in window)?new AbortController():null;
+      var temporizador=control
+        ? setTimeout(function(){ control.abort(); },espera) : null;
+      function termina(){ if(temporizador) clearTimeout(temporizador); }
+      fetch(url,{cache:"no-store",
+                 headers:{Accept:"application/json"},
+                 signal:control?control.signal:undefined})
+        .then(function(r){
+          if(!r.ok) throw new Error("datos no disponibles");
+          return r.json();
+        })
+        .then(function(datos){
+          termina();
+          if(datosValidos(datos,completos)) resolve(datos);
+          else reject(new Error("formato no válido"));
+        })
+        .catch(function(error){ termina(); reject(error); });
+    });
+  }
+  if(window.fetch&&window.Promise){
+    pideDatos("api/datos",6000,true)
+      .catch(function(){
+        return pideDatos(
+          "https://joseantonio1996.github.io/amexpiracion-bailen/datos.json",
+          8000,false);
       })
       .then(function(datos){
-        if(temporizador) clearTimeout(temporizador);
-        if(!datos||typeof datos!=="object") return;
         try{ renderAgenda(datos.actuaciones); }catch(e){}
         try{ renderComposiciones(datos.composiciones); }catch(e){}
         window.dispatchEvent(new Event("resize"));
       })
       .catch(function(){
-        if(temporizador) clearTimeout(temporizador);
         /* sin datos: se queda el contenido estático como respaldo */
       });
   }
