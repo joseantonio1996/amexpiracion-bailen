@@ -279,7 +279,8 @@ html.motion .uni-cruce{transform:translateY(-50%) translateX(calc((.5 - var(--p)
 .agenda-grid{display:grid;grid-template-columns:34% 66%;gap:clamp(2rem,5vw,5rem);max-width:1340px;margin:0 auto;padding:0 clamp(1.2rem,6vw,5rem)}
 .agenda-foto{position:relative;overflow:hidden;min-height:420px}
 html.motion .agenda-foto{position:sticky;top:12vh;height:76vh}
-.agenda-foto img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;object-position:50% 68%;will-change:transform}
+.agenda-foto img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;object-position:36% 18%;will-change:transform}
+@media (min-width:641px) and (max-width:900px){.agenda-foto img{object-position:36% 32%}}
 .agenda-foto figcaption{position:absolute;left:0;right:0;top:0;padding:1.1rem 1.4rem 2.6rem;z-index:2;
   background:linear-gradient(rgba(10,8,6,.62),transparent);font-family:var(--rotulo);font-size:.64rem;letter-spacing:.3em;color:var(--marfil2)}
 .actos{position:relative;padding-left:2.6rem}
@@ -484,9 +485,18 @@ nav .marca:hover img{transform:rotate(-8deg) scale(1.07)}
 .menu-movil a{position:relative;z-index:1;opacity:0;transform:translateY(26px);
   transition:opacity .5s var(--ease),transform .6s var(--ease-salida),color .3s,padding-left .3s var(--ease)}
 .menu-movil.abierto a{opacity:1;transform:none}
-.menu-movil.abierto a:nth-child(2){transition-delay:.07s}.menu-movil.abierto a:nth-child(3){transition-delay:.13s}
-.menu-movil.abierto a:nth-child(4){transition-delay:.19s}.menu-movil.abierto a:nth-child(5){transition-delay:.25s}
-.menu-movil.abierto a:nth-child(6){transition-delay:.31s}.menu-movil.abierto a:nth-child(7){transition-delay:.37s}
+/* entrada escalonada: mismo retardo de siempre (.07s, .13s, .19s…) calculado
+   desde la posición entre hermanos; el primer enlace no espera */
+@supports (transition-delay:calc(sibling-index()*.06s)){
+  .menu-movil.abierto a{transition-delay:calc((sibling-index() - 1)*.06s
+    + min(.01s,(sibling-index() - 1)*.01s))}
+}
+@supports not (transition-delay:calc(sibling-index()*.06s)){
+  .menu-movil.abierto a:nth-child(2){transition-delay:.07s}.menu-movil.abierto a:nth-child(3){transition-delay:.13s}
+  .menu-movil.abierto a:nth-child(4){transition-delay:.19s}.menu-movil.abierto a:nth-child(5){transition-delay:.25s}
+  .menu-movil.abierto a:nth-child(6){transition-delay:.31s}.menu-movil.abierto a:nth-child(7){transition-delay:.37s}
+  .menu-movil.abierto a:nth-child(8){transition-delay:.43s}
+}
 .menu-movil a:hover,.menu-movil a:focus-visible{color:var(--oro2);padding-left:.6rem}
 .menu-pie{position:relative;z-index:1;margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;
   opacity:0;transition:opacity .5s .45s}
@@ -957,14 +967,24 @@ html.motion .sala-pieza .marco{
   to{opacity:1;transform:none;filter:blur(0)}}
 html.motion .sala.dentro .sala-pieza .marco{
   animation:salaEntra .7s var(--ease-salida) backwards}
-html.motion .sala.dentro .sala-pieza:nth-child(2) .marco{animation-delay:.039s}
-html.motion .sala.dentro .sala-pieza:nth-child(3) .marco{animation-delay:.077s}
-html.motion .sala.dentro .sala-pieza:nth-child(4) .marco{animation-delay:.116s}
-html.motion .sala.dentro .sala-pieza:nth-child(5) .marco{animation-delay:.154s}
-html.motion .sala.dentro .sala-pieza:nth-child(6) .marco{animation-delay:.193s}
-html.motion .sala.dentro .sala-pieza:nth-child(7) .marco{animation-delay:.231s}
-html.motion .sala.dentro .sala-pieza:nth-child(8) .marco{animation-delay:.27s}
-html.motion .sala.dentro .sala-pieza:nth-child(9) .marco{animation-delay:.308s}
+/* cascada de 38,5ms por cartel según su posición en la sala; la pieza guarda
+   su índice en una propiedad registrada para que el marco lo herede ya calculado */
+@property --indice-sala{syntax:"<integer>";inherits:true;initial-value:1}
+@supports (animation-delay:calc(sibling-index()*.1s)){
+  html.motion .sala.dentro .sala-pieza{--indice-sala:sibling-index()}
+  html.motion .sala.dentro .sala-pieza .marco{
+    animation-delay:calc((var(--indice-sala) - 1)*.0385s)}
+}
+@supports not (animation-delay:calc(sibling-index()*.1s)){
+  html.motion .sala.dentro .sala-pieza:nth-child(2) .marco{animation-delay:.039s}
+  html.motion .sala.dentro .sala-pieza:nth-child(3) .marco{animation-delay:.077s}
+  html.motion .sala.dentro .sala-pieza:nth-child(4) .marco{animation-delay:.116s}
+  html.motion .sala.dentro .sala-pieza:nth-child(5) .marco{animation-delay:.154s}
+  html.motion .sala.dentro .sala-pieza:nth-child(6) .marco{animation-delay:.193s}
+  html.motion .sala.dentro .sala-pieza:nth-child(7) .marco{animation-delay:.231s}
+  html.motion .sala.dentro .sala-pieza:nth-child(8) .marco{animation-delay:.27s}
+  html.motion .sala.dentro .sala-pieza:nth-child(9) .marco{animation-delay:.308s}
+}
 .sala::before,.sala::after{transform:scaleX(0);transform-origin:50% 50%;
   transition:transform 1.15s var(--ease-salida)}
 .sala.dentro::before,.sala.dentro::after{transform:scaleX(1)}
@@ -1249,7 +1269,6 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
 /* menú móvil con siete entradas: cabe entero sin scroll */
 .menu-movil{padding-top:5.2rem;padding-bottom:2rem}
 .menu-movil a{font-size:clamp(1.6rem,7vw,2.5rem);padding:.34rem 0}
-.menu-movil.abierto a:nth-child(8){transition-delay:.43s}
 .menu-pie{margin-top:1.5rem}
 
 /* ---------- repertorio: primera parte siempre presente ---------- */
@@ -2056,6 +2075,92 @@ body{overflow-anchor:none}
   /* el contador no queda bajo el índice lateral */
   .cuenta{margin-right:1.5rem}
 }
+
+/* ---------- 07 · Instagram: últimas publicaciones ---------- */
+.instagram{position:relative;overflow:hidden;
+  padding:clamp(4.5rem,10vw,7rem) 0 clamp(5rem,10vw,7.5rem);
+  background:
+    radial-gradient(58% 42% at 88% 0%,rgba(140,29,44,.20),transparent 70%),
+    radial-gradient(46% 38% at 4% 96%,rgba(201,162,75,.09),transparent 72%),
+    linear-gradient(180deg,var(--negro),#14100d 52%,var(--negro))}
+.instagram .ig-palabra{position:absolute;top:5.2rem;left:0;z-index:0;
+  font-size:clamp(5rem,16vw,13.5rem);opacity:.55;will-change:transform}
+.ig-cab{position:relative;z-index:1;display:flex;flex-wrap:wrap;
+  align-items:flex-end;justify-content:space-between;gap:1.4rem 3rem}
+.ig-cab h2{margin-bottom:.4rem}
+.ig-cab .ig-lado{flex:0 1 350px;padding-bottom:.6rem}
+.ig-cab .guion{font-size:clamp(1.8rem,3.4vw,2.5rem);white-space:nowrap}
+.ig-cab .texto{font-size:.98rem;margin-top:.35rem}
+.ig-grid{position:relative;z-index:1;display:grid;align-items:start;
+  grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.8rem);
+  margin-top:clamp(2.2rem,5vw,3.6rem)}
+.ig-tarjeta{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;
+  isolation:isolate;text-decoration:none;background:var(--negro2);
+  border:1px solid rgba(201,162,75,.34);
+  box-shadow:0 24px 60px rgba(0,0,0,.5)}
+@media (min-width:901px){.ig-tarjeta:nth-child(2){margin-top:2.6rem}}
+.ig-tarjeta img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 42%;
+  transition:transform 1.25s var(--ease-salida),filter .6s var(--ease)}
+.ig-tarjeta:hover img,.ig-tarjeta:focus-visible img{
+  transform:scale(1.07);filter:brightness(1.09) saturate(1.06)}
+.ig-velo{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(0deg,rgba(140,29,44,.30),transparent 46%),
+    linear-gradient(180deg,rgba(10,8,6,.58),transparent 30%,
+      transparent 44%,rgba(10,8,6,.86) 76%,rgba(10,8,6,.97))}
+.ig-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;
+  align-items:center;justify-content:space-between;gap:.8rem;
+  padding:1rem 1.05rem}
+.ig-fecha,.ig-reel{font-family:var(--rotulo);font-size:.63rem;font-weight:600;
+  letter-spacing:.28em;color:var(--marfil);white-space:nowrap;
+  background:rgba(10,8,6,.48);border:1px solid rgba(201,162,75,.30);
+  padding:.48rem .72rem;backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px)}
+.ig-reel{display:inline-flex;align-items:center;gap:.5rem;color:var(--oro2)}
+.ig-reel i{width:0;height:0;flex:0 0 auto;
+  border-left:7px solid var(--oro2);
+  border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.ig-pie{position:absolute;left:0;right:0;bottom:0;z-index:2;
+  padding:1.25rem 1.25rem 1.2rem}
+.ig-pie::before{content:"";display:block;width:2.3rem;height:1px;
+  margin-bottom:.95rem;
+  background:linear-gradient(90deg,var(--oro2),var(--rojo));
+  transition:width .7s var(--ease-salida)}
+.ig-tarjeta:hover .ig-pie::before,
+.ig-tarjeta:focus-visible .ig-pie::before{width:100%}
+.ig-cuenta{font-family:var(--rotulo);font-size:.62rem;font-weight:600;
+  letter-spacing:.32em;color:var(--oro2);text-transform:uppercase}
+.ig-texto{font-family:var(--serif);font-size:1.3rem;font-weight:600;
+  line-height:1.32;color:var(--marfil);margin:.5rem 0 .85rem;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+  line-clamp:3;overflow:hidden}
+.ig-ver{display:inline-flex;align-items:center;gap:.55rem;
+  font-family:var(--rotulo);font-size:.64rem;font-weight:600;
+  letter-spacing:.28em;color:var(--oro2)}
+.ig-ver span{transition:transform .45s var(--ease-salida)}
+.ig-tarjeta:hover .ig-ver span,
+.ig-tarjeta:focus-visible .ig-ver span{transform:translate(3px,-3px)}
+.ig-cierre{position:relative;z-index:1;display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;gap:1.2rem 2.4rem;
+  margin-top:clamp(2.6rem,5.5vw,3.8rem)}
+.ig-cierre .guion{font-size:clamp(1.8rem,4.4vw,2.5rem)}
+/* mismo rack focus reversible que la galería */
+html.motion .ig-tarjeta.focus-item{--blur-max:4.5px;
+  clip-path:inset(calc((1 - var(--foco))*4.5%) calc((1 - var(--foco))*3.5%)
+                  calc((1 - var(--foco))*4.5%) calc((1 - var(--foco))*3.5%));
+  box-shadow:0 calc(10px + var(--foco)*32px) calc(28px + var(--foco)*58px) rgba(0,0,0,.55);
+  transition:none}
+@media (max-width:900px){
+  .instagram .ig-palabra{top:4.2rem}
+  .ig-grid{grid-template-columns:1fr;gap:1.25rem}
+  .ig-texto{font-size:1.18rem}
+  .ig-cierre{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .ig-tarjeta img,.ig-pie::before,.ig-ver span{transition:none}
+  .ig-tarjeta:hover img,.ig-tarjeta:focus-visible img{transform:none}
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agrupación Musical Stmo. Cristo de la Expiración de Bailén">
@@ -2081,7 +2186,8 @@ body{overflow-anchor:none}
   <a href="#repertorio" aria-label="04 Repertorio"><i aria-hidden="true"></i><b aria-hidden="true">04</b><span aria-hidden="true">Repertorio</span></a>
   <a href="#hermandades" aria-label="05 Hermandades"><i aria-hidden="true"></i><b aria-hidden="true">05</b><span aria-hidden="true">Hermandades</span></a>
   <a href="#galeria" aria-label="06 Galería"><i aria-hidden="true"></i><b aria-hidden="true">06</b><span aria-hidden="true">Galería</span></a>
-  <a href="#contratar" aria-label="07 Contacto"><i aria-hidden="true"></i><b aria-hidden="true">07</b><span aria-hidden="true">Contacto</span></a>
+  <a href="#instagram" aria-label="07 Instagram"><i aria-hidden="true"></i><b aria-hidden="true">07</b><span aria-hidden="true">Instagram</span></a>
+  <a href="#contratar" aria-label="08 Contacto"><i aria-hidden="true"></i><b aria-hidden="true">08</b><span aria-hidden="true">Contacto</span></a>
 </nav>
 <nav aria-label="Principal">
   <a class="marca" href="#inicio"><img src="img/1dd94e5ebbed75c6.webp" sizes="40px" width="40" height="40" alt="Escudo de la agrupación"><span>A. M. <b>EXPIRACIÓN</b><br>BAILÉN</span></a>
@@ -2104,6 +2210,7 @@ body{overflow-anchor:none}
   <a href="#repertorio">Repertorio <small>70 MARCHAS</small></a>
   <a href="#hermandades">Hermandades <small>PASIÓN Y GLORIA</small></a>
   <a href="#galeria">Galería <small>EN LA CALLE</small></a>
+  <a href="#instagram">Instagram <small>@AMEXPIRACIONBAILEN</small></a>
   <a href="#contratar">Contrataciones <small>CONTACTO</small></a>
   <div class="menu-pie">
     <a class="btn oro" href="https://www.instagram.com/amexpiracionbailen" target="_blank" rel="noopener" aria-label="Instagram de la agrupación (se abre en una pestaña nueva)">INSTAGRAM<span class="flecha-btn" aria-hidden="true">↗</span></a>
@@ -2216,7 +2323,7 @@ body{overflow-anchor:none}
 <section class="agenda scene" id="agenda" data-scene="agenda" data-label="02 · Agenda">
   <div class="agenda-grid">
     <figure class="agenda-foto reveal-img">
-      <img src="img/ab3acefb24d89eec.webp" width="666" height="1280" alt="El banderín bordado con el escudo Alfa y Omega y el remate del Cristo, con la formación de espaldas ante la fachada de la iglesia" loading="lazy" decoding="async" data-px="0.035" style="object-position:36% 18%">
+      <img src="img/ab3acefb24d89eec.webp" sizes="(max-width:900px) 92vw, 460px" width="1440" height="2769" alt="El banderín bordado en oro sobre terciopelo rojo, coronado por el Cristo de plata, con la formación de espaldas ante la fachada de la iglesia" loading="lazy" decoding="async" data-px="0.035">
       <figcaption>El banderín marca el camino</figcaption>
     </figure>
     <div>
@@ -2527,7 +2634,7 @@ body{overflow-anchor:none}
     <div class="lista-envoltura" id="listaEnvoltura">
     <!-- REGLA PERMANENTE: el destacado dorado «PROPIA» se deriva solo del
          tag de cada marcha en data-tags (p. ej. data-tags="Propias", como
-         viene de Glissandoo). No marcar filas a mano: si una marcha gana o
+         llega en los datos). No marcar filas a mano: si una marcha gana o
          pierde ese tag, destacado, sello, contador y filtro lo siguen solos. -->
     <ul class="lista" id="lista">
         <li data-buscar="1980 - llegan los reyes francisco javier cebrero arias"><span class="num">01</span><span class="tit">1980 - Llegan los Reyes</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
@@ -2708,7 +2815,7 @@ body{overflow-anchor:none}
         <figure class="pasion-foto">
           <img src="img/d00fc3ac9128568b.webp" sizes="(max-width:900px) 92vw, 400px" width="960" height="1280" alt="El paso de palio del Consuelo de noche en Bailén, iluminado por la candelería" loading="lazy" decoding="async" style="object-position:50% 38%">
           <figcaption>Lunes Santo de consuelo</figcaption>
-          <button type="button" class="gal-btn" data-grupo="herm-consuelo" data-visor="img/332f7fb88a8f7c61.webp" data-titulo="Candelería encendida · El Consuelo, Bailén" data-alt="El paso de palio del Consuelo de noche en Bailén, iluminado por la candelería" aria-label="Ampliar la foto de El Consuelo · Bailén"><span class="ampliar" aria-hidden="true">＋</span></button>
+          <button type="button" class="gal-btn" data-grupo="herm-consuelo" data-visor="img/332f7fb88a8f7c61.webp" data-titulo="Lunes Santo de consuelo · Bailén" data-alt="El paso de palio del Consuelo de noche en Bailén, iluminado por la candelería" aria-label="Ampliar la foto de El Consuelo · Bailén"><span class="ampliar" aria-hidden="true">＋</span></button>
         </figure>
         <div class="pasion-texto">
           <p class="guion">lunes Santo, de noche</p>
@@ -2734,7 +2841,7 @@ body{overflow-anchor:none}
         <figure class="pasion-foto entera">
           <img src="img/965cfbb811c04dfd.webp" sizes="(max-width:900px) 92vw, 400px" width="1080" height="1350" alt="Jesús de Medinaceli sobre su paso de noche, entre faroles de plata" loading="lazy" decoding="async" style="object-position:50% 50%">
           <figcaption>Luz de Medinaceli</figcaption>
-          <button type="button" class="gal-btn" data-grupo="herm-medinaceli" data-visor="img/eec76dcc672f7357.webp" data-titulo="Faroles de plata · Medinaceli, Bailén" data-alt="Jesús de Medinaceli sobre su paso de noche, entre faroles de plata" aria-label="Ampliar la foto de Medinaceli · Bailén"><span class="ampliar" aria-hidden="true">＋</span></button>
+          <button type="button" class="gal-btn" data-grupo="herm-medinaceli" data-visor="img/eec76dcc672f7357.webp" data-titulo="Luz de Medinaceli · Bailén" data-alt="Jesús de Medinaceli sobre su paso de noche, entre faroles de plata" aria-label="Ampliar la foto de Medinaceli · Bailén"><span class="ampliar" aria-hidden="true">＋</span></button>
         </figure>
         <div class="pasion-texto">
           <p class="guion">martes Santo, de noche</p>
@@ -2758,7 +2865,7 @@ body{overflow-anchor:none}
         <figure class="pasion-foto">
           <img src="img/c334642ed1ca2520.webp" sizes="(max-width:900px) 92vw, 400px" width="960" height="1280" alt="El misterio de la Sentencia de Vélez-Málaga sobre su trono dorado, de noche" loading="lazy" decoding="async" style="object-position:50% 42%">
           <figcaption>Vélez se rinde ante su Sentencia</figcaption>
-          <button type="button" class="gal-btn" data-grupo="herm-sentencia-velez" data-visor="img/55c0afe531e6aa12.webp" data-titulo="El trono dorado en la noche · La Sentencia, Vélez-Málaga" data-alt="El misterio de la Sentencia de Vélez-Málaga sobre su trono dorado, de noche" aria-label="Ampliar la foto de La Sentencia · Vélez-Málaga"><span class="ampliar" aria-hidden="true">＋</span></button>
+          <button type="button" class="gal-btn" data-grupo="herm-sentencia-velez" data-visor="img/55c0afe531e6aa12.webp" data-titulo="Vélez se rinde ante su Sentencia · Vélez-Málaga" data-alt="El misterio de la Sentencia de Vélez-Málaga sobre su trono dorado, de noche" aria-label="Ampliar la foto de La Sentencia · Vélez-Málaga"><span class="ampliar" aria-hidden="true">＋</span></button>
         </figure>
         <div class="pasion-texto">
           <p class="guion">miércoles Santo, de noche</p>
@@ -2915,7 +3022,7 @@ body{overflow-anchor:none}
         <figure class="pasion-foto">
           <img src="img/5742bd671efcf67e.webp" sizes="(max-width:900px) 92vw, 400px" width="1920" height="2560" alt="San Isidro Labrador entre ramas de olivo y flores amarillas y blancas, ante un retablo dorado" loading="lazy" decoding="async" style="object-position:50% 32%">
           <figcaption>Entre olivos y flores</figcaption>
-          <button type="button" class="gal-btn" data-grupo="gloria-san-isidro" data-visor="img/5baf13a592c618a2.webp" data-titulo="Olivo y flores · San Isidro, Bailén" data-alt="San Isidro Labrador entre ramas de olivo y flores amarillas y blancas, ante un retablo dorado" aria-label="Ampliar la foto de San Isidro Labrador · Bailén"><span class="ampliar" aria-hidden="true">＋</span></button>
+          <button type="button" class="gal-btn" data-grupo="gloria-san-isidro" data-visor="img/5baf13a592c618a2.webp" data-titulo="Entre olivos y flores · San Isidro, Bailén" data-alt="San Isidro Labrador entre ramas de olivo y flores amarillas y blancas, ante un retablo dorado" aria-label="Ampliar la foto de San Isidro Labrador · Bailén"><span class="ampliar" aria-hidden="true">＋</span></button>
         </figure>
         <div class="pasion-texto">
           <p class="guion">mayo, en Bailén</p>
@@ -2937,7 +3044,7 @@ body{overflow-anchor:none}
         <figure class="pasion-foto">
           <img src="img/eb5427c89a7139d6.webp" sizes="(max-width:900px) 92vw, 400px" width="1920" height="2560" alt="La cruz con sudario blanco del pasito de mayo sobre su paso, con los costaleros de espaldas por una calle de Bailén" loading="lazy" decoding="async" style="object-position:50% 60%">
           <figcaption>Nuestra cantera</figcaption>
-          <button type="button" class="gal-btn" data-grupo="gloria-cruz-mayo" data-visor="img/6685b9a15e4c67ae.webp" data-titulo="Sudario blanco en el pasito de mayo · Bailén" data-alt="La cruz con sudario blanco del pasito de mayo sobre su paso, con los costaleros de espaldas por una calle de Bailén" aria-label="Ampliar la foto de la Cruz de Mayo · Bailén"><span class="ampliar" aria-hidden="true">＋</span></button>
+          <button type="button" class="gal-btn" data-grupo="gloria-cruz-mayo" data-visor="img/6685b9a15e4c67ae.webp" data-titulo="Nuestra cantera · Cruz de Mayo, Bailén" data-alt="La cruz con sudario blanco del pasito de mayo sobre su paso, con los costaleros de espaldas por una calle de Bailén" aria-label="Ampliar la foto de la Cruz de Mayo · Bailén"><span class="ampliar" aria-hidden="true">＋</span></button>
         </figure>
         <div class="pasion-texto">
           <p class="guion">mayo, con nuestra hermandad</p>
@@ -2958,7 +3065,7 @@ body{overflow-anchor:none}
         <figure class="pasion-foto">
           <img src="img/f13dd46574ff3d1d.webp" sizes="(max-width:900px) 92vw, 400px" width="1920" height="2560" alt="El paso de San Bartolomé saliendo del templo entre palmeras y flores blancas, rodeado de vecinos" loading="lazy" decoding="async" style="object-position:50% 42%">
           <figcaption>Se pone la tarde en el viejo Arrabal</figcaption>
-          <button type="button" class="gal-btn" data-grupo="gloria-san-bartolome" data-visor="img/65eced36fd464afc.webp" data-titulo="Sale entre palmeras y flores · San Bartolomé, Andújar" data-alt="El paso de San Bartolomé saliendo del templo entre palmeras y flores blancas, rodeado de vecinos" aria-label="Ampliar la foto de San Bartolomé Apóstol · Andújar"><span class="ampliar" aria-hidden="true">＋</span></button>
+          <button type="button" class="gal-btn" data-grupo="gloria-san-bartolome" data-visor="img/65eced36fd464afc.webp" data-titulo="Se pone la tarde en el viejo Arrabal · San Bartolomé, Andújar" data-alt="El paso de San Bartolomé saliendo del templo entre palmeras y flores blancas, rodeado de vecinos" aria-label="Ampliar la foto de San Bartolomé Apóstol · Andújar"><span class="ampliar" aria-hidden="true">＋</span></button>
         </figure>
         <div class="pasion-texto">
           <p class="guion">agosto, en Andújar</p>
@@ -2980,7 +3087,7 @@ body{overflow-anchor:none}
         <figure class="pasion-foto">
           <img src="img/b23163a828ec8a6a.webp" sizes="(max-width:900px) 92vw, 400px" width="1920" height="2560" alt="Nuestro Padre Jesús de la Humildad sobre su paso dorado entre incienso y faroles, con la torre de Arjonilla al fondo" loading="lazy" decoding="async" style="object-position:50% 52%">
           <figcaption>Humildad para la luna flamenca</figcaption>
-          <button type="button" class="gal-btn" data-grupo="gloria-humildad" data-visor="img/0c0dd679c9504bb8.webp" data-titulo="Incienso y faroles bajo la torre · La Humildad, Arjonilla" data-alt="Nuestro Padre Jesús de la Humildad sobre su paso dorado entre incienso y faroles, con la torre de Arjonilla al fondo" aria-label="Ampliar la foto de Jesús de la Humildad · Arjonilla"><span class="ampliar" aria-hidden="true">＋</span></button>
+          <button type="button" class="gal-btn" data-grupo="gloria-humildad" data-visor="img/0c0dd679c9504bb8.webp" data-titulo="Humildad para la luna flamenca · Arjonilla" data-alt="Nuestro Padre Jesús de la Humildad sobre su paso dorado entre incienso y faroles, con la torre de Arjonilla al fondo" aria-label="Ampliar la foto de Jesús de la Humildad · Arjonilla"><span class="ampliar" aria-hidden="true">＋</span></button>
         </figure>
         <div class="pasion-texto">
           <p class="guion">septiembre, en Arjonilla</p>
@@ -3005,7 +3112,7 @@ body{overflow-anchor:none}
         <figure class="pasion-foto">
           <img src="img/fe3520677710bae3.webp" sizes="(max-width:900px) 92vw, 400px" width="1183" height="2560" alt="El Cristo de plata del remate del banderín sobre el bordado en oro y la cinta de Bailén, de noche" loading="lazy" decoding="async" style="object-position:50% 15%">
           <figcaption>De plata y oro...</figcaption>
-          <button type="button" class="gal-btn" data-grupo="gloria-exaltacion" data-visor="img/a39de325a65e5dfa.webp" data-titulo="Cristo de plata sobre el oro · Exaltación de la Cruz, Bailén" data-alt="El Cristo de plata del remate del banderín sobre el bordado en oro y la cinta de Bailén, de noche" aria-label="Ampliar la foto de la Exaltación de la Cruz · Bailén"><span class="ampliar" aria-hidden="true">＋</span></button>
+          <button type="button" class="gal-btn" data-grupo="gloria-exaltacion" data-visor="img/a39de325a65e5dfa.webp" data-titulo="De plata y oro... · Exaltación de la Cruz, Bailén" data-alt="El Cristo de plata del remate del banderín sobre el bordado en oro y la cinta de Bailén, de noche" aria-label="Ampliar la foto de la Exaltación de la Cruz · Bailén"><span class="ampliar" aria-hidden="true">＋</span></button>
         </figure>
         <div class="pasion-texto">
           <p class="guion">septiembre, con nuestra hermandad</p>
@@ -3038,19 +3145,72 @@ body{overflow-anchor:none}
   <p class="palabra contorno" aria-hidden="true" data-px-x="0.22">Expiración · Expiración</p>
   <div class="gal-grid">
     <figure class="g1 reveal-img"><img src="img/d7fca2d13018b6f0.webp" sizes="(max-width:900px) 92vw, 680px" alt="El banderín y la formación con tricornios en una noche de procesión" loading="lazy" decoding="async" data-px="0.05"><figcaption>el dorado del tricornio en la noche</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/c25eb6a781b6573a.webp" data-titulo="el dorado del tricornio en la noche · el banderín abre la formación" data-alt="El banderín y la formación con tricornios en una noche de procesión" aria-label="Ampliar la foto de la formación de noche"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g2 reveal-img"><img src="img/d336c1a99c2f468d.webp" sizes="(max-width:900px) 48vw, 430px" alt="El Cristo del remate del banderín ante la fachada y el reloj del ayuntamiento de Bailén" loading="lazy" decoding="async" data-px="0.09"><figcaption>de nuestra tierra</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/8140626bcefa9431.webp" data-titulo="El remate ante el reloj · ayuntamiento de Bailén" data-alt="El Cristo del remate del banderín ante la fachada y el reloj del ayuntamiento de Bailén" aria-label="Ampliar la foto del Cristo del remate ante el ayuntamiento"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g3 ensayo reveal-img"><img src="img/fcdbd3cb46c05cb3.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: trompetas en la calle, un trompetista con un bebé en brazos y la tuba en primer plano" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>Aquí se crece entre marchas</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/ff94a5b65ecf2d6b.webp" data-titulo="El ensayo también es familia · trompetas, un bebé en brazos y la tuba" data-alt="Tríptico nocturno de un ensayo: trompetas en la calle, un trompetista con un bebé en brazos y la tuba en primer plano" aria-label="Ampliar la foto de ensayo · trompetas y tuba"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g2 reveal-img"><img src="img/d336c1a99c2f468d.webp" sizes="(max-width:900px) 48vw, 430px" alt="El Cristo del remate del banderín ante la fachada y el reloj del ayuntamiento de Bailén" loading="lazy" decoding="async" data-px="0.09"><figcaption>de nuestra tierra</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/8140626bcefa9431.webp" data-titulo="de nuestra tierra · ayuntamiento de Bailén" data-alt="El Cristo del remate del banderín ante la fachada y el reloj del ayuntamiento de Bailén" aria-label="Ampliar la foto del Cristo del remate ante el ayuntamiento"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g3 ensayo reveal-img"><img src="img/fcdbd3cb46c05cb3.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: trompetas en la calle, un trompetista con un bebé en brazos y la tuba en primer plano" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>Aquí se crece entre marchas</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/ff94a5b65ecf2d6b.webp" data-titulo="Aquí se crece entre marchas · trompetas, un bebé en brazos y la tuba" data-alt="Tríptico nocturno de un ensayo: trompetas en la calle, un trompetista con un bebé en brazos y la tuba en primer plano" aria-label="Ampliar la foto de ensayo · trompetas y tuba"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
     <figure class="g4 reveal-img"><img src="img/a8aabb57f8893769.webp" sizes="(max-width:900px) 146vw, 79vw" alt="Bombardinos con camisa blanca de verano y monograma EXP en rojo" loading="lazy" decoding="async" data-px="0.04"><figcaption>El blanco del verano, a pleno pulmón</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/3953a8ed161f2c48.webp" data-titulo="El blanco del verano, a pleno pulmón · EXP en rojo" data-alt="Bombardinos con camisa blanca de verano y monograma EXP en rojo" aria-label="Ampliar la foto de los bombardinos"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
     <figure class="g5 reveal-img"><img src="img/82613eff5a9d39a5.webp" sizes="(max-width:900px) 146vw, 80vw" alt="Trompetas con camisa blanca de verano en formación nocturna" loading="lazy" decoding="async" data-px="0.1"><figcaption>Nuestra trompetería</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/3decb18544c7862a.webp" data-titulo="Nuestra trompetería · camisa blanca" data-alt="Trompetas con camisa blanca de verano en formación nocturna" aria-label="Ampliar la foto de las trompetas"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g6 reveal-img"><img src="img/54efd36ab74a0275.webp" sizes="(max-width:900px) 59vw, 510px" alt="Detalle del bordado del banderín con el Alfa y la Omega en oro sobre terciopelo rojo" loading="lazy" decoding="async" data-px="0.06"><figcaption>Principio y fin, bordados en oro</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/7a24bcaa3940a8e4.webp" data-titulo="Alfa y Omega · oro sobre terciopelo rojo" data-alt="Detalle del bordado del banderín con el Alfa y la Omega en oro sobre terciopelo rojo" aria-label="Ampliar el detalle del bordado Alfa y Omega"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g7 reveal-img"><img src="img/abce8fab74776141.webp" sizes="(max-width:900px) 45vw, 680px" alt="Tricornios siguiendo al paso por una calle estrecha al atardecer" loading="lazy" decoding="async" data-px="0.045"><figcaption>Al caer la tarde</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/d3b58042cee795ca.webp" data-titulo="Tras el paso · calle estrecha, última luz" data-alt="Tricornios siguiendo al paso por una calle estrecha al atardecer" aria-label="Ampliar la foto tras el paso al atardecer"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g6 reveal-img"><img src="img/54efd36ab74a0275.webp" sizes="(max-width:900px) 59vw, 510px" alt="Detalle del bordado del banderín con el Alfa y la Omega en oro sobre terciopelo rojo" loading="lazy" decoding="async" data-px="0.06"><figcaption>Principio y fin, bordados en oro</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/7a24bcaa3940a8e4.webp" data-titulo="Principio y fin, bordados en oro" data-alt="Detalle del bordado del banderín con el Alfa y la Omega en oro sobre terciopelo rojo" aria-label="Ampliar el detalle del bordado Alfa y Omega"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g7 reveal-img"><img src="img/abce8fab74776141.webp" sizes="(max-width:900px) 45vw, 680px" alt="Tricornios siguiendo al paso por una calle estrecha al atardecer" loading="lazy" decoding="async" data-px="0.045"><figcaption>Al caer la tarde</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/d3b58042cee795ca.webp" data-titulo="Al caer la tarde · calle estrecha, última luz" data-alt="Tricornios siguiendo al paso por una calle estrecha al atardecer" aria-label="Ampliar la foto tras el paso al atardecer"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
     <figure class="g8 ensayo reveal-img"><img src="img/43e388f41370488d.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: cornetas en formación, detalle de un tambor con la inscripción Expiración y la percusión joven" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>El tambor dice Expiración</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/bb4e75869a0b11e5.webp" data-titulo="El tambor dice Expiración · ensayo de cornetas y percusión" data-alt="Tríptico nocturno de un ensayo: cornetas en formación, detalle de un tambor con la inscripción Expiración y la percusión joven" aria-label="Ampliar la foto de ensayo · cornetas y tambores"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
     <figure class="g9 ensayo reveal-img"><img src="img/274afe626eeee813.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: trombón y trompetas con partituras en la calle" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>Nuestro idioma</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/11d87059b25ba74e.webp" data-titulo="Nuestro idioma · ensayo nocturno" data-alt="Tríptico nocturno de un ensayo: trombón y trompetas con partituras en la calle" aria-label="Ampliar la foto de ensayo · trombones y trompetas"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g10 ensayo reveal-img"><img src="img/eaac67299a330b29.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: cornetas, trompeta de perfil y bombardinos en formación" width="1080" height="1350" loading="lazy" decoding="async"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/d885afdfe24acbd8.webp" data-titulo=" · ensayo nocturno" data-alt="Tríptico nocturno de un ensayo: cornetas, trompeta de perfil y bombardinos en formación" aria-label="Ampliar la foto de ensayo · cornetas y bombardinos"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g10 ensayo reveal-img"><img src="img/eaac67299a330b29.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: cornetas, trompeta de perfil y bombardinos en formación" width="1080" height="1350" loading="lazy" decoding="async"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/d885afdfe24acbd8.webp" data-titulo="Ensayo nocturno" data-alt="Tríptico nocturno de un ensayo: cornetas, trompeta de perfil y bombardinos en formación" aria-label="Ampliar la foto de ensayo · cornetas y bombardinos"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
   </div>
 </section>
 
-<section class="cierre scene" id="contratar" data-scene="cierre" data-label="07 · Contrataciones">
+<section class="instagram" id="instagram" data-label="07 · Instagram">
+  <p class="palabra contorno ig-palabra" aria-hidden="true" data-px-x="0.18">Instagram · Instagram</p>
+  <div class="ancho">
+    <div class="ig-cab">
+      <div>
+        <p class="rotulo reveal"><span class="cap">07</span>Instagram</p>
+        <h2 class="reveal"><span class="linea"><span>Últimas</span></span><span class="linea" style="--d:.12s"><span><em>publicaciones</em></span></span></h2>
+      </div>
+      <div class="ig-lado reveal">
+        <p class="guion">@amexpiracionbailen</p>
+        <p class="texto">El día a día de la agrupación, tal y como lo contamos:
+        ensayos, cultos y calle, en nuestras tres publicaciones más recientes.</p>
+      </div>
+    </div>
+    <div class="ig-grid" id="igGrid">
+      <a class="ig-tarjeta" href="https://www.instagram.com/reel/DhdyPTduSTr/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel «Último domingo del año», del 27 de diciembre de 2026 (se abre en una pestaña nueva)">
+        <img src="img/instagram-5f4bb654c8a0d228.webp" sizes="(max-width:900px) 92vw, 380px" width="720" height="900" alt="El paso de la Borriquilla entre la multitud frente a un edificio con arcos, en el reel del último domingo del año" loading="lazy" decoding="async">
+        <span class="ig-velo" aria-hidden="true"></span>
+        <span class="ig-top"><span class="ig-fecha"><time datetime="2026-12-27">27 · DIC · 2026</time></span><span class="ig-reel"><i aria-hidden="true"></i>REEL</span></span>
+        <span class="ig-pie">
+          <span class="ig-cuenta">@amexpiracionbailen</span>
+          <span class="ig-texto">ÚLTIMO DOMINGO DEL AÑO</span>
+          <span class="ig-ver">VER PUBLICACIÓN<span aria-hidden="true">↗</span></span>
+        </span>
+      </a>
+      <a class="ig-tarjeta" href="https://www.instagram.com/p/DhQDl3uDlwB/" target="_blank" rel="noopener" aria-label="Ver en Instagram la publicación «Feliz Navidad», del 22 de diciembre de 2026 (se abre en una pestaña nueva)">
+        <img src="img/instagram-97252031a96f8b1c.webp" sizes="(max-width:900px) 92vw, 380px" width="720" height="900" alt="Cartel de Feliz Navidad con el banderín bordado en oro y la formación con tricornios de noche" loading="lazy" decoding="async">
+        <span class="ig-velo" aria-hidden="true"></span>
+        <span class="ig-top"><span class="ig-fecha"><time datetime="2026-12-22">22 · DIC · 2026</time></span></span>
+        <span class="ig-pie">
+          <span class="ig-cuenta">@amexpiracionbailen</span>
+          <span class="ig-texto">¡Feliz Navidad a todos! Desde la Agrupación Musical Stmo. Cristo de la Expiración os mandamos un abrazo enorme para estas fiestas…</span>
+          <span class="ig-ver">VER PUBLICACIÓN<span aria-hidden="true">↗</span></span>
+        </span>
+      </a>
+      <a class="ig-tarjeta" href="https://www.instagram.com/reel/DgnQGlftcAI/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel sobre la Múlica de Bailén, del 6 de diciembre de 2026 (se abre en una pestaña nueva)">
+        <img src="img/instagram-b48ceb0ed308badb.webp" sizes="(max-width:900px) 92vw, 380px" width="560" height="700" alt="El paso de la Múlica de noche, en el reel sobre su salida extraordinaria de 2022" loading="lazy" decoding="async">
+        <span class="ig-velo" aria-hidden="true"></span>
+        <span class="ig-top"><span class="ig-fecha"><time datetime="2026-12-06">06 · DIC · 2026</time></span><span class="ig-reel"><i aria-hidden="true"></i>REEL</span></span>
+        <span class="ig-pie">
+          <span class="ig-cuenta">@amexpiracionbailen</span>
+          <span class="ig-texto">La Múlica de Bailén llevo en el año 2022 agrupación musical por la salida extraordinaria…</span>
+          <span class="ig-ver">VER PUBLICACIÓN<span aria-hidden="true">↗</span></span>
+        </span>
+      </a>
+    </div>
+    <div class="ig-cierre reveal">
+      <p class="guion">Síguenos y camina con nosotros</p>
+      <a class="btn oro" href="https://www.instagram.com/amexpiracionbailen" target="_blank" rel="noopener" aria-label="Seguir a la agrupación en Instagram, @amexpiracionbailen (se abre en una pestaña nueva)">SEGUIR EN INSTAGRAM<span class="flecha-btn" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="cierre scene" id="contratar" data-scene="cierre" data-label="08 · Contrataciones">
   <div class="stage cierre-stage">
     <div class="fondo"><img src="img/e7573ef369333e07.webp" sizes="(max-aspect-ratio:2/3) 50svh, 75vw" alt="" loading="lazy" decoding="async"></div>
     <div class="velo"></div>
@@ -3716,7 +3876,9 @@ body{overflow-anchor:none}
      servidor, «api/datos» en el mismo dominio: allí vive la clave y
      la respuesta trae solo actuaciones y composiciones, con las que
      se re-renderizan la agenda, la próxima actuación de portada, el
-     calendario y el listado de marchas. Si ese endpoint no responde
+     calendario y el listado de marchas; si la respuesta trae además
+     las últimas publicaciones de Instagram, también esa sección,
+     siempre con las tres más recientes. Si ese endpoint no responde
      o no devuelve los datos en el formato esperado —como ocurre
      mientras la web vive fuera del servidor final—, se consulta
      como respaldo el archivo público de datos, y si tampoco
@@ -3881,7 +4043,7 @@ body{overflow-anchor:none}
     if(animAltura){ animAltura.cancel(); animAltura=null; }
     envoltura.style.height="";
     envoltura.classList.remove("filtrando");
-    lista.innerHTML="";
+    lista.replaceChildren();
     validas.forEach(function(c,i){
       var li=document.createElement("li");
       var etiquetas=Array.isArray(c.etiquetas)
@@ -3901,15 +4063,119 @@ body{overflow-anchor:none}
     aplicaBusqueda("instantaneo");
     actualizaContadoresMarchas(validas.length);
   }
+  /* últimas publicaciones de Instagram: si los datos traen el campo
+     «instagram» (fecha, tipo, url, texto e imagen de cada una), la
+     sección se re-renderiza con las tres más recientes; si no viene
+     o no trae tres publicaciones válidas, quedan las estáticas */
+  var MES_IG=["ENE","FEB","MAR","ABR","MAY","JUN",
+              "JUL","AGO","SEP","OCT","NOV","DIC"];
+  function extractoIg(texto){
+    var t=String(texto||"")
+      .replace(/[\uD83C-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F]/g,"")
+      .replace(/\s+/g," ").trim();
+    if(t.length>150){
+      t=t.slice(0,147);
+      var corte=t.lastIndexOf(" ");
+      if(corte>60) t=t.slice(0,corte);
+      t=t.replace(/[\s,;:]+$/,"")+"…";
+    }
+    return t;
+  }
+  function fechaIg(valor){
+    var s=String(valor||"").trim();
+    if(!s) return null;
+    if(/Z$|[+-]\d{2}:?\d{2}$/.test(s)){
+      var fecha=new Date(s);
+      if(isNaN(fecha)) return null;
+      var p=partesMadrid(fecha);
+      return {texto:p.day+" · "+MES_CORTO[normaliza(p.month)]+" · "+p.year,
+              iso:p.year+"-"+MES_NUM[normaliza(p.month)]+"-"+p.day,
+              orden:fecha.getTime()};
+    }
+    var m=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);
+    if(!m) return null;
+    var mes=parseInt(m[2],10), dia=parseInt(m[3],10);
+    if(mes<1||mes>12||dia<1||dia>31) return null;
+    return {texto:(dia<10?"0":"")+dia+" · "+MES_IG[mes-1]+" · "+m[1],
+            iso:m[1]+"-"+m[2]+"-"+m[3],
+            orden:Date.UTC(parseInt(m[1],10),mes-1,dia,
+                           parseInt(m[4]||"0",10),parseInt(m[5]||"0",10))};
+  }
+  function renderInstagram(publicaciones){
+    if(!Array.isArray(publicaciones)) return;
+    var grid=document.getElementById("igGrid");
+    if(!grid) return;
+    var validas=publicaciones.map(function(pub){
+      if(!pub) return null;
+      var url=String(pub.url||"").trim(),
+          imagen=String(pub.imagen||"").trim(),
+          fecha=fechaIg(pub.fecha);
+      if(!/^https:\/\/(www\.)?instagram\.com\//i.test(url)) return null;
+      if(!/^https:\/\/[^\s"']+$/.test(imagen)&&
+         !/^(assets|img)\/[^\s"']+$/.test(imagen)) return null;
+      if(!fecha) return null;
+      return {url:url,imagen:imagen,fecha:fecha,
+              reel:/video|reel/i.test(String(pub.tipo||"")),
+              texto:extractoIg(pub.texto)||
+                "Publicación de la agrupación en Instagram"};
+    }).filter(function(pub){ return pub; })
+      .sort(function(a,b){ return b.fecha.orden-a.fecha.orden; })
+      .slice(0,3);
+    if(validas.length<3) return;
+    var nuevas=validas.map(function(pub){
+      var tarjeta=el("a","ig-tarjeta");
+      tarjeta.href=pub.url; tarjeta.target="_blank"; tarjeta.rel="noopener";
+      tarjeta.setAttribute("aria-label",
+        "Ver en Instagram "+(pub.reel?"el reel":"la publicación")+
+        " del "+pub.fecha.texto+" (se abre en una pestaña nueva)");
+      var img=document.createElement("img");
+      img.src=pub.imagen; img.width=720; img.height=900;
+      img.alt="Publicación de Instagram de la agrupación: "+
+        pub.texto.slice(0,90);
+      img.loading="lazy"; img.decoding="async";
+      tarjeta.appendChild(img);
+      var velo=el("span","ig-velo"); velo.setAttribute("aria-hidden","true");
+      tarjeta.appendChild(velo);
+      var top=el("span","ig-top");
+      var chip=el("span","ig-fecha");
+      var tiempo=el("time",null,pub.fecha.texto);
+      tiempo.setAttribute("datetime",pub.fecha.iso);
+      chip.appendChild(tiempo); top.appendChild(chip);
+      if(pub.reel){
+        var insignia=el("span","ig-reel");
+        var triangulo=el("i"); triangulo.setAttribute("aria-hidden","true");
+        insignia.appendChild(triangulo);
+        insignia.appendChild(document.createTextNode("REEL"));
+        top.appendChild(insignia);
+      }
+      tarjeta.appendChild(top);
+      var pie=el("span","ig-pie");
+      pie.appendChild(el("span","ig-cuenta","@amexpiracionbailen"));
+      pie.appendChild(el("span","ig-texto",pub.texto));
+      var ver=el("span","ig-ver","VER PUBLICACIÓN");
+      var flecha=el("span",null,"↗");
+      flecha.setAttribute("aria-hidden","true");
+      ver.appendChild(flecha); pie.appendChild(ver);
+      tarjeta.appendChild(pie);
+      return tarjeta;
+    });
+    var viejas=Array.prototype.slice.call(
+      grid.querySelectorAll(".ig-tarjeta"));
+    if(desregistraFoco) desregistraFoco(viejas);
+    grid.replaceChildren();
+    nuevas.forEach(function(tarjeta){ grid.appendChild(tarjeta); });
+    if(registraFoco) registraFoco(nuevas);
+  }
   function datosValidos(datos,completos){
     if(!datos||typeof datos!=="object"||Array.isArray(datos))
       return false;
     var actuaciones=Array.isArray(datos.actuaciones),
-        composiciones=Array.isArray(datos.composiciones);
+        composiciones=Array.isArray(datos.composiciones),
+        instagram=Array.isArray(datos.instagram);
     /* al endpoint propio se le exige el formato completo; del
-       respaldo basta con que traiga alguna de las dos listas */
-    return completos ? actuaciones&&composiciones
-                     : actuaciones||composiciones;
+       respaldo basta con que traiga alguna de las listas */
+    return completos ? (actuaciones&&composiciones)||instagram
+                     : actuaciones||composiciones||instagram;
   }
   function pideDatos(url,espera,completos){
     return new Promise(function(resolve,reject){
@@ -3942,6 +4208,7 @@ body{overflow-anchor:none}
       .then(function(datos){
         try{ renderAgenda(datos.actuaciones); }catch(e){}
         try{ renderComposiciones(datos.composiciones); }catch(e){}
+        try{ renderInstagram(datos.instagram); }catch(e){}
         window.dispatchEvent(new Event("resize"));
       })
       .catch(function(){
@@ -4412,7 +4679,8 @@ body{overflow-anchor:none}
     ".agenda-foto",".agenda .rotulo",".agenda h2",".acto",".agenda .nota",
     ".herm-cap figure",".herm-cap .herm-texto",
     ".pasion-indice",".pasion-ficha .pasion-foto",".pasion-ficha .pasion-texto",
-    ".galeria>.ancho>*",".gal-grid figure","footer>*"
+    ".galeria>.ancho>*",".gal-grid figure",
+    ".ig-cab>*",".ig-tarjeta",".ig-cierre","footer>*"
   ].join(",");
   var itemsFoco=Array.prototype.slice.call(document.querySelectorAll(selectoresFoco))
     .map(function(el){
