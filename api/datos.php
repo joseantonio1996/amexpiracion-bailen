@@ -9,6 +9,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
 $key = getenv('GLISSANDOO_API_KEY');
+if (!$key) { $f = __DIR__ . '/../../privado/clave-glissandoo.txt'; if (is_readable($f)) $key = trim(file_get_contents($f)); }
 if (!$key) { http_response_code(500); echo '{"error":"sin clave"}'; exit; }
 $group = 'bWySUoWhN24mDIH6MpuF';
 $api = 'https://api.glissandoo.com/v1';
