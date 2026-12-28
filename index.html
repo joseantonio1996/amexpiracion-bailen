@@ -7,9 +7,20 @@
 <meta name="description" content="Agrupación Musical Santísimo Cristo de la Expiración de Bailén (Jaén), creada en 2014. Historia, agenda de actuaciones, uniformidad, repertorio de 70 marchas, hermandades de Pasión y Gloria y contratación.">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://amexpiracion.es/">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agrupación Musical Stmo. Cristo de la Expiración de Bailén">
+<meta property="og:title" content="Agrupación Musical Santísimo Cristo de la Expiración de Bailén">
+<meta property="og:description" content="Desde 2014. Historia, próximas actuaciones, repertorio, hermandades y contrataciones.">
+<meta property="og:url" content="https://amexpiracion.es/">
+<meta property="og:image" content="https://amexpiracion.es/vista-previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agrupación Musical Santísimo Cristo de la Expiración de Bailén">
+<meta name="twitter:description" content="Desde 2014. Historia, próximas actuaciones, repertorio, hermandades y contrataciones.">
+<meta name="twitter:image" content="https://amexpiracion.es/vista-previa.png">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -418,10 +429,10 @@ footer a:hover{color:var(--oro2)}
   .g7{grid-column:1/13;aspect-ratio:4/3;margin-top:.5rem}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal,.linea>span{opacity:1;transform:none;transition:none}
-  .hero-baja i{animation:none}
-  .acto{transition:none}
+  html:not(.movimiento-forzado){scroll-behavior:auto}
+  html:not(.movimiento-forzado) .reveal,html:not(.movimiento-forzado) .linea>span{opacity:1;transform:none;transition:none}
+  html:not(.movimiento-forzado) .hero-baja i{animation:none}
+  html:not(.movimiento-forzado) .acto{transition:none}
 }
 
 /* ============================================================
@@ -703,11 +714,11 @@ footer a:hover::after{transform:scaleX(1);transform-origin:0 50%}
   .acto .acciones{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .menu-movil a,.menu-pie{opacity:1;transform:none}
-  .det-panel{clip-path:none!important}
-  .reveal-img{clip-path:none}
-  #flotante{transform:none}
+  html:not(.movimiento-forzado) *,html:not(.movimiento-forzado) *::before,html:not(.movimiento-forzado) *::after{animation:none!important;transition:none!important}
+  html:not(.movimiento-forzado) .menu-movil a,html:not(.movimiento-forzado) .menu-pie{opacity:1;transform:none}
+  html:not(.movimiento-forzado) .det-panel{clip-path:none!important}
+  html:not(.movimiento-forzado) .reveal-img{clip-path:none}
+  html:not(.movimiento-forzado) #flotante{transform:none}
 }
 
 /* correcciones de integración */
@@ -832,8 +843,8 @@ html.motion .capitulo{left:3rem}
   .sala-pista{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .sala-pieza{opacity:1;transform:translateY(var(--desfase))}
-  .sala-rail{scroll-behavior:auto}
+  html:not(.movimiento-forzado) .sala-pieza{opacity:1;transform:translateY(var(--desfase))}
+  html:not(.movimiento-forzado) .sala-rail{scroll-behavior:auto}
 }
 
 /* ============================================================
@@ -1049,7 +1060,7 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
   body{overflow-x:clip}
   .sala-rail.rueda{scroll-snap-type:none}
 }
-@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+@media (min-width:901px){
   /* respaldo vh para navegadores de escritorio sin svh */
   html.motion .stage{height:100vh;height:100svh}
   html.motion .hero{height:260vh;height:260svh}
@@ -1077,7 +1088,7 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
   #contratar{scroll-margin-top:-78svh}
 }
 /* portátil bajo (1280×720 y similares): la escena fijada cabe entera */
-@media (min-width:901px) and (max-height:840px) and (prefers-reduced-motion:no-preference){
+@media (min-width:901px) and (max-height:840px){
   .hist-cuerpo{padding-top:4.6rem;padding-bottom:1.6rem}
   .hist-cuerpo h2{font-size:3.6rem;margin:.45rem 0 .8rem}
   .hist-cuerpo .texto{font-size:.96rem;line-height:1.55}
@@ -1103,7 +1114,7 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
   .paso-frase{padding-bottom:3rem}
   .paso-frase .grande{font-size:3.4rem}
 }
-@media (min-width:901px) and (max-height:700px) and (prefers-reduced-motion:no-preference){
+@media (min-width:901px) and (max-height:700px){
   .hist-cuerpo{padding-top:4rem}
   .hist-cuerpo h2{font-size:3rem}
   .hist-cuerpo .texto{font-size:.9rem;line-height:1.5}
@@ -1126,10 +1137,10 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
     brightness(calc(.89 + var(--foco-sala)*.11))}
 }
 @media (prefers-reduced-motion:reduce){
-  .focus-item,.sala-pieza,.gal-grid figure,.acto{opacity:1!important;filter:none!important}
-  .sala::before,.sala::after{transform:scaleX(1)}
-  #visor{transition:none}
-  .lista li.entrando,.lista li.destello,.cuenta-atras{animation:none!important}
+  html:not(.movimiento-forzado) .focus-item,html:not(.movimiento-forzado) .sala-pieza,html:not(.movimiento-forzado) .gal-grid figure,html:not(.movimiento-forzado) .acto{opacity:1!important;filter:none!important}
+  html:not(.movimiento-forzado) .sala::before,html:not(.movimiento-forzado) .sala::after{transform:scaleX(1)}
+  html:not(.movimiento-forzado) #visor{transition:none}
+  html:not(.movimiento-forzado) .lista li.entrando,html:not(.movimiento-forzado) .lista li.destello,html:not(.movimiento-forzado) .cuenta-atras{animation:none!important}
 }
 
 /* ============================================================
@@ -1137,7 +1148,7 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
    al asomar. Mismo contenido y transiciones, ~40% menos scroll
    en móvil y reducción moderada en escritorio.
    ============================================================ */
-@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+@media (min-width:901px){
   html.motion .hero{height:205vh;height:205svh}
   html.motion .historia{height:295vh;height:295svh}
   html.motion .paso{height:175vh;height:175svh}
@@ -1403,7 +1414,7 @@ html.motion .herm-texto.focus-item{--blur-max:2px}
   .herm-cierre{margin-top:2.7rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .herm-cap figure{clip-path:none!important}
+  html:not(.movimiento-forzado) .herm-cap figure{clip-path:none!important}
 }
 
 /* recorrido por días (Pasión) y por festividad (Gloria) */
@@ -1537,7 +1548,7 @@ html.motion .pasion-ficha .pasion-texto.focus-item{--blur-max:2px}
   .pasion-tira button{flex:1 1 0;width:auto;height:72px;min-height:44px}
 }
 @media (prefers-reduced-motion:reduce){
-  .pasion-foto{clip-path:none!important}
+  html:not(.movimiento-forzado) .pasion-foto{clip-path:none!important}
 }
 
 /* Gloria: mismo sistema que Pasión, en clave luminosa —
@@ -1592,9 +1603,9 @@ html.motion .hero-cirio{opacity:calc(.85 - var(--p)*.55)}
 /* respiración lentísima: solo escritorio y sin movimiento reducido.
    La pausa fuera de pantalla / en segundo plano la pone el JS
    con .cirio-pausado. Solo transform/opacity: sin repintados. */
-@media (min-width:901px) and (prefers-reduced-motion:no-preference){
-  .hero-cirio{animation:cirio 11s ease-in-out infinite alternate;will-change:transform,opacity}
-  .hero-cirio.cirio-pausado{animation-play-state:paused}
+@media (min-width:901px){
+  html.motion .hero-cirio{animation:cirio 11s ease-in-out infinite alternate;will-change:transform,opacity}
+  html.motion .hero-cirio.cirio-pausado{animation-play-state:paused}
 }
 @keyframes cirio{
   from{transform:translateY(-50%) scale(.985);opacity:.72}
@@ -2051,7 +2062,7 @@ body{overflow-anchor:none}
   .filtros button:last-child{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){
-  .sin-resultados.visible{animation:none}
+  html:not(.movimiento-forzado) .sin-resultados.visible{animation:none}
 }
 /* pies con alma: serif itálica en vez de rótulo genérico */
 .hist-foto figcaption,.agenda-foto figcaption,.gal-grid figcaption,
@@ -2162,22 +2173,26 @@ html.motion .ig-tarjeta.focus-item{--blur-max:4.5px;
   .ig-cierre{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){
-  .ig-tarjeta img,.ig-pie::before,.ig-ver span{transition:none}
-  .ig-tarjeta:hover img,.ig-tarjeta:focus-visible img{transform:none}
+  html:not(.movimiento-forzado) .ig-tarjeta img,html:not(.movimiento-forzado) .ig-pie::before,html:not(.movimiento-forzado) .ig-ver span{transition:none}
+  html:not(.movimiento-forzado) .ig-tarjeta:hover img,html:not(.movimiento-forzado) .ig-tarjeta:focus-visible img{transform:none}
 }
+/* aviso solo cuando se comprueba que las animaciones no están
+   funcionando (el sistema pide reducir el movimiento —en Windows,
+   «Efectos de animación» apagado hace que Chrome de escritorio lo
+   pida— o el motor no llega a pintar): el botón no existe en el
+   HTML, lo crea el script únicamente en ese caso, y la persona
+   puede activar las animaciones aquí mismo, sin tocar su sistema */
+html.movimiento-forzado{scroll-behavior:smooth}
+#movimientoBtn{position:fixed;left:1rem;z-index:85;max-width:min(80vw,350px);
+  bottom:max(1rem,calc(env(safe-area-inset-bottom,0px) + .6rem),var(--bottom-padding,0px));
+  background:rgba(16,14,12,.92);color:var(--marfil2);border:1px solid rgba(201,162,75,.55);
+  font-family:var(--rotulo);font-size:.62rem;letter-spacing:.18em;line-height:1.7;
+  text-align:left;padding:.8rem 1rem;min-height:44px;cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 16px 38px rgba(0,0,0,.55)}
+#movimientoBtn b{color:var(--oro2);font-weight:600}
+#movimientoBtn:hover{border-color:var(--oro2);color:var(--marfil)}
 </style>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Agrupación Musical Stmo. Cristo de la Expiración de Bailén">
-<meta property="og:title" content="Agrupación Musical Santísimo Cristo de la Expiración de Bailén">
-<meta property="og:description" content="Desde 2014. Historia, próximas actuaciones, repertorio, hermandades y contrataciones.">
-<meta property="og:url" content="https://amexpiracion.es/">
-<meta property="og:image" content="https://amexpiracion.es/vista-previa.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Agrupación Musical Santísimo Cristo de la Expiración de Bailén">
-<meta name="twitter:description" content="Desde 2014. Historia, próximas actuaciones, repertorio, hermandades y contrataciones.">
-<meta name="twitter:image" content="https://amexpiracion.es/vista-previa.png">
 </head>
 <body class="en-portada">
 <a class="salta" href="#historia">SALTAR AL CONTENIDO</a>
@@ -2387,7 +2402,11 @@ html.motion .ig-tarjeta.focus-item{--blur-max:4.5px;
 <section class="uniformidad scene" id="uniformidad" data-scene="uniformidad" data-label="03 · Uniformidad">
   <div class="stage uni-stage">
     <article class="panel gala">
-      <img src="img/f39fcf4951f68e8c.webp" sizes="(max-width:900px) 150vw, 115vw" alt="La formación de espaldas, con tricornio y uniforme de gala, siguiendo al paso de la Expiración por una calle de Bailén" width="1600" height="900" loading="lazy" decoding="async">
+      <!-- gala a resolución original (1600×900): el panel es alto y
+           object-fit:cover escala la foto más allá del ancho del
+           panel, por eso sizes supera 100vw y el navegador sirve
+           la variante completa en escritorio grande y en móvil -->
+      <img src="img/uniforme-gala-1280-v2.webp" srcset="img/uniforme-gala-960-v2.webp 960w, img/uniforme-gala-1280-v2.webp 1280w, img/uniforme-gala-1600-v2.webp 1600w" sizes="(max-width:900px) 150vw, 115vw" alt="La formación de espaldas, con tricornio y uniforme de gala, siguiendo al paso de la Expiración por una calle de Bailén" width="1600" height="900" loading="lazy" decoding="async">
       <div class="pie">
         <p class="rotulo">Uniforme de gala</p>
         <h3>Tricornios en la noche de Bailén</h3>
@@ -2397,10 +2416,13 @@ html.motion .ig-tarjeta.focus-item{--blur-max:4.5px;
     <article class="panel verano">
       <div class="verano-fotos">
         <figure>
-          <img src="img/ec1806c17c61f588.webp" sizes="(max-width:900px) 115vw, 60vw" alt="Bombardinos con camisa blanca de verano y monograma EXP en rojo tocando de noche en la calle" width="2560" height="1183" loading="lazy" decoding="async">
+          <!-- verano a resolución original (2560×1183, firma JAMS y
+               escudo incluidos): en escritorio retina se sirve la
+               variante completa; en pantallas 1× y móvil, la ligera -->
+          <img src="img/uniforme-verano-bombardinos-1280-v2.webp" srcset="img/uniforme-verano-bombardinos-960-v2.webp 960w, img/uniforme-verano-bombardinos-1280-v2.webp 1280w, img/uniforme-verano-bombardinos-1920-v2.webp 1920w, img/uniforme-verano-bombardinos-2560-v2.webp 2560w" sizes="(max-width:900px) 115vw, 60vw" alt="Bombardinos con camisa blanca de verano y monograma EXP en rojo tocando de noche en la calle" width="2560" height="1183" loading="lazy" decoding="async">
         </figure>
         <figure>
-          <img src="img/0fe6d6dcd7ac4776.webp" sizes="(max-width:900px) 115vw, 60vw" alt="Trompetas con camisa blanca de verano y monograma EXP en rojo en formación nocturna" width="2560" height="1183" loading="lazy" decoding="async">
+          <img src="img/uniforme-verano-trompetas-1280-v2.webp" srcset="img/uniforme-verano-trompetas-960-v2.webp 960w, img/uniforme-verano-trompetas-1280-v2.webp 1280w, img/uniforme-verano-trompetas-1920-v2.webp 1920w, img/uniforme-verano-trompetas-2560-v2.webp 2560w" sizes="(max-width:900px) 115vw, 60vw" alt="Trompetas con camisa blanca de verano y monograma EXP en rojo en formación nocturna" width="2560" height="1183" loading="lazy" decoding="async">
         </figure>
         <div class="pie">
           <p class="rotulo">Uniforme de verano</p>
@@ -3201,16 +3223,16 @@ html.motion .ig-tarjeta.focus-item{--blur-max:4.5px;
   </div>
   <p class="palabra contorno" aria-hidden="true" data-px-x="0.22">Expiración · Expiración</p>
   <div class="gal-grid">
-    <figure class="g1 reveal-img"><img src="img/d7fca2d13018b6f0.webp" sizes="(max-width:900px) 92vw, 680px" alt="El banderín y la formación con tricornios en una noche de procesión" loading="lazy" decoding="async" data-px="0.05"><figcaption>el dorado del tricornio en la noche</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/c25eb6a781b6573a.webp" data-titulo="el dorado del tricornio en la noche · el banderín abre la formación" data-alt="El banderín y la formación con tricornios en una noche de procesión" aria-label="Ampliar la foto de la formación de noche"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g2 reveal-img"><img src="img/d336c1a99c2f468d.webp" sizes="(max-width:900px) 48vw, 430px" alt="El Cristo del remate del banderín ante la fachada y el reloj del ayuntamiento de Bailén" loading="lazy" decoding="async" data-px="0.09"><figcaption>de nuestra tierra</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/8140626bcefa9431.webp" data-titulo="de nuestra tierra · ayuntamiento de Bailén" data-alt="El Cristo del remate del banderín ante la fachada y el reloj del ayuntamiento de Bailén" aria-label="Ampliar la foto del Cristo del remate ante el ayuntamiento"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g3 ensayo reveal-img"><img src="img/fcdbd3cb46c05cb3.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: trompetas en la calle, un trompetista con un bebé en brazos y la tuba en primer plano" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>Aquí se crece entre marchas</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/ff94a5b65ecf2d6b.webp" data-titulo="Aquí se crece entre marchas · trompetas, un bebé en brazos y la tuba" data-alt="Tríptico nocturno de un ensayo: trompetas en la calle, un trompetista con un bebé en brazos y la tuba en primer plano" aria-label="Ampliar la foto de ensayo · trompetas y tuba"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g4 reveal-img"><img src="img/a8aabb57f8893769.webp" sizes="(max-width:900px) 146vw, 79vw" alt="Bombardinos con camisa blanca de verano y monograma EXP en rojo" loading="lazy" decoding="async" data-px="0.04"><figcaption>El blanco del verano, a pleno pulmón</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/3953a8ed161f2c48.webp" data-titulo="El blanco del verano, a pleno pulmón · EXP en rojo" data-alt="Bombardinos con camisa blanca de verano y monograma EXP en rojo" aria-label="Ampliar la foto de los bombardinos"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g5 reveal-img"><img src="img/82613eff5a9d39a5.webp" sizes="(max-width:900px) 146vw, 80vw" alt="Trompetas con camisa blanca de verano en formación nocturna" loading="lazy" decoding="async" data-px="0.1"><figcaption>Nuestra trompetería</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/3decb18544c7862a.webp" data-titulo="Nuestra trompetería · camisa blanca" data-alt="Trompetas con camisa blanca de verano en formación nocturna" aria-label="Ampliar la foto de las trompetas"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g6 reveal-img"><img src="img/54efd36ab74a0275.webp" sizes="(max-width:900px) 59vw, 510px" alt="Detalle del bordado del banderín con el Alfa y la Omega en oro sobre terciopelo rojo" loading="lazy" decoding="async" data-px="0.06"><figcaption>Principio y fin, bordados en oro</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/7a24bcaa3940a8e4.webp" data-titulo="Principio y fin, bordados en oro" data-alt="Detalle del bordado del banderín con el Alfa y la Omega en oro sobre terciopelo rojo" aria-label="Ampliar el detalle del bordado Alfa y Omega"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g7 reveal-img"><img src="img/abce8fab74776141.webp" sizes="(max-width:900px) 45vw, 680px" alt="Tricornios siguiendo al paso por una calle estrecha al atardecer" loading="lazy" decoding="async" data-px="0.045"><figcaption>Al caer la tarde</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/d3b58042cee795ca.webp" data-titulo="Al caer la tarde · calle estrecha, última luz" data-alt="Tricornios siguiendo al paso por una calle estrecha al atardecer" aria-label="Ampliar la foto tras el paso al atardecer"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g8 ensayo reveal-img"><img src="img/43e388f41370488d.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: cornetas en formación, detalle de un tambor con la inscripción Expiración y la percusión joven" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>El tambor dice Expiración</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/bb4e75869a0b11e5.webp" data-titulo="El tambor dice Expiración · ensayo de cornetas y percusión" data-alt="Tríptico nocturno de un ensayo: cornetas en formación, detalle de un tambor con la inscripción Expiración y la percusión joven" aria-label="Ampliar la foto de ensayo · cornetas y tambores"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g9 ensayo reveal-img"><img src="img/274afe626eeee813.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: trombón y trompetas con partituras en la calle" width="1080" height="1350" loading="lazy" decoding="async"><figcaption>Nuestro idioma</figcaption><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/11d87059b25ba74e.webp" data-titulo="Nuestro idioma · ensayo nocturno" data-alt="Tríptico nocturno de un ensayo: trombón y trompetas con partituras en la calle" aria-label="Ampliar la foto de ensayo · trombones y trompetas"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
-    <figure class="g10 ensayo reveal-img"><img src="img/eaac67299a330b29.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: cornetas, trompeta de perfil y bombardinos en formación" width="1080" height="1350" loading="lazy" decoding="async"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/d885afdfe24acbd8.webp" data-titulo="Ensayo nocturno" data-alt="Tríptico nocturno de un ensayo: cornetas, trompeta de perfil y bombardinos en formación" aria-label="Ampliar la foto de ensayo · cornetas y bombardinos"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g1 reveal-img"><img src="img/d7fca2d13018b6f0.webp" sizes="(max-width:900px) 92vw, 680px" alt="El banderín y la formación con tricornios en una noche de procesión" loading="lazy" decoding="async" data-px="0.05"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/c25eb6a781b6573a.webp" data-titulo="" data-alt="El banderín y la formación con tricornios en una noche de procesión" aria-label="Ampliar la foto de la formación de noche"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g2 reveal-img"><img src="img/d336c1a99c2f468d.webp" sizes="(max-width:900px) 48vw, 430px" alt="El Cristo del remate del banderín ante la fachada y el reloj del ayuntamiento de Bailén" loading="lazy" decoding="async" data-px="0.09"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/8140626bcefa9431.webp" data-titulo="" data-alt="El Cristo del remate del banderín ante la fachada y el reloj del ayuntamiento de Bailén" aria-label="Ampliar la foto del Cristo del remate ante el ayuntamiento"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g3 ensayo reveal-img"><img src="img/fcdbd3cb46c05cb3.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: trompetas en la calle, un trompetista con un bebé en brazos y la tuba en primer plano" width="1080" height="1350" loading="lazy" decoding="async"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/ff94a5b65ecf2d6b.webp" data-titulo="" data-alt="Tríptico nocturno de un ensayo: trompetas en la calle, un trompetista con un bebé en brazos y la tuba en primer plano" aria-label="Ampliar la foto de ensayo · trompetas y tuba"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g4 reveal-img"><img src="img/a8aabb57f8893769.webp" sizes="(max-width:900px) 146vw, 79vw" alt="Bombardinos con camisa blanca de verano y monograma EXP en rojo" loading="lazy" decoding="async" data-px="0.04"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/3953a8ed161f2c48.webp" data-titulo="" data-alt="Bombardinos con camisa blanca de verano y monograma EXP en rojo" aria-label="Ampliar la foto de los bombardinos"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g5 reveal-img"><img src="img/82613eff5a9d39a5.webp" sizes="(max-width:900px) 146vw, 80vw" alt="Trompetas con camisa blanca de verano en formación nocturna" loading="lazy" decoding="async" data-px="0.1"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/3decb18544c7862a.webp" data-titulo="" data-alt="Trompetas con camisa blanca de verano en formación nocturna" aria-label="Ampliar la foto de las trompetas"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g6 reveal-img"><img src="img/54efd36ab74a0275.webp" sizes="(max-width:900px) 59vw, 510px" alt="Detalle del bordado del banderín con el Alfa y la Omega en oro sobre terciopelo rojo" loading="lazy" decoding="async" data-px="0.06"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/7a24bcaa3940a8e4.webp" data-titulo="" data-alt="Detalle del bordado del banderín con el Alfa y la Omega en oro sobre terciopelo rojo" aria-label="Ampliar el detalle del bordado Alfa y Omega"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g7 reveal-img"><img src="img/abce8fab74776141.webp" sizes="(max-width:900px) 45vw, 680px" alt="Tricornios siguiendo al paso por una calle estrecha al atardecer" loading="lazy" decoding="async" data-px="0.045"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/d3b58042cee795ca.webp" data-titulo="" data-alt="Tricornios siguiendo al paso por una calle estrecha al atardecer" aria-label="Ampliar la foto tras el paso al atardecer"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g8 ensayo reveal-img"><img src="img/43e388f41370488d.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: cornetas en formación, detalle de un tambor con la inscripción Expiración y la percusión joven" width="1080" height="1350" loading="lazy" decoding="async"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/bb4e75869a0b11e5.webp" data-titulo="" data-alt="Tríptico nocturno de un ensayo: cornetas en formación, detalle de un tambor con la inscripción Expiración y la percusión joven" aria-label="Ampliar la foto de ensayo · cornetas y tambores"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g9 ensayo reveal-img"><img src="img/274afe626eeee813.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: trombón y trompetas con partituras en la calle" width="1080" height="1350" loading="lazy" decoding="async"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/11d87059b25ba74e.webp" data-titulo="" data-alt="Tríptico nocturno de un ensayo: trombón y trompetas con partituras en la calle" aria-label="Ampliar la foto de ensayo · trombones y trompetas"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
+    <figure class="g10 ensayo reveal-img"><img src="img/eaac67299a330b29.webp" sizes="(max-width:900px) 46vw, 400px" alt="Tríptico nocturno de un ensayo: cornetas, trompeta de perfil y bombardinos en formación" width="1080" height="1350" loading="lazy" decoding="async"><button type="button" class="gal-btn" data-grupo="galeria" data-visor="img/d885afdfe24acbd8.webp" data-titulo="" data-alt="Tríptico nocturno de un ensayo: cornetas, trompeta de perfil y bombardinos en formación" aria-label="Ampliar la foto de ensayo · cornetas y bombardinos"><span class="ampliar" aria-hidden="true">＋</span></button></figure>
   </div>
 </section>
 
@@ -3226,12 +3248,15 @@ html.motion .ig-tarjeta.focus-item{--blur-max:4.5px;
       acompañamientos en Semana Santa, procesiones de Gloria, cultos, conciertos y certámenes,
       con la solemnidad y el respeto que merece cada titular y un repertorio cuidado de 70 marchas.
       Si vuestra hermandad desea contar con la agrupación, escribidnos con la fecha, la localidad
-      y el acto; estudiaremos cada propuesta con el compromiso que merece.</p>
+      y el acto; estudiaremos cada propuesta con el compromiso que merece.
+      Para cualquier otro asunto, nuestro correo general es
+      <a href="mailto:info@amexpiracion.es">info@amexpiracion.es</a>.</p>
       <div class="botones">
         <a class="btn oro" href="https://www.instagram.com/amexpiracionbailen" target="_blank" rel="noopener" aria-label="Instagram de la agrupación, @amexpiracionbailen (se abre en una pestaña nueva)">INSTAGRAM · @AMEXPIRACIONBAILEN<span class="externo" aria-hidden="true">↗</span></a>
         <a class="btn linea" href="https://x.com/AMExpiracionB" target="_blank" rel="noopener" aria-label="X de la agrupación, @AMExpiracionB (se abre en una pestaña nueva)">X · @AMEXPIRACIONB<span class="externo" aria-hidden="true">↗</span></a>
         <a class="btn linea" href="https://www.facebook.com/expiracionbailen" target="_blank" rel="noopener" aria-label="Facebook de la agrupación (se abre en una pestaña nueva)">FACEBOOK<span class="externo" aria-hidden="true">↗</span></a>
         <a class="btn linea" href="mailto:contrataciones@amexpiracion.es?subject=Contrataci%C3%B3n" aria-label="Escribir un correo de contratación a contrataciones@amexpiracion.es">CONTRATACIONES@AMEXPIRACION.ES<span class="externo" aria-hidden="true">→</span></a>
+        <a class="btn linea" href="mailto:info@amexpiracion.es" aria-label="Escribir un correo general a info@amexpiracion.es, para asuntos que no sean contrataciones">INFO@AMEXPIRACION.ES<span class="externo" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -3240,7 +3265,7 @@ html.motion .ig-tarjeta.focus-item{--blur-max:4.5px;
 <footer>
   <p class="firma">EXPIRACI<span>Ó</span>N</p>
   <p>Agrupación Musical Santísimo Cristo de la Expiración · Bailén (Jaén) · Creada en 2014<br>Fotografía · Sergio Anula · Antonio Piñero · J. Antonio Martínez · Manu Esteban<br>Web realizada por José Antonio Martínez Serrano</p>
-  <p><a href="https://www.instagram.com/amexpiracionbailen" target="_blank" rel="noopener">Instagram</a>·<a href="https://www.facebook.com/expiracionbailen" target="_blank" rel="noopener">Facebook</a>·<a href="https://x.com/AMExpiracionB" target="_blank" rel="noopener">X</a>·<a href="mailto:contrataciones@amexpiracion.es?subject=Contrataci%C3%B3n">contrataciones@amexpiracion.es</a>·<a href="#inicio">Volver arriba ↑</a></p>
+  <p><a href="https://www.instagram.com/amexpiracionbailen" target="_blank" rel="noopener">Instagram</a>·<a href="https://www.facebook.com/expiracionbailen" target="_blank" rel="noopener">Facebook</a>·<a href="https://x.com/AMExpiracionB" target="_blank" rel="noopener">X</a>·<a href="mailto:contrataciones@amexpiracion.es?subject=Contrataci%C3%B3n">contrataciones@amexpiracion.es</a>·<a href="mailto:info@amexpiracion.es">info@amexpiracion.es</a>·<a href="#inicio">Volver arriba ↑</a></p>
 </footer>
 <div id="flotante" hidden>
   <a class="btn oro contratar-flotante" href="#contratar">CONTRATACIONES<span class="flecha-btn" aria-hidden="true">→</span></a>
@@ -4554,12 +4579,15 @@ html.motion .ig-tarjeta.focus-item{--blur-max:4.5px;
       window.scrollTo({top:destino,behavior:"smooth"});
     });
   });
-  if(reducido){
-    document.querySelectorAll(".acto").forEach(function(a){ a.classList.add("activo"); });
-    return;
-  }
-
-  /* ---------- motor de escenas con interpolación ---------- */
+  /* ---------- motor de escenas con interpolación ----------
+     Arranca de inmediato salvo que el sistema pida reducir el
+     movimiento; en ese caso la página queda estática pero ofrece
+     activarlo aquí (en Chrome de escritorio esa preferencia viene
+     de Windows y puede estar apagada sin que la persona lo sepa,
+     mientras en el móvil las animaciones sí se ven). */
+  var motorArrancado=false, despiertaMotor=null;
+  function arrancaMotor(){
+  if(motorArrancado) return; motorArrancado=true;
   document.documentElement.classList.add("motion");
   var anosFondo=Array.prototype.slice.call(document.querySelectorAll(".hist-ano-fondo span"));
   var fotosHist=Array.prototype.slice.call(document.querySelectorAll(".hist-foto img[data-cap-img]"));
@@ -4670,7 +4698,15 @@ html.motion .ig-tarjeta.focus-item{--blur-max:4.5px;
     if(!corriendo){ corriendo=true; antesPintar=0; requestAnimationFrame(pintar); }
   }
   window.addEventListener("scroll",despierta,{passive:true});
+  /* la rueda y el teclado despiertan el motor aunque el primer
+     evento scroll llegue tarde o agrupado por el navegador */
+  window.addEventListener("wheel",despierta,{passive:true});
+  window.addEventListener("touchmove",despierta,{passive:true});
+  window.addEventListener("keydown",despierta);
+  if(window.visualViewport)
+    window.visualViewport.addEventListener("resize",despierta);
   window.addEventListener("resize",function(){ despierta(); pintaChrome(); });
+  despiertaMotor=despierta;
   despierta();
   window.addEventListener("load",function(){ despierta(); pintaChrome(); });
 
@@ -4771,8 +4807,156 @@ html.motion .ig-tarjeta.focus-item{--blur-max:4.5px;
     });
   };
   window.addEventListener("scroll",despiertaFoco,{passive:true});
+  window.addEventListener("wheel",despiertaFoco,{passive:true});
+  window.addEventListener("touchmove",despiertaFoco,{passive:true});
   window.addEventListener("resize",despiertaFoco);
   window.addEventListener("load",despiertaFoco);
+  }
+  /* ---------- ¿se están cargando las animaciones? ----------
+     Sí se puede saber, y sin coste de rendimiento: no queda ningún
+     temporizador ni observador permanente vigilando.
+     1) Si el sistema pide reducir el movimiento, el navegador lo
+        dice directamente (prefers-reduced-motion) y el motor ni
+        arranca: la página está estática con seguridad.
+     2) Si no lo pide, el motor arranca y la autocomprobación es
+        deliberadamente conservadora, para no dar falsos positivos
+        en una carga normal (imágenes decodificando, hilo principal
+        ocupado, pestaña en segundo plano…): espera a que la página
+        termine de cargar (load) y a un momento de reposo (idle),
+        y si para entonces el motor ya ha pintado su progreso
+        (--p en alguna escena) se apaga para siempre sin mostrar
+        nada. Solo si --p no aparece se observa durante una ventana
+        larga, se despierta el motor y se reintenta una segunda
+        vez; únicamente tras ese reintento, con cero fotogramas
+        pintados o con --p todavía ausente, se concluye que las
+        animaciones no están funcionando. Si el motor está activo,
+        el botón nunca se muestra.
+     El botón no existe en la página: solo se crea si una de las
+     dos vías confirma que las animaciones no están funcionando.
+     En una carga normal nunca aparece. */
+  var botonMovimientoMostrado=false, comprobacionHecha=false;
+  function muestraBotonMovimiento(texto){
+    if(botonMovimientoMostrado) return;
+    /* nunca si el motor está activo y pintando: en ese caso las
+       animaciones sí se están cargando, aunque vayan lentas */
+    if(!reducido&&motorActivo()){ comprobacionHecha=true; return; }
+    botonMovimientoMostrado=true;
+    var btn=document.createElement("button");
+    btn.type="button"; btn.id="movimientoBtn";
+    btn.appendChild(document.createTextNode(texto+" "));
+    var b=document.createElement("b");
+    b.textContent="Activar animaciones";
+    btn.appendChild(b);
+    btn.addEventListener("click",function(){
+      btn.remove();
+      reducido=false;
+      document.documentElement.classList.add("movimiento-forzado");
+      try{
+        if(motorArrancado&&despiertaMotor) despiertaMotor();
+        else arrancaMotor();
+        comprobacionHecha=true;
+      }catch(e){
+        motorArrancado=false; botonMovimientoMostrado=false;
+        muestraBotonMovimiento(texto);
+        return;
+      }
+      window.dispatchEvent(new Event("resize"));
+    });
+    document.body.appendChild(btn);
+  }
+  function motorPintando(){
+    if(!document.documentElement.classList.contains("motion")) return false;
+    var escenas=document.querySelectorAll("[data-scene]");
+    for(var i=0;i<escenas.length;i++)
+      if(escenas[i].style.getPropertyValue("--p")) return true;
+    /* las capas de parallax también delatan que el motor pintó,
+       por si ninguna escena estaba cerca del viewport */
+    var capas=document.querySelectorAll("[data-px],[data-px-x]");
+    for(var j=0;j<capas.length;j++)
+      if(capas[j].style.transform) return true;
+    return false;
+  }
+  function motorActivo(){
+    return motorArrancado&&motorPintando();
+  }
+  /* en segundo plano el navegador pausa los fotogramas a propósito:
+     eso no es un fallo; la comprobación se pospone hasta volver a
+     estar visible y empieza de cero, sin contar el tiempo oculto */
+  function esperaVisible(){
+    document.addEventListener("visibilitychange",function alVolver(){
+      if(document.hidden) return;
+      document.removeEventListener("visibilitychange",alVolver);
+      programaComprobacion();
+    });
+  }
+  function enReposo(fn){
+    if(window.requestIdleCallback)
+      window.requestIdleCallback(fn,{timeout:2500});
+    else setTimeout(fn,900);
+  }
+  /* la comprobación no empieza en plena carga: espera al evento
+     load (si aún no llegó) y después a un momento de reposo, para
+     que la decodificación de imágenes o un hilo principal ocupado
+     no se confundan con animaciones que no cargan */
+  function programaComprobacion(){
+    if(comprobacionHecha||botonMovimientoMostrado) return;
+    if(document.readyState==="complete") enReposo(function(){
+      compruebaAnimaciones(1);
+    });
+    else window.addEventListener("load",function(){
+      enReposo(function(){ compruebaAnimaciones(1); });
+    },{once:true});
+  }
+  function compruebaAnimaciones(intento){
+    if(comprobacionHecha||botonMovimientoMostrado) return;
+    /* caso normal: para cuando la página cargó y quedó en reposo,
+       el motor ya pintó --p; se apaga sin mostrar nada y sin dejar
+       temporizadores ni observadores */
+    if(motorActivo()){ comprobacionHecha=true; return; }
+    if(document.hidden){ esperaVisible(); return; }
+    /* despertar el motor antes de juzgarlo: si solo estaba dormido
+       esperando scroll, pintará en el primer fotograma */
+    try{ if(despiertaMotor) despiertaMotor(); }catch(e){}
+    var fotogramas=0, terminado=false, inicio=performance.now();
+    function concluye(){
+      if(terminado) return;
+      terminado=true;
+      if(motorActivo()){ comprobacionHecha=true; return; }
+      if(document.hidden){ esperaVisible(); return; }
+      if(intento<2){
+        /* un solo reintento, tras otra pausa en reposo: un tropiezo
+           pasajero de carga no basta para mostrar el botón */
+        enReposo(function(){ compruebaAnimaciones(2); });
+        return;
+      }
+      /* tras el reintento sigue sin pintar: cero fotogramas o --p
+         ausente (motorActivo() falso garantiza lo segundo). Solo
+         entonces se concluye que no están cargando. */
+      comprobacionHecha=true;
+      muestraBotonMovimiento(
+        "Las animaciones no se están cargando correctamente.");
+    }
+    function paso(){
+      if(terminado) return;
+      if(document.hidden){ terminado=true; esperaVisible(); return; }
+      fotogramas++;
+      if(motorActivo()){ terminado=true; comprobacionHecha=true; return; }
+      if(performance.now()-inicio>=3500){ concluye(); return; }
+      requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+    /* si requestAnimationFrame ni siquiera llega a llamar (cero
+       fotogramas), este aviso cierra la ventana igualmente */
+    setTimeout(concluye,4000);
+  }
+  if(reducido){
+    document.querySelectorAll(".acto").forEach(function(a){ a.classList.add("activo"); });
+    muestraBotonMovimiento(
+      "Tu sistema reduce el movimiento y esta página se ve estática.");
+  }else{
+    try{ arrancaMotor(); }catch(e){ motorArrancado=false; }
+    programaComprobacion();
+  }
 })();
 </script>
 </body>
