@@ -2265,6 +2265,83 @@ html.movimiento-forzado{scroll-behavior:smooth}
   .hist-anos{margin-top:.5rem}
   .hist-anos button{min-height:38px}
 }
+/* ============================================================
+   Marchas destacadas · galería 3D (coverflow)
+   Sustituye la sala con scroll lateral: ya no hay raíl que se
+   quede a medias. Un cartel central grande y enfocado, los
+   laterales girados en perspectiva y atenuados, y la posición
+   siempre encaja (snap) en un cartel. La información (ficha y
+   botón) solo se ve en el central. Sin JS se conserva el raíl
+   horizontal original como respaldo.
+   ============================================================ */
+html.js .sala{--alto:min(54svh,540px);--cf-top:1.5rem;
+  --cf-ancho:min(calc(var(--alto)*.8),44vw);
+  --cf-alto:calc(var(--cf-ancho)*1.25)}
+html.js .sala-cab{margin-bottom:.35rem}
+html.js .sala-rail{display:block;overflow:visible;cursor:grab;
+  height:calc(var(--cf-top) + var(--cf-alto) + 8.6rem);
+  padding:0;scroll-snap-type:none;touch-action:pan-y;
+  -webkit-tap-highlight-color:transparent}
+html.js .sala-rail.arrastrando{cursor:grabbing}
+html.js .sala-rail.arrastrando *{cursor:grabbing!important}
+/* halo y línea de suelo de la sala: el cartel central se apoya en ella */
+html.js .sala-rail::before{content:"";position:absolute;z-index:0;left:50%;
+  top:calc(var(--cf-top) + var(--cf-alto) - 2.4rem);
+  width:min(820px,96vw);height:110px;transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 50%,rgba(201,162,75,.20),
+    rgba(140,29,44,.12) 46%,transparent 72%);
+  filter:blur(14px);pointer-events:none}
+html.js .sala-rail::after{content:"";position:absolute;z-index:0;left:50%;
+  top:calc(var(--cf-top) + var(--cf-alto) + .62rem);
+  width:min(920px,94vw);height:1px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(201,162,75,.55) 22%,
+    rgba(230,204,133,.85) 50%,rgba(201,162,75,.55) 78%,transparent);
+  pointer-events:none}
+html.js .sala-pieza{position:absolute;left:50%;top:var(--cf-top);flex:none;
+  width:var(--cf-ancho);margin:0;opacity:1;transform:none;transition:none;
+  will-change:transform,opacity;backface-visibility:hidden}
+html.js .sala-pieza.cuadrada{width:calc(var(--cf-ancho)*1.1)}
+html.js .sala-pieza .marco{height:var(--cf-alto);outline-offset:7px}
+html.js .sala-pieza:not(.activa) .marco{outline-color:rgba(201,162,75,.22)}
+html.js .sala-pieza.activa .marco{outline-color:rgba(230,204,133,.72);
+  box-shadow:0 54px 96px rgba(0,0,0,.74),0 14px 34px rgba(0,0,0,.55)}
+html.js .sala-pieza:hover .marco{transform:none;outline-offset:7px}
+html.js .sala-pieza.activa:hover .marco,
+html.js .sala-pieza.activa:focus-within .marco{transform:translateY(-4px);
+  outline-color:rgba(230,204,133,.85);outline-offset:10px}
+html.js .sala-pieza:not(.activa) .cartel-btn{cursor:pointer}
+html.js .sala-pieza.activa .cartel-btn{cursor:zoom-in}
+html.js .sala-pieza .ampliar{opacity:0;transform:scale(.8)}
+html.js .sala-pieza.activa:hover .ampliar,
+html.js .sala-pieza.activa:focus-within .ampliar{opacity:1;transform:none}
+/* la ficha es la placa del cartel central: centrada bajo él,
+   invisible en los laterales (el script interpola su opacidad) */
+html.js .sala-pieza figcaption{position:absolute;left:50%;
+  top:calc(100% + 1.15rem);width:min(620px,92vw);margin:0;
+  padding-top:.35rem;border-top:0;
+  transform:translate(-50%,var(--cap-y,12px));
+  opacity:0;pointer-events:none}
+html.js .sala-pieza h4{font-size:1.65rem}
+html.js .sala-pie{margin-top:.15rem}
+@media (max-width:900px){
+  html.js .sala{--cf-top:1.1rem;--cf-ancho:62vw}
+  html.js .sala-rail{height:calc(var(--cf-top) + var(--cf-alto) + 12.4rem)}
+  html.js .sala-pieza .marco{outline-offset:5px}
+  html.js .sala-pieza.activa:hover .marco,
+  html.js .sala-pieza.activa:focus-within .marco{outline-offset:7px}
+  html.js .sala-pieza figcaption{top:calc(100% + 1rem);width:min(92vw,520px)}
+  html.js .sala-pieza h4{font-size:1.35rem}
+}
+/* movimiento reducido: la galería queda estática y accesible
+   (flechas, teclado y arrastre sin animación ni inercia); la
+   atenuación de los laterales se mantiene porque es posición,
+   no movimiento */
+@media (prefers-reduced-motion:reduce){
+  html:not(.movimiento-forzado) .sala .sala-pieza{
+    opacity:var(--op-sala,1)!important;
+    filter:var(--filtro-sala,none)!important}
+  html:not(.movimiento-forzado) .sala .sala-pieza .marco{animation:none!important}
+}
 </style>
 </head>
 <body class="en-portada">
@@ -2656,7 +2733,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
         <button type="button" class="sala-flecha" id="salaNext" aria-label="Cartel siguiente">→</button>
       </div>
     </div>
-    <div class="sala-rail" id="salaRail" tabindex="0" role="region" aria-label="Carteles de las marchas destacadas. Desplázate en horizontal para recorrerlos.">
+    <div class="sala-rail" id="salaRail" tabindex="0" role="region" aria-label="Galería 3D de los carteles de las marchas destacadas. Arrastra, usa la rueda o las flechas para recorrerlos; clic en un cartel lateral para centrarlo y en el central para ampliarlo.">
         <figure class="sala-pieza">
           <div class="marco"><button type="button" class="cartel-btn" data-grupo="carteles" data-visor="img/bfb1f7858a3fd830.webp" data-titulo="Dios Cautivo · José Manuel Sánchez Crespillo — cautivo tras el arco de azulejos" data-alt="Cartel de la marcha Dios Cautivo, de José Manuel Sánchez Crespillo: Jesús Cautivo y Rescatado bajo un arco de azulejos en sepia" aria-label="Ampliar el cartel de Dios Cautivo"><img src="img/4b1500b5a7f730b1.webp" sizes="(max-width:900px) 62vw, (max-height:966px) 47svh, 448px" width="1080" height="1350" alt="Cartel de la marcha Dios Cautivo, de José Manuel Sánchez Crespillo: Jesús Cautivo y Rescatado bajo un arco de azulejos en sepia" loading="lazy" decoding="async" draggable="false"><span class="ampliar" aria-hidden="true">＋</span></button></div>
           <figcaption>
@@ -2767,7 +2844,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
         </figure>
     </div>
     <div class="sala-pie">
-      <p class="sala-pista">Archivo · Nueve marchas, nueve carteles</p>
+      <p class="sala-pista">Arrastra · Rueda · Flechas</p>
       <div class="sala-progreso" aria-hidden="true"><i id="salaBarra"></i></div>
       <p class="sala-cuenta" role="status" aria-label="Cartel en foco"><b id="salaActual">01</b> / 09</p>
       <a class="sala-a-buscador" href="#buscador">LAS 63<span class="flecha-btn" aria-hidden="true">↓</span></a>
@@ -4594,153 +4671,223 @@ html.movimiento-forzado{scroll-behavior:smooth}
     toqueX=null;
   },{passive:true});
 
-  /* ---------- sala expositiva: raíl horizontal de carteles ---------- */
+  /* ---------- marchas destacadas: galería 3D (coverflow) ----------
+     Sin scroll lateral nativo que se quede a medias: la posición
+     es un índice continuo (posSala) que el arrastre, la rueda,
+     las flechas y el teclado mueven, y que siempre encaja —snap—
+     en un cartel centrado. El central va grande y enfocado, los
+     laterales giran en perspectiva y se atenúan, y solo el
+     central muestra su ficha. Clic en un lateral lo centra;
+     clic en el central abre el visor. Con movimiento reducido
+     todo es instantáneo: sin animación, inercia ni desenfoque. */
   var rail=document.getElementById("salaRail");
   if(rail){
     var piezasSala=Array.prototype.slice.call(rail.querySelectorAll(".sala-pieza"));
     var btnPrev=document.getElementById("salaPrev"), btnNext=document.getElementById("salaNext");
     var barraSala=document.getElementById("salaBarra"), cuentaSala=document.getElementById("salaActual");
     var palabraSala=document.querySelector(".sala-palabra");
-    var activaSala=0, salaPendiente=false;
-    function padSala(){ return parseFloat(window.getComputedStyle(rail).paddingLeft)||0; }
-    function izquierdaPieza(p){ return p.offsetLeft-rail.offsetLeft; }
-    function pintaSala(){
-      var max=rail.scrollWidth-rail.clientWidth;
-      var frac=max>0?clamp(rail.scrollLeft/max):0;
-      var destino=rail.scrollLeft+padSala(), mejor=0, dist=Infinity;
-      piezasSala.forEach(function(p,i){
-        var d=Math.abs(izquierdaPieza(p)-destino);
-        if(d<dist){ dist=d; mejor=i; }
-      });
-      if(rail.scrollLeft<=2) mejor=0;
-      if(max>0&&rail.scrollLeft>=max-2) mejor=piezasSala.length-1;
-      activaSala=mejor;
-      piezasSala.forEach(function(p,i){ p.classList.toggle("activa",i===mejor); });
-      /* en escritorio la sala se alinea a la izquierda: el foco se ancla
-         a la pieza activa (si se midiera al centro de una pantalla ancha,
-         el primer cartel nacería desenfocado); en móvil, al centro */
-      var escritorio=window.innerWidth>900;
-      var centroVista=rail.scrollLeft+padSala()+(rail.clientWidth-padSala())/2;
-      piezasSala.forEach(function(p){
-        var centro=izquierdaPieza(p)+p.offsetWidth/2;
-        var dist=escritorio?Math.abs(izquierdaPieza(p)-destino)
-                           :Math.abs(centro-centroVista);
-        var t=clamp(1-Math.max(0,dist-p.offsetWidth*(escritorio?.12:.16))/
-                      (p.offsetWidth*(escritorio?1.02:1.12)));
-        var foco=t*t*(3-2*t);
-        p.style.setProperty("--foco-sala",foco.toFixed(3));
-        p.style.setProperty("--desplaza-sala",
-          (((escritorio?izquierdaPieza(p)<destino:centro<centroVista)?-1:1)*
-            (1-foco)*9).toFixed(1)+"px");
-      });
-      if(cuentaSala) cuentaSala.textContent=(mejor+1<10?"0":"")+(mejor+1);
-      if(barraSala) barraSala.style.transform="scaleX("+(0.05+frac*0.95).toFixed(4)+")";
-      if(palabraSala&&!reducido)
-        palabraSala.style.transform="translateX("+(-frac*130).toFixed(1)+"px)";
-      if(btnPrev) btnPrev.disabled=rail.scrollLeft<=2;
-      if(btnNext) btnNext.disabled=max<=0||rail.scrollLeft>=max-2;
+    var fichasSala=piezasSala.map(function(p){ return p.querySelector("figcaption"); });
+    var maxSala=piezasSala.length-1;
+    var posSala=0, objetivoSala=0, animSala=null, suprimeClick=false, ignorarFocoSala=false;
+    function limitaSala(v){ return Math.max(0,Math.min(maxSala,v)); }
+    function gomaSala(v){
+      if(v<0) return v*.32;
+      if(v>maxSala) return maxSala+(v-maxSala)*.32;
+      return v;
     }
-    function pidePintaSala(){
-      if(salaPendiente) return; salaPendiente=true;
-      requestAnimationFrame(function(){ salaPendiente=false; pintaSala(); });
+    function pasoSala(){
+      var ancho=piezasSala[0].offsetWidth||320;
+      return ancho*(window.innerWidth<=900?.56:.64);
+    }
+    function pintaSala(){
+      var paso=pasoSala(), central=Math.round(limitaSala(posSala));
+      piezasSala.forEach(function(p,i){
+        var d=i-posSala, ad=Math.abs(d), signo=d<0?-1:1;
+        /* separación que se comprime con la distancia: los carteles
+           lejanos se apelotonan en el fondo de la sala */
+        var desplaza=signo*paso*((1-Math.pow(.72,Math.min(ad,4)))/.28);
+        var giro=-46*Math.tanh(d*1.15);
+        var escala=1-.055*Math.min(ad,3);
+        var z=-165*Math.min(ad,3);
+        var y=5*Math.min(ad,2);
+        p.style.transform="translate(-50%,"+y.toFixed(1)+"px) translateX("+
+          desplaza.toFixed(1)+"px) perspective(1500px) rotateY("+giro.toFixed(2)+
+          "deg) translateZ("+z.toFixed(1)+"px) scale("+escala.toFixed(3)+")";
+        var op=ad>3.35?0:1-.17*Math.min(ad,2.6);
+        p.style.opacity=op.toFixed(3);
+        p.style.setProperty("--op-sala",op.toFixed(3));
+        var filtro="blur("+(reducido?0:Math.min(ad,2.2)*1.15).toFixed(2)+
+          "px) saturate("+(1-.22*Math.min(ad,2)).toFixed(3)+
+          ") brightness("+(1-.20*Math.min(ad,2)).toFixed(3)+")";
+        p.style.filter=filtro;
+        p.style.setProperty("--filtro-sala",filtro);
+        p.style.zIndex=String(30-Math.round(Math.min(ad,3.4)*6));
+        p.style.visibility=ad>3.35?"hidden":"visible";
+        p.classList.toggle("activa",i===central);
+        var ficha=fichasSala[i];
+        if(ficha){
+          var foco=Math.max(0,1-ad);
+          foco=foco*foco*(3-2*foco);
+          ficha.style.opacity=foco.toFixed(3);
+          ficha.style.setProperty("--cap-y",((1-foco)*12).toFixed(1)+"px");
+          ficha.style.pointerEvents=ad<.35?"auto":"none";
+          var ver=ficha.querySelector(".ver-marcha");
+          if(ver) ver.tabIndex=i===central?0:-1;
+        }
+      });
+      var frac=maxSala?limitaSala(posSala)/maxSala:0;
+      if(cuentaSala) cuentaSala.textContent=(central+1<10?"0":"")+(central+1);
+      if(barraSala) barraSala.style.transform="scaleX("+(0.04+frac*0.96).toFixed(4)+")";
+      if(palabraSala)
+        palabraSala.style.transform=reducido?"":"translateX("+(-frac*130).toFixed(1)+"px)";
+      if(btnPrev) btnPrev.disabled=objetivoSala<=0;
+      if(btnNext) btnNext.disabled=objetivoSala>=maxSala;
+    }
+    function paraAnimSala(){
+      if(animSala){ cancelAnimationFrame(animSala); animSala=null; }
+    }
+    function animaSala(){
+      paraAnimSala();
+      if(reducido){ posSala=objetivoSala; pintaSala(); return; }
+      var desde=posSala, hasta=objetivoSala, dist=Math.abs(hasta-desde);
+      if(dist<.001){ posSala=hasta; pintaSala(); return; }
+      var dur=Math.min(820,420+dist*190), inicio=performance.now();
+      function pasoAnim(ahora){
+        var t=Math.min(1,(ahora-inicio)/dur);
+        var e=1-Math.pow(1-t,4);
+        posSala=desde+(hasta-desde)*e;
+        pintaSala();
+        if(t<1) animSala=requestAnimationFrame(pasoAnim);
+        else { animSala=null; posSala=hasta; pintaSala(); }
+      }
+      animSala=requestAnimationFrame(pasoAnim);
     }
     function veA(i){
-      i=Math.max(0,Math.min(piezasSala.length-1,i));
-      rail.scrollTo({left:izquierdaPieza(piezasSala[i])-padSala(),
-        behavior:reducido?"auto":"smooth"});
+      objetivoSala=Math.round(limitaSala(i));
+      animaSala();
     }
-    rail.addEventListener("scroll",pidePintaSala,{passive:true});
-    window.addEventListener("resize",pidePintaSala);
-    if(btnPrev) btnPrev.addEventListener("click",function(){ veA(activaSala-1); });
-    if(btnNext) btnNext.addEventListener("click",function(){ veA(activaSala+1); });
+    if(btnPrev) btnPrev.addEventListener("click",function(){ veA(objetivoSala-1); });
+    if(btnNext) btnNext.addEventListener("click",function(){ veA(objetivoSala+1); });
+    window.addEventListener("resize",pintaSala);
+    /* teclado: flechas, RePág/AvPág, Inicio y Fin; si el foco está
+       en un botón de la pieza, acompaña al cartel que se centra */
     rail.addEventListener("keydown",function(e){
-      if(e.key==="ArrowRight"){ e.preventDefault(); veA(activaSala+1); }
-      else if(e.key==="ArrowLeft"){ e.preventDefault(); veA(activaSala-1); }
-      else if(e.key==="Home"){ e.preventDefault(); veA(0); }
-      else if(e.key==="End"){ e.preventDefault(); veA(piezasSala.length-1); }
-    });
-    /* arrastre con ratón; el swipe táctil y la rueda horizontal son nativos */
-    var arrastre=null, suprimeClick=false, inerciaId=null;
-    function paraInercia(){
-      if(inerciaId){ cancelAnimationFrame(inerciaId); inerciaId=null;
-        rail.classList.remove("arrastrando"); }
-    }
-    function lanzaInercia(velocidad){
-      if(reducido||Math.abs(velocidad)<.08){ rail.classList.remove("arrastrando"); pidePintaSala(); return; }
-      rail.classList.add("arrastrando");
-      var antes=performance.now();
-      function paso(ahora){
-        var dt=Math.min(40,ahora-antes); antes=ahora;
-        rail.scrollLeft-=velocidad*dt;
-        velocidad*=Math.exp(-dt/240);
-        var max=rail.scrollWidth-rail.clientWidth;
-        if(Math.abs(velocidad)>.02&&rail.scrollLeft>0&&rail.scrollLeft<max){
-          inerciaId=requestAnimationFrame(paso);
-        }else{
-          inerciaId=null; rail.classList.remove("arrastrando"); pidePintaSala();
+      var delta=0, destino=null;
+      if(e.key==="ArrowRight"||e.key==="PageDown") delta=1;
+      else if(e.key==="ArrowLeft"||e.key==="PageUp") delta=-1;
+      else if(e.key==="Home") destino=0;
+      else if(e.key==="End") destino=maxSala;
+      else return;
+      e.preventDefault();
+      var foco=document.activeElement, tipo=null;
+      if(foco&&foco.classList){
+        if(foco.classList.contains("cartel-btn")) tipo=".cartel-btn";
+        else if(foco.classList.contains("ver-marcha")) tipo=".ver-marcha";
+      }
+      veA(destino!==null?destino:objetivoSala+delta);
+      if(tipo){
+        var nuevo=piezasSala[objetivoSala].querySelector(tipo);
+        if(nuevo){
+          ignorarFocoSala=true;
+          try{ nuevo.focus({preventScroll:true}); }catch(err){ nuevo.focus(); }
+          ignorarFocoSala=false;
         }
       }
-      inerciaId=requestAnimationFrame(paso);
-    }
+    });
+    /* al tabular hasta un cartel lateral, se centra solo */
+    rail.addEventListener("focusin",function(e){
+      if(ignorarFocoSala||!e.target.closest) return;
+      var pieza=e.target.closest(".sala-pieza");
+      if(!pieza) return;
+      var i=piezasSala.indexOf(pieza);
+      if(i>=0&&i!==objetivoSala) veA(i);
+    });
+    /* clic en un lateral: lo centra; clic en el central: el visor
+       (su manejador va en el botón; aquí se intercepta en captura
+       solo cuando el cartel aún no es el central) */
+    rail.addEventListener("click",function(e){
+      if(suprimeClick){
+        e.preventDefault(); e.stopPropagation(); suprimeClick=false; return;
+      }
+      if(!e.target.closest) return;
+      var btn=e.target.closest(".cartel-btn");
+      if(!btn) return;
+      var pieza=btn.closest(".sala-pieza");
+      var i=pieza?piezasSala.indexOf(pieza):-1;
+      if(i>=0&&(i!==objetivoSala||Math.abs(posSala-i)>.35)){
+        e.preventDefault(); e.stopPropagation(); veA(i);
+      }
+    },true);
+    /* arrastre con ratón o dedo: el gesto vertical sigue siendo
+       scroll de página (touch-action:pan-y); al soltar, inercia
+       breve y snap al cartel más cercano */
+    var arrastre=null;
     rail.addEventListener("pointerdown",function(e){
-      paraInercia();
-      if(e.pointerType!=="mouse"||e.button!==0) return;
-      arrastre={x:e.clientX,scroll:rail.scrollLeft,movido:false,id:e.pointerId,
+      if(arrastre) return;
+      if(e.pointerType==="mouse"&&e.button!==0) return;
+      paraAnimSala();
+      arrastre={id:e.pointerId,x:e.clientX,y:e.clientY,pos:posSala,movido:false,
                 ultimoX:e.clientX,ultimoT:performance.now(),velocidad:0};
     });
-    /* rueda del ratón en PC: recorre la sala en horizontal; al llegar
-       a un extremo suelta el scroll y la página sigue su curso.
-       El gesto horizontal de trackpad (deltaX) queda nativo. */
-    var ruedaTimer=null;
-    rail.addEventListener("wheel",function(e){
-      paraInercia();
-      if(reducido||window.innerWidth<=900) return;
-      if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)) return;
-      var max=rail.scrollWidth-rail.clientWidth;
-      if(max<=0) return;
-      var paso=e.deltaY*(e.deltaMode===1?40:
-                          e.deltaMode===2?rail.clientWidth*.9:1.15);
-      if((paso>0&&rail.scrollLeft>=max-1)||
-         (paso<0&&rail.scrollLeft<=1)) return;
-      e.preventDefault();
-      rail.classList.add("rueda");
-      clearTimeout(ruedaTimer);
-      ruedaTimer=setTimeout(function(){ rail.classList.remove("rueda"); },180);
-      rail.scrollLeft=Math.max(0,Math.min(max,rail.scrollLeft+paso));
-    },{passive:false});
-    rail.addEventListener("touchstart",paraInercia,{passive:true});
     rail.addEventListener("pointermove",function(e){
       if(!arrastre||e.pointerId!==arrastre.id) return;
-      var dx=e.clientX-arrastre.x, ahora=performance.now();
-      var dt=ahora-arrastre.ultimoT;
-      if(dt>0){
-        var v=(e.clientX-arrastre.ultimoX)/dt;
-        arrastre.velocidad=arrastre.velocidad*.65+v*.35;
-        arrastre.ultimoX=e.clientX; arrastre.ultimoT=ahora;
-      }
-      if(!arrastre.movido&&Math.abs(dx)>6){
+      var dx=e.clientX-arrastre.x, dy=e.clientY-arrastre.y, ahora=performance.now();
+      if(!arrastre.movido){
+        if(Math.abs(dx)<7) return;
+        if(e.pointerType!=="mouse"&&Math.abs(dy)>Math.abs(dx)*1.2){
+          arrastre=null; animaSala(); return;
+        }
         arrastre.movido=true;
         rail.classList.add("arrastrando");
         try{ rail.setPointerCapture(e.pointerId); }catch(err){}
       }
-      if(arrastre.movido) rail.scrollLeft=arrastre.scroll-dx;
+      var dt=ahora-arrastre.ultimoT;
+      if(dt>0){
+        var v=-((e.clientX-arrastre.ultimoX)/dt)/pasoSala()*1000;
+        arrastre.velocidad=arrastre.velocidad*.65+v*.35;
+        arrastre.ultimoX=e.clientX; arrastre.ultimoT=ahora;
+      }
+      posSala=gomaSala(arrastre.pos-dx/pasoSala());
+      objetivoSala=Math.round(limitaSala(posSala));
+      pintaSala();
     });
     function finArrastre(e){
       if(!arrastre||e.pointerId!==arrastre.id) return;
-      var velocidad=arrastre.velocidad;
-      if(arrastre.movido){
-        suprimeClick=true;
-        setTimeout(function(){ suprimeClick=false; },400);
-      }
+      var movido=arrastre.movido;
+      var vel=(e.type==="pointercancel"||reducido||
+               performance.now()-arrastre.ultimoT>90)?0:arrastre.velocidad;
       arrastre=null;
-      if(e.type==="pointerup") lanzaInercia(velocidad);
-      else { rail.classList.remove("arrastrando"); pidePintaSala(); }
+      rail.classList.remove("arrastrando");
+      if(movido){
+        suprimeClick=true;
+        setTimeout(function(){ suprimeClick=false; },350);
+        veA(Math.round(posSala+vel*.16));
+      }else{
+        animaSala();
+      }
     }
     rail.addEventListener("pointerup",finArrastre);
     rail.addEventListener("pointercancel",finArrastre);
-    rail.addEventListener("click",function(e){
-      if(suprimeClick){ e.preventDefault(); e.stopPropagation(); suprimeClick=false; }
-    },true);
+    /* rueda: recorre la galería y encaja al parar; en un extremo,
+       la rueda vertical devuelve el scroll a la página para que
+       el recorrido siempre termine */
+    var ruedaTimer=null;
+    rail.addEventListener("wheel",function(e){
+      var vertical=Math.abs(e.deltaY)>=Math.abs(e.deltaX);
+      var delta=vertical?e.deltaY:e.deltaX;
+      if(!delta) return;
+      var unidad=e.deltaMode===1?33:e.deltaMode===2?rail.clientWidth:1;
+      var avance=delta*unidad*.0068;
+      if(vertical&&((avance>0&&posSala>=maxSala-.001&&objetivoSala>=maxSala)||
+                    (avance<0&&posSala<=.001&&objetivoSala<=0))) return;
+      e.preventDefault();
+      paraAnimSala();
+      posSala=gomaSala(posSala+avance);
+      objetivoSala=Math.round(limitaSala(posSala));
+      pintaSala();
+      clearTimeout(ruedaTimer);
+      ruedaTimer=setTimeout(function(){ veA(Math.round(posSala)); },130);
+    },{passive:false});
     pintaSala();
   }
 
