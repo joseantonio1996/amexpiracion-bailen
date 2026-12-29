@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agrupación Musical Stmo. Cristo de la Expiración de Bailén</title>
-<meta name="description" content="Agrupación Musical Santísimo Cristo de la Expiración de Bailén (Jaén), creada en 2014. Historia, agenda de actuaciones, uniformidad, repertorio de 70 marchas, hermandades de Pasión y Gloria y contratación.">
+<meta name="description" content="Agrupación Musical Santísimo Cristo de la Expiración de Bailén (Jaén), creada en 2014. Historia, agenda de actuaciones, uniformidad, repertorio de 63 marchas, hermandades de Pasión y Gloria y contratación.">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://amexpiracion.es/">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
@@ -21,6 +21,7 @@
 <meta name="twitter:title" content="Agrupación Musical Santísimo Cristo de la Expiración de Bailén">
 <meta name="twitter:description" content="Desde 2014. Historia, próximas actuaciones, repertorio, hermandades y contrataciones.">
 <meta name="twitter:image" content="https://amexpiracion.es/vista-previa.png">
+
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -203,15 +204,14 @@ html.motion .proxima{transform:translateX(-50%) translateY(calc(var(--p)*16vh));
 .marquesina .contorno b{color:var(--rojo);-webkit-text-stroke:0;font-weight:800}
 /* ---------- 2 · historia fijada ---------- */
 .historia{background:linear-gradient(var(--negro),var(--negro2) 40%,var(--negro))}
-html.motion .historia{height:380svh}
+html.motion .historia{height:540svh}
 .hist-stage{display:grid;grid-template-columns:42% 58%;min-height:100svh}
 .hist-foto{position:relative;overflow:hidden;min-height:60vh}
 .hist-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
 html.motion .hist-foto img{transform:scale(calc(1.16 - var(--p)*.16)) translateY(calc((var(--p) - .5)*-4%))}
-.hist-foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1.6rem 1.2rem;z-index:2;
-  background:linear-gradient(transparent,rgba(10,8,6,.9));font-family:var(--rotulo);
-  font-size:.64rem;letter-spacing:.3em;color:var(--marfil2)}
-.hist-cuerpo{position:relative;padding:clamp(5.5rem,10vh,7.5rem) clamp(1.4rem,5vw,4.5rem) 3rem;display:flex;flex-direction:column}
+.hist-cuerpo{position:relative;padding:clamp(4.6rem,8vh,6rem) clamp(1.4rem,5vw,4.5rem) 2.2rem;display:flex;flex-direction:column}
+.hist-cuerpo h2{font-size:clamp(2.4rem,5.5vw,4.2rem);margin:.5rem 0 .9rem}
+.hist-cuerpo .texto{font-size:.98rem}
 .hist-ano-fondo{position:absolute;right:-.05em;bottom:-.12em;font-size:clamp(9rem,24vw,22rem);z-index:0}
 .hist-ano-fondo span{position:absolute;right:0;bottom:0;opacity:0}
 .hist-ano-fondo span:first-child{position:relative;opacity:1}
@@ -223,13 +223,18 @@ html.motion .hist-ano-fondo span{opacity:0}
 .capitulo{padding:2rem 0;position:relative;z-index:1}
 html.motion .capitulo{position:absolute;inset:0;padding:0;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none}
 html.motion .capitulo.activo{pointer-events:auto}
-.capitulo .ano{font-family:var(--serif);font-size:clamp(3.6rem,9vw,6.5rem);line-height:.95}
+.capitulo .ano{font-family:var(--serif);font-size:clamp(2.9rem,6.5vw,4.9rem);line-height:.95}
+.capitulo .ano.palabra{font-style:italic;color:var(--oro2);font-size:clamp(2.4rem,5.5vw,4.1rem)}
+.capitulo p+p{margin-top:.85rem}
+.capitulo .certamenes{font-family:var(--rotulo);font-size:.82rem;letter-spacing:.14em;line-height:1.9;color:var(--oro2);max-width:52ch}
+.capitulo .hist-cierre{border-top:1px solid rgba(201,162,75,.35);padding-top:.9rem;font-size:.96rem}
+.capitulo .hist-cierre strong{color:var(--marfil);font-weight:500}
 .capitulo .ano i{font-style:italic;color:var(--oro2)}
 .capitulo h3{font-family:var(--rotulo);font-size:.8rem;letter-spacing:.32em;color:var(--oro);margin:.8rem 0 .7rem;text-transform:uppercase}
-.capitulo p{color:var(--marfil2);max-width:46ch;font-size:1.05rem}
+.capitulo p{color:var(--marfil2);max-width:52ch;font-size:1rem;line-height:1.62}
 .hist-anos{display:flex;gap:.4rem;margin-top:1.4rem;position:relative;z-index:2;flex-wrap:wrap}
 .hist-anos button{background:none;border:1px solid rgba(201,162,75,.3);color:var(--marfil2);cursor:pointer;
-  font-family:var(--rotulo);font-size:.72rem;letter-spacing:.2em;padding:.7rem 1.1rem;min-height:44px;transition:all .3s}
+  font-family:var(--rotulo);font-size:.66rem;letter-spacing:.14em;padding:.55rem .8rem;min-height:42px;transition:all .3s}
 .hist-anos button.activo{background:var(--rojo);border-color:var(--rojo);color:var(--marfil)}
 /* ---------- transición: escena paso ---------- */
 html.motion .paso{height:230svh}
@@ -654,7 +659,7 @@ html.motion .det-palabra{transform:translateX(calc((.5 - var(--p))*14vw))}
   color:var(--marfil);background:var(--rojo);padding:.32rem .7rem;margin-bottom:.55rem}
 .acto.activo::before{box-shadow:0 0 0 5px rgba(140,29,44,.28)}
 .acto .acciones{margin-top:.9rem}
-.agenda-foto figcaption,.hist-foto figcaption{z-index:3}
+.agenda-foto figcaption{z-index:3}
 
 /* ---------- galería y visor ---------- */
 .reveal-img{clip-path:inset(7% 5% 7% 5%);transition:clip-path 1.1s var(--ease-salida)}
@@ -924,7 +929,6 @@ html.motion .hero-stage::after{opacity:min(.92,max(0,calc(var(--p)*1.9 - .55)));
 /* --- historia: barrido con foco y entrega a la costura --- */
 html.motion .capitulo{will-change:transform,opacity,filter}
 html.motion .hist-foto img[data-cap-img]{will-change:clip-path,transform,filter}
-#pieHist{will-change:transform,opacity}
 .hist-stage::after{content:"";position:absolute;z-index:5;left:0;right:0;bottom:0;height:1px;
   background:linear-gradient(90deg,transparent,var(--oro2) 35%,var(--rojo) 60%,transparent);
   transform-origin:0 50%;transform:scaleX(0);opacity:0;pointer-events:none}
@@ -1064,7 +1068,7 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
   /* respaldo vh para navegadores de escritorio sin svh */
   html.motion .stage{height:100vh;height:100svh}
   html.motion .hero{height:260vh;height:260svh}
-  html.motion .historia{height:380vh;height:380svh}
+  html.motion .historia{height:540vh;height:540svh}
   html.motion .paso{height:230vh;height:230svh}
   html.motion .uniformidad{height:260vh;height:260svh}
   html.motion .detalles{height:200vh;height:200svh}
@@ -1150,7 +1154,7 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
    ============================================================ */
 @media (min-width:901px){
   html.motion .hero{height:205vh;height:205svh}
-  html.motion .historia{height:295vh;height:295svh}
+  html.motion .historia{height:540vh;height:540svh}
   html.motion .paso{height:175vh;height:175svh}
   html.motion .uniformidad{height:205vh;height:205svh}
   html.motion .detalles{height:160vh;height:160svh}
@@ -1168,7 +1172,7 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
 @media (max-width:900px){
   /* escenas fijadas: cada una se resuelve en media pantalla de recorrido */
   html.motion .hero{height:140svh}
-  html.motion .historia{height:195svh}
+  html.motion .historia{height:440svh}
   html.motion .paso{height:126svh}
   html.motion .uniformidad{height:140svh}
   html.motion .detalles{height:132svh}
@@ -1192,13 +1196,17 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
   html.motion .botones{opacity:min(1,max(0,calc((var(--p) - .16)*3.2)));
     transform:translateY(calc((1 - var(--p))*4vh))}
   /* historia compacta: foto baja y capítulo legible sin apretar */
-  .hist-stage{grid-template-rows:21svh 1fr}
-  .hist-cuerpo{padding:.95rem 1.25rem .8rem}
+  .hist-stage{grid-template-rows:13svh 1fr}
+  .hist-cuerpo{padding:.95rem 1.25rem 4.9rem}
   .hist-cuerpo h2{font-size:1.95rem;margin:.25rem 0 .45rem}
   .hist-cuerpo .texto{font-size:.88rem;line-height:1.5}
-  .capitulos{margin-top:.35rem;min-height:148px}
-  .capitulo .ano{font-size:2.55rem}
-  .capitulo h3{font-size:1.15rem}
+  .capitulos{margin-top:.35rem;min-height:120px}
+  .capitulo .ano{font-size:2.3rem}
+  .capitulo .ano.palabra{font-size:2rem}
+  .capitulo .certamenes{font-size:.72rem;line-height:1.8}
+  .hist-anos{gap:.32rem;margin-top:.7rem}
+  .hist-anos button{font-size:.6rem;letter-spacing:.08em;padding:.45rem .58rem;min-height:40px}
+  .capitulo h3{font-size:.8rem;letter-spacing:.26em}
   .capitulo p{font-size:.92rem;line-height:1.5}
   /* interludio y uniformidad dentro de la escena */
   .det-stage{padding:4.6rem 1.2rem 1.6rem}
@@ -1298,7 +1306,7 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
   border-bottom:1px solid var(--oro)}
 .sala-a-buscador:hover{color:var(--marfil)}
 /* barra de búsqueda y filtros pegajosa bajo la navegación:
-   el contador y los filtros acompañan al recorrer las 70 */
+   el contador y los filtros acompañan al recorrer las 63 */
 .buscador{margin-top:clamp(1.8rem,4vw,2.8rem);padding-top:.4rem}
 .buscador-barra{position:sticky;top:49px;z-index:65;
   margin:0 calc(-1*clamp(1.2rem,6vw,5rem));
@@ -2065,7 +2073,7 @@ body{overflow-anchor:none}
   html:not(.movimiento-forzado) .sin-resultados.visible{animation:none}
 }
 /* pies con alma: serif itálica en vez de rótulo genérico */
-.hist-foto figcaption,.agenda-foto figcaption,.gal-grid figcaption,
+.agenda-foto figcaption,.gal-grid figcaption,
 .herm-cap figcaption,.pasion-foto figcaption,.uni-2027-foto figcaption{
   font-family:var(--serif);font-style:italic;font-weight:400;
   font-size:1.12rem;letter-spacing:.01em;line-height:1.35;
@@ -2082,7 +2090,7 @@ body{overflow-anchor:none}
   text-transform:none;color:var(--marfil);max-width:62ch;
   margin-left:auto;margin-right:auto}
 @media (max-width:900px){
-  .hist-foto figcaption,.agenda-foto figcaption,.herm-cap figcaption,
+  .agenda-foto figcaption,.herm-cap figcaption,
   .pasion-foto figcaption,.uni-2027-foto figcaption{font-size:1.02rem}
   .gal-grid figcaption{font-size:.94rem;padding-top:2.4rem}
   .det-panel figcaption{font-size:.96rem}
@@ -2192,6 +2200,71 @@ html.movimiento-forzado{scroll-behavior:smooth}
   box-shadow:0 16px 38px rgba(0,0,0,.55)}
 #movimientoBtn b{color:var(--oro2);font-weight:600}
 #movimientoBtn:hover{border-color:var(--oro2);color:var(--marfil)}
+
+/* ============================================================
+   Historia · el escudo real se cose en la columna izquierda
+   Sobre las fotografías de cada capítulo, el escudo original
+   img/escudo-original.svg se va
+   revelando de arriba abajo conforme avanza el scroll: la
+   guía tenue es el patrón de bordado y el frente dorado marca
+   por dónde va la aguja. Un capítulo, un tramo cosido; al
+   subir el scroll se deshace puntada a puntada. Sin
+   movimiento (o sin JS) --cosido vale 1 y el escudo se ve
+   completo y estático.
+   ============================================================ */
+.capitulos svg .base{stroke-dasharray:2 6}
+.capitulos svg .trazo{stroke-width:2;filter:drop-shadow(0 0 5px rgba(230,204,133,.5))}
+/* cada capítulo deja su puntada (rombo) sobre el hilo de la izquierda */
+.puntada{position:absolute;left:6px;top:calc(var(--i)*12.5%);z-index:2;
+  width:9px;height:9px;pointer-events:none;background:var(--rojo);
+  border:1px solid var(--oro2);transform:translateY(-50%) rotate(45deg)}
+/* velo sobre la foto para que el escudo se lea sin taparla entera */
+.hist-foto::after{content:"";position:absolute;inset:0;z-index:10;pointer-events:none;
+  background:radial-gradient(62% 54% at 50% 46%,rgba(10,8,6,.82),rgba(10,8,6,.46) 64%,rgba(10,8,6,.16) 100%),
+             linear-gradient(90deg,rgba(10,8,6,.3),transparent 22%,transparent 78%,rgba(10,8,6,.36)),
+             linear-gradient(rgba(10,8,6,.34),rgba(10,8,6,.34))}
+.escudo-historia{position:absolute;inset:0;z-index:12;pointer-events:none;--cosido:1;
+  --escudo-w:min(30vw,calc(76svh*.791),400px);
+  --escudo-h:calc(var(--escudo-w)*1.2642);
+  --escudo-top:calc((100svh - var(--escudo-h))/2)}
+.escudo-caja{position:sticky;top:var(--escudo-top);margin:var(--escudo-top) auto 0;
+  width:var(--escudo-w);aspect-ratio:810/1024;
+  transform:scale(calc(.965 + var(--cosido)*.035))}
+.escudo-caja img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* el patrón: el mismo escudo, tenue, esperando la aguja */
+.escudo-caja .escudo-guia{opacity:calc(.17 - var(--cosido)*.12);
+  filter:grayscale(.65) sepia(.55) brightness(1.25)}
+/* lo ya cosido: el escudo real, revelado por capítulos */
+.escudo-caja .escudo-vivo{clip-path:inset(0 0 calc((1 - var(--cosido))*100%) 0);
+  will-change:clip-path;
+  filter:drop-shadow(0 18px 34px rgba(0,0,0,.62))}
+/* frente de costura: hilo dorado punteado y aguja en el borde */
+.escudo-frente{position:absolute;left:-7%;right:-7%;top:calc(var(--cosido)*100%);
+  height:0;border-top:1.5px dashed rgba(230,204,133,.85);
+  filter:drop-shadow(0 0 5px rgba(230,204,133,.55));
+  opacity:min(1,calc((1 - var(--cosido))*9))}
+.escudo-frente i{position:absolute;right:-4px;top:-5px;width:9px;height:9px;
+  background:var(--rojo);border:1px solid var(--oro2);transform:rotate(45deg)}
+@media (max-width:900px){
+  /* la columna de imágenes pasa a ser franja alta con el escudo,
+     bajo la cabecera fija, y el cuerpo se compacta para que el
+     capítulo quepa entero sin solapar intro ni años */
+  .hist-stage{grid-template-rows:30svh 1fr}
+  .escudo-historia{--escudo-w:min(44vw,calc(22svh*.791));
+    --escudo-top:calc(3.4rem + (30svh - 3.4rem - var(--escudo-h))/2)}
+  .hist-cuerpo{padding-top:.7rem;padding-right:2.9rem}
+  .hist-cuerpo h2{font-size:1.65rem;margin:.3rem 0 .45rem}
+  .hist-cuerpo h2 .linea{display:inline-block}
+  .hist-cuerpo h2 .linea:first-child{margin-right:.26em}
+  .hist-cuerpo .texto{font-size:.82rem;line-height:1.45}
+  .capitulos{margin-top:.2rem;min-height:0}
+  .capitulo .ano{font-size:2rem}
+  .capitulo .ano.palabra{font-size:1.8rem}
+  .capitulo h3{margin:.5rem 0 .45rem}
+  .capitulo p{font-size:.88rem;line-height:1.48}
+  .hist-anos{margin-top:.5rem}
+  .hist-anos button{min-height:38px}
+}
 </style>
 </head>
 <body class="en-portada">
@@ -2226,7 +2299,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
   <a href="#historia">Historia <small>2014</small></a>
   <a href="#agenda">Agenda <small>ACTUACIONES</small></a>
   <a href="#uniformidad">Uniformidad <small>GALA</small></a>
-  <a href="#repertorio">Repertorio <small>70 MARCHAS</small></a>
+  <a href="#repertorio">Repertorio <small>63 MARCHAS</small></a>
   <a href="#hermandades">Hermandades <small>PASIÓN Y GLORIA</small></a>
   <a href="#instagram">Instagram <small>@AMEXPIRACIONBAILEN</small></a>
   <a href="#galeria">Galería <small>EN LA CALLE</small></a>
@@ -2293,47 +2366,122 @@ html.movimiento-forzado{scroll-behavior:smooth}
   <div class="stage hist-stage">
     <figure class="hist-foto">
       <img data-cap-img src="img/bdea122217d9ce12.webp" sizes="(max-width:900px) 100vw, 75svh" alt="Banderín de la agrupación bordado en oro sobre terciopelo rojo, ante el ayuntamiento de Bailén" loading="lazy" decoding="async">
+      <img data-cap-img src="img/c324dd6b02a4fbf7.webp" sizes="(max-width:900px) 100vw, 75svh" alt="Bordado en oro sobre terciopelo rojo del banderín de la agrupación" loading="lazy" decoding="async">
+      <img data-cap-img src="img/ab3acefb24d89eec.webp" sizes="(max-width:900px) 100vw, 75svh" alt="El banderín bordado en oro sobre terciopelo rojo, coronado por el Cristo de plata, con la formación de espaldas ante la fachada de la iglesia" loading="lazy" decoding="async">
       <img data-cap-img src="img/abce8fab74776141.webp" sizes="(max-width:900px) 100vw, 75svh" alt="La formación con tricornio siguiendo al paso por una calle estrecha al atardecer" loading="lazy" decoding="async">
-      <img data-cap-img src="img/fa49def4e2bbc83a.webp" sizes="(max-width:900px) 100vw, 75svh" alt="El Cristo del remate del banderín recortado contra el cielo azul, con la torre del ayuntamiento al fondo" loading="lazy" decoding="async">
-      <figcaption id="pieHist">El banderín abre camino en Bailén</figcaption>
+      <img data-cap-img src="img/43e388f41370488d.webp" sizes="(max-width:900px) 100vw, 75svh" alt="Tríptico nocturno de un ensayo: cornetas en formación, detalle de un tambor con la inscripción Expiración y la percusión joven" loading="lazy" decoding="async">
+      <img data-cap-img src="img/uniforme-gala-1280-v2.webp" sizes="(max-width:900px) 150vw, 115vw" alt="La formación de espaldas, con tricornio y uniforme de gala, siguiendo al paso de la Expiración por una calle de Bailén" loading="lazy" decoding="async">
+      <img data-cap-img src="img/637278394f91d487.webp" sizes="(max-width:900px) 100vw, 75svh" alt="Retablo cerámico del Santísimo Cristo de la Expiración junto a un farol encendido" loading="lazy" decoding="async">
+      <img data-cap-img src="img/8472484e05f6f104.webp" sizes="(max-width:900px) 100vw, 75svh" alt="La calle llena tras el paso del Santísimo Cristo de la Expiración el Viernes Santo en Bailén" loading="lazy" decoding="async">
+      <img data-cap-img src="img/20f2a70b357bc07c.webp" sizes="(max-width:900px) 100vw, 75svh" alt="Detalle en penumbra de un puño negro con el bordado EXP en oro y vivos burdeos y dorados, entre humo de incienso" loading="lazy" decoding="async">
+      <div class="escudo-historia" id="escudoHistoria" aria-hidden="true">
+        <div class="escudo-caja">
+          <img class="escudo-guia" src="img/escudo-original.svg" alt="" loading="lazy" decoding="async">
+          <img class="escudo-vivo" src="img/escudo-original.svg" alt="" loading="lazy" decoding="async">
+          <span class="escudo-frente"><i></i></span>
+        </div>
+      </div>
     </figure>
     <div class="hist-cuerpo">
-      <p class="hist-ano-fondo contorno" aria-hidden="true"><span>2014</span><span>2015</span><span>2027</span></p>
+      <p class="hist-ano-fondo contorno" aria-hidden="true"><span>2014</span><span>2016</span><span>2017</span><span>2019</span><span>2020</span><span>2022</span><span>Casa</span><span>Ruta</span><span>2027</span></p>
       <p class="rotulo reveal"><span class="cap">01</span>Nuestra historia</p>
       <h2 class="reveal"><span class="linea"><span>Nace para</span></span><span class="linea" style="--d:.12s"><span><em>quedarse</em></span></span></h2>
       <p class="texto reveal">La Agrupación Musical Santísimo Cristo de la Expiración de Bailén es una formación
       <strong>creada en 2014</strong> por músicos con experiencia que volvieron a Bailén con un proyecto
-      nuevo y ambicioso. Su primera Semana Santa llegó en <strong>2015</strong>, y desde entonces
-      trabajamos con una idea clara: situarnos en el panorama musical andaluz, poniendo música
-      a los titulares de las hermandades que acompañamos.</p>
+      nuevo y ambicioso.</p>
       <div class="capitulos" id="capitulos">
         <svg viewBox="0 0 22 400" preserveAspectRatio="none" aria-hidden="true">
           <path class="base" d="M11 0 C 19 100, 3 200, 11 300 C 15 350, 11 380, 11 400"/>
           <path class="trazo" id="trazo" d="M11 0 C 19 100, 3 200, 11 300 C 15 350, 11 380, 11 400"/>
         </svg>
+        <!-- puntadas: una por capítulo, sobre el hilo -->
+        <span class="puntada" style="--i:0" aria-hidden="true"></span>
+        <span class="puntada" style="--i:1" aria-hidden="true"></span>
+        <span class="puntada" style="--i:2" aria-hidden="true"></span>
+        <span class="puntada" style="--i:3" aria-hidden="true"></span>
+        <span class="puntada" style="--i:4" aria-hidden="true"></span>
+        <span class="puntada" style="--i:5" aria-hidden="true"></span>
+        <span class="puntada" style="--i:6" aria-hidden="true"></span>
+        <span class="puntada" style="--i:7" aria-hidden="true"></span>
+        <span class="puntada" style="--i:8" aria-hidden="true"></span>
         <article class="capitulo activo">
           <p class="ano">20<i>14</i></p>
-          <h3>Nace la Expiración</h3>
-          <p>Músicos con experiencia vuelven a Bailén con un proyecto nuevo y ambicioso: crear una
-          agrupación a la altura de su nombre, con la elegancia y el sonido por bandera.</p>
+          <h3>Una nueva creación</h3>
+          <p>La Agrupación Musical Santísimo Cristo de la Expiración de Bailén nace en 2014 como
+          una nueva creación, con la ambición de situarse en el panorama musical andaluz. Su primera
+          Semana Santa llega en 2015, vestida con el uniforme de infantería de sus inicios.</p>
         </article>
         <article class="capitulo">
-          <p class="ano">20<i>15</i></p>
-          <h3>Primera Semana Santa</h3>
-          <p>Un año después de su creación, la formación participa en su primera Semana Santa
-          y empieza a escribir su historia en la calle.</p>
+          <p class="ano">20<i>16</i></p>
+          <h3>El escudo</h3>
+          <p>En 2016 se presenta el nuevo escudo de la agrupación, obra de Álvaro Abril Vela,
+          en un concierto en la Casa de la Cultura.</p>
+        </article>
+        <article class="capitulo">
+          <p class="ano">20<i>17</i></p>
+          <h3>El banderín</h3>
+          <p>Un año después, en 2017, se presenta el banderín que desde entonces marca el camino
+          de la formación.</p>
+        </article>
+        <article class="capitulo">
+          <p class="ano">20<i>19</i></p>
+          <h3>El uniforme de la Batalla</h3>
+          <p>En 2019 se estrena el uniforme de la Batalla, inspirado en el del general Pedro
+          Villacampa y en la tradición napoleónica que Bailén celebra cada año en memoria de la
+          batalla del 19 de julio de 1808. Se presentó con un concierto en el patio del Colegio
+          Sagrado Corazón de Bailén, de las Hijas de la Caridad, un lugar donde nunca antes había
+          tocado una agrupación.</p>
+        </article>
+        <article class="capitulo">
+          <p class="ano">20<i>20</i></p>
+          <h3>El disco</h3>
+          <p>En 2020 se estrena el disco de la agrupación, que no pudo presentarse en concierto
+          hasta después de la pandemia del Covid. La presentación llegó en la Casa de la Cultura,
+          con las marchas del disco dirigidas por Gabriel Escabias, director musical.</p>
+        </article>
+        <article class="capitulo">
+          <p class="ano">20<i>22</i></p>
+          <h3>El uniforme actual</h3>
+          <p>En 2022 la agrupación adquiere el uniforme de la Agrupación Musical Jesús Despojado
+          de Jaén, el que viste actualmente, basado en el uniforme de gala de la Guardia Civil,
+          con tricornio.</p>
+        </article>
+        <article class="capitulo">
+          <p class="ano palabra">La casa</p>
+          <h3>La ermita</h3>
+          <p>La ermita es el corazón de la agrupación: conciertos a su puerta, la escolta al Cristo
+          de la Expiración y, cada Jueves Santo desde por la mañana, el cortejo que acompaña a la
+          extraordinaria de la Múlica.</p>
+        </article>
+        <article class="capitulo">
+          <p class="ano palabra">Caminos</p>
+          <h3>de Andalucía</h3>
+          <p>Su música ha llegado a la Madrugá de Jaén y a pueblos de Sevilla como Herrera y
+          Fuentes, al Heraldo Real del Distrito Macarena en Sevilla y a Pinto, en Madrid, para la
+          procesión extraordinaria del Santísimo Cristo del Calvario.</p>
+          <p class="certamenes">Certámenes: Jaén capital, Baeza, Montoro, Pozoblanco, Ciudad Real
+          y Vera.</p>
         </article>
         <article class="capitulo">
           <p class="ano">20<i>27</i></p>
-          <h3>Nueva uniformidad</h3>
-          <p>En 2027 la agrupación estrenará una nueva versión de su uniforme de gala, pensada
-          para el músico: más comodidad sin renunciar a la elegancia.</p>
+          <h3>Lo que se está cosiendo</h3>
+          <p>En 2027 se estrenará la nueva uniformidad, adaptada a la comodidad del músico sin
+          perder la elegancia que exige acompañar a sus titulares.</p>
+          <p class="hist-cierre">La agrupación está presidida por
+          <strong>Juan Rodríguez Galindo</strong> y dirigida musicalmente por
+          <strong>Gabriel Escabias</strong>.</p>
         </article>
       </div>
       <div class="hist-anos" role="group" aria-label="Saltar a un año de la historia">
         <button type="button" data-cap="0" class="activo">2014</button>
-        <button type="button" data-cap="1">2015</button>
-        <button type="button" data-cap="2">2027</button>
+        <button type="button" data-cap="1">2016</button>
+        <button type="button" data-cap="2">2017</button>
+        <button type="button" data-cap="3">2019</button>
+        <button type="button" data-cap="4">2020</button>
+        <button type="button" data-cap="5">2022</button>
+        <button type="button" data-cap="6">Ermita</button>
+        <button type="button" data-cap="7">Caminos</button>
+        <button type="button" data-cap="8">2027</button>
       </div>
     </div>
   </div>
@@ -2459,7 +2607,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
   <div class="stage det-stage">
     <div class="det-cab">
       <div>
-        <p class="rotulo"><span class="cap">◆</span>El detalle</p>
+        <p class="rotulo">El detalle</p>
         <h2>Oro, terciopelo <em>y plata</em></h2>
       </div>
       <p class="texto">Campanillas del remate, el retablo cerámico del Cristo y el bordado en oro
@@ -2469,11 +2617,11 @@ html.movimiento-forzado{scroll-behavior:smooth}
       <p class="det-palabra contorno" aria-hidden="true">Expiración</p>
       <figure class="det-panel" style="--i:0">
         <img src="img/fa629d27d01924b0.webp" sizes="(max-width:900px) 92vw, 96vw" alt="Campanillas de plata y lazos rojos del remate del banderín, de noche" loading="lazy" decoding="async">
-        <figcaption><b>Que suenen las campanillas</b>Plata y lazo rojo, al andar</figcaption>
+        <figcaption><b>Que suenen las campanillas</b></figcaption>
       </figure>
       <figure class="det-panel" style="--i:1">
         <img src="img/637278394f91d487.webp" sizes="(max-width:900px) 92vw, 96vw" alt="Retablo cerámico del Santísimo Cristo de la Expiración junto a un farol encendido" loading="lazy" decoding="async">
-        <figcaption><b>Nacido de tierra alfarera</b>Cerámica y farol encendido</figcaption>
+        <figcaption><b>Nacido de tierra alfarera</b></figcaption>
       </figure>
       <figure class="det-panel" style="--i:2">
         <img src="img/c324dd6b02a4fbf7.webp" sizes="(max-width:900px) 92vw, 96vw" alt="Bordado en oro sobre terciopelo rojo del banderín de la agrupación" loading="lazy" decoding="async">
@@ -2486,13 +2634,13 @@ html.movimiento-forzado{scroll-behavior:smooth}
 <section class="repertorio" id="repertorio" data-label="04 · Repertorio">
   <div class="ancho">
     <p class="rotulo reveal"><span class="cap">04</span>Repertorio</p>
-    <h2 class="reveal"><span class="linea"><span>Setenta marchas,</span></span><span class="linea" style="--d:.12s"><span><em>una firma</em></span></span></h2>
-    <p class="texto reveal">Nuestro repertorio reúne <strong>70 marchas</strong> de compositores del género,
+    <h2 class="reveal"><span class="linea"><span>Sesenta y tres marchas,</span></span><span class="linea" style="--d:.12s"><span><em>una firma</em></span></span></h2>
+    <p class="texto reveal">Nuestro repertorio reúne <strong>63 marchas</strong> de compositores del género,
     con especial presencia de autores como José Manuel Mena Hervás, Javier Cebrero Arias o José Manuel Sánchez Crespillo.
-    Nueve de ellas llevan cartel propio y <span id="propiasTexto">siete son <strong>propias</strong></span>: composiciones que solo interpreta la Expiración, marcadas con el sello dorado en el listado.</p>
+    Nueve marchas destacadas llevan cartel propio y <span id="propiasTexto">nueve son <strong>propias</strong></span>: composiciones que solo interpreta la Expiración, marcadas con el sello dorado en el listado.</p>
     <div class="rep-accesos reveal">
       <a class="btn-fantasma" href="#destacadas">DESTACADAS<span class="flecha-btn" aria-hidden="true">↓</span></a>
-      <a class="btn-fantasma" href="#buscador">BUSCAR ENTRE 70<span class="flecha-btn" aria-hidden="true">↓</span></a>
+      <a class="btn-fantasma" href="#buscador">BUSCAR ENTRE 63<span class="flecha-btn" aria-hidden="true">↓</span></a>
     </div>
   </div>
   <div class="publicaciones sala" id="destacadas">
@@ -2622,7 +2770,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
       <p class="sala-pista">Archivo · Nueve marchas, nueve carteles</p>
       <div class="sala-progreso" aria-hidden="true"><i id="salaBarra"></i></div>
       <p class="sala-cuenta" role="status" aria-label="Cartel en foco"><b id="salaActual">01</b> / 09</p>
-      <a class="sala-a-buscador" href="#buscador">LAS 70<span class="flecha-btn" aria-hidden="true">↓</span></a>
+      <a class="sala-a-buscador" href="#buscador">LAS 63<span class="flecha-btn" aria-hidden="true">↓</span></a>
     </div>
   </div>
   <div class="ancho buscador" id="buscador">
@@ -2635,8 +2783,8 @@ html.movimiento-forzado{scroll-behavior:smooth}
           <button type="button" id="limpiar" aria-label="Limpiar la búsqueda">✕</button>
         </div>
       </div>
-      <p class="cuenta" id="cuenta" aria-hidden="true"><b id="cuentaNum">70</b> <span id="cuentaPalabra">MARCHAS</span></p>
-      <span class="solo-lector" id="cuentaSr" role="status">70 marchas</span>
+      <p class="cuenta" id="cuenta" aria-hidden="true"><b id="cuentaNum">63</b> <span id="cuentaPalabra">MARCHAS</span></p>
+      <span class="solo-lector" id="cuentaSr" role="status">63 marchas</span>
     </div>
     <div class="filtros" role="group" aria-label="Marchas propias y compositores frecuentes">
       <button type="button" data-filtro="" class="activo" aria-pressed="true">TODOS</button>
@@ -2649,7 +2797,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
     </div>
     </div>
     <div class="autores-fila">
-      <p class="leyenda-propia"><span class="rombo" aria-hidden="true"></span><b>Propia</b>&nbsp;· composición que solo interpreta la Expiración <span class="leyenda-cuenta" id="leyendaCuenta">7 de 70</span></p>
+      <p class="leyenda-propia"><span class="rombo" aria-hidden="true"></span><b>Propia</b>&nbsp;· composición que solo interpreta la Expiración <span class="leyenda-cuenta" id="leyendaCuenta">9 de 63</span></p>
       <div class="autor-select">
         <label class="solo-lector" for="autorSelect">Filtrar por autor</label>
         <select id="autorSelect">
@@ -2663,78 +2811,70 @@ html.movimiento-forzado{scroll-behavior:smooth}
          llega en los datos). No marcar filas a mano: si una marcha gana o
          pierde ese tag, destacado, sello, contador y filtro lo siguen solos. -->
     <ul class="lista" id="lista">
-        <li data-buscar="1980 - llegan los reyes francisco javier cebrero arias"><span class="num">01</span><span class="tit">1980 - Llegan los Reyes</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
-        <li data-buscar="a jesus por maria francisco javier cebrero arias"><span class="num">02</span><span class="tit">A Jesús por María</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
-        <li data-buscar="a la gloria miguel a. font"><span class="num">03</span><span class="tit">A la Gloria</span><span class="comp">Miguel A. Font</span></li>
-        <li data-tags="Propias" data-buscar="a mis pequenos jose manuel sanchez molero"><span class="num">04</span><span class="tit">A mis Pequeños</span><span class="comp">José Manuel Sánchez Molero</span></li>
-        <li data-buscar="al compas de la laguna miguel a. font y francisco carrasco"><span class="num">05</span><span class="tit">Al Compás de la Laguna</span><span class="comp">Miguel A. Font y Francisco Carrasco</span></li>
-        <li data-buscar="al rey de los reyes francisco javier cebrero arias"><span class="num">06</span><span class="tit">Al Rey de los Reyes</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
-        <li data-buscar="alma de dios manuel rodriguez ruiz"><span class="num">07</span><span class="tit">Alma de Dios</span><span class="comp">Manuel Rodríguez Ruiz</span></li>
-        <li data-buscar="bailen emilio cebrian"><span class="num">08</span><span class="tit">Bailén</span><span class="comp">Emilio Cebrián</span></li>
-        <li data-buscar="beso y traicion jose manuel mena hervas"><span class="num">09</span><span class="tit">Beso y Traición</span><span class="comp">José Manuel Mena Hervás</span></li>
-        <li data-buscar="bulerias en la plazuela rafael villen rincon"><span class="num">10</span><span class="tit">Bulerías en la Plazuela</span><span class="comp">Rafael Villén Rincón</span></li>
-        <li data-buscar="cerca de ti lowell mason"><span class="num">11</span><span class="tit">Cerca de ti</span><span class="comp">Lowell Mason</span></li>
-        <li data-buscar="cinco llagas antonio velasco arr. raul delgado perera"><span class="num">12</span><span class="tit">Cinco Llagas</span><span class="comp">Antonio Velasco Arr. Raúl Delgado Perera</span></li>
-        <li data-buscar="consuelo gitano antonio velasco"><span class="num">13</span><span class="tit">Consuelo Gitano</span><span class="comp">Antonio Velasco</span></li>
-        <li data-buscar="contigo francisco javier cebrero arias"><span class="num">14</span><span class="tit">Contigo</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
-        <li data-buscar="costaleros del amor alejandro moreno"><span class="num">15</span><span class="tit">Costaleros del Amor</span><span class="comp">Alejandro Moreno</span></li>
-        <li data-buscar="cristo de la salud y buen viaje antonio amodeo ojeda"><span class="num">16</span><span class="tit">Cristo de la Salud y Buen Viaje</span><span class="comp">Antonio Amodeo Ojeda</span></li>
-        <li data-buscar="dios cautivo jose manuel sanchez crespillo"><span class="num">17</span><span class="tit">Dios Cautivo</span><span class="comp">José Manuel Sánchez Crespillo</span></li>
-        <li data-tags="Propias" data-buscar="el sinodo ignacio garcia perez"><span class="num">18</span><span class="tit">El Sínodo</span><span class="comp">Ignacio García Pérez</span></li>
-        <li data-tags="Propias" data-buscar="el triunfo de la fe ignacio garcia perez"><span class="num">19</span><span class="tit">El Triunfo de la Fe</span><span class="comp">Ignacio García Pérez</span></li>
-        <li data-buscar="en la cena del senor jose manuel mena hervas"><span class="num">20</span><span class="tit">En la Cena del Señor</span><span class="comp">José Manuel Mena Hervás</span></li>
-        <li data-buscar="en la gloria dios te salve jose maria sanchez martin"><span class="num">21</span><span class="tit">En la gloria Dios te Salve</span><span class="comp">José María Sánchez Martín</span></li>
-        <li data-buscar="entrando en jerusalen jose manuel mena hervas"><span class="num">22</span><span class="tit">Entrando en Jerusalén</span><span class="comp">José Manuel Mena Hervás</span></li>
-        <li data-buscar="eterna alianza luis fernandez ramos"><span class="num">23</span><span class="tit">Eterna Alianza</span><span class="comp">Luis Fernández Ramos</span></li>
-        <li data-buscar="himno nacional de espana marcha real manuel de espinosa de los monteros bartolome perez casas francisco grau vergara"><span class="num">24</span><span class="tit">Himno Nacional de España (Marcha Real)</span><span class="comp">Manuel de Espinosa de los Monteros · armonización de Bartolomé Pérez Casas · revisión y orquestación de Francisco Grau Vergara (1997)</span></li>
-        <li data-tags="Propias" data-buscar="inri jose manuel sanchez molero"><span class="num">25</span><span class="tit">INRI</span><span class="comp">José Manuel Sánchez Molero</span></li>
-        <li data-buscar="jesus despojado gualberto garcia"><span class="num">26</span><span class="tit">Jesús Despojado</span><span class="comp">Gualberto García</span></li>
-        <li data-buscar="jesus en jerusalen david alvarez barroso"><span class="num">27</span><span class="tit">Jesús en Jerusalén</span><span class="comp">David Álvarez Barroso</span></li>
-        <li data-buscar="la devocion de un pueblo jose manuel sanchez crespillo"><span class="num">28</span><span class="tit">La Devoción de un Pueblo</span><span class="comp">José Manuel Sánchez Crespillo</span></li>
-        <li data-buscar="la esencia de un barrio sergio larrinaga soler"><span class="num">29</span><span class="tit">La Esencia de un Barrio</span><span class="comp">Sergio Larrinaga Soler</span></li>
-        <li data-buscar="la esperanza de maria alejandro blanco"><span class="num">30</span><span class="tit">La Esperanza de María</span><span class="comp">Alejandro Blanco</span></li>
-        <li data-buscar="la oracion en el huerto agripino lozano perea"><span class="num">31</span><span class="tit">La Oración en el Huerto</span><span class="comp">Agripino Lozano Perea</span></li>
-        <li data-buscar="la saeta j.m. serrat"><span class="num">32</span><span class="tit">La Saeta</span><span class="comp">J.M. Serrat</span></li>
-        <li data-buscar="la salve mateo jose martin martin"><span class="num">33</span><span class="tit">La Salve</span><span class="comp">Mateo José Martín Martín</span></li>
-        <li data-buscar="melodias de viernes santo manuel j. guerrero"><span class="num">34</span><span class="tit">Melodías de Viernes Santo</span><span class="comp">Manuel J. Guerrero</span></li>
-        <li data-buscar="mi senor de la oracion ignacio garcia perez"><span class="num">35</span><span class="tit">Mi Señor de la Oración</span><span class="comp">Ignacio García Pérez</span></li>
-        <li data-buscar="nazareno y gitano pascual gonzalez"><span class="num">36</span><span class="tit">Nazareno y Gitano</span><span class="comp">Pascual González</span></li>
-        <li data-buscar="nuestro padre jesus de la victoria jose manuel mena hervas"><span class="num">37</span><span class="tit">Nuestro Padre Jesús de la Victoria</span><span class="comp">José Manuel Mena Hervás</span></li>
-        <li data-buscar="nuestro senor ignacio garcia perez"><span class="num">38</span><span class="tit">Nuestro Señor</span><span class="comp">Ignacio García Pérez</span></li>
-        <li data-buscar="oracion jose manuel mena hervas"><span class="num">39</span><span class="tit">Oración</span><span class="comp">José Manuel Mena Hervás</span></li>
-        <li data-buscar="padre mio manuel j. guerrero"><span class="num">40</span><span class="tit">Padre Mío</span><span class="comp">Manuel J. Guerrero</span></li>
-        <li data-buscar="patrem et filium juan carlos fernandez gutierrez y rafael garcia galan"><span class="num">41</span><span class="tit">Patrem et Filium</span><span class="comp">Juan Carlos Fernández Gutiérrez y Rafael García Galán</span></li>
-        <li data-buscar="perdona a tu pueblo bernardo velado grana y antonio alcalde fernandez"><span class="num">42</span><span class="tit">Perdona a tu pueblo</span><span class="comp">Bernardo Velado Graña y Antonio Alcalde Fernández</span></li>
-        <li data-buscar="pescador de hombres cesareo gabarain azurmendi"><span class="num">43</span><span class="tit">Pescador de Hombres</span><span class="comp">Cesáreo Gabaráin Azurmendi</span></li>
-        <li data-buscar="por los siglos de los siglos alejandro blanco"><span class="num">44</span><span class="tit">Por los Siglos de los Siglos</span><span class="comp">Alejandro Blanco</span></li>
-        <li data-buscar="prendimiento de jesus alejandro cubero romero"><span class="num">45</span><span class="tit">Prendimiento de Jesús</span><span class="comp">Alejandro Cubero Romero</span></li>
-        <li data-buscar="presentado a sevilla antonio jose lopez escalante"><span class="num">46</span><span class="tit">Presentado a Sevilla</span><span class="comp">Antonio José López Escalante</span></li>
-        <li data-tags="Propias" data-buscar="protegenos senor raul delgado perera"><span class="num">47</span><span class="tit">Protégenos Señor</span><span class="comp">Raúl Delgado Perera</span></li>
-        <li data-buscar="redencion emilio munoz serna"><span class="num">48</span><span class="tit">Redención</span><span class="comp">Emilio Muñoz Serna</span></li>
-        <li data-buscar="redencion, pasion y amargura jose manuel mena hervas"><span class="num">49</span><span class="tit">Redención, Pasión y Amargura</span><span class="comp">José Manuel Mena Hervás</span></li>
-        <li data-buscar="reina de reyes alejandro blanco"><span class="num">50</span><span class="tit">Reina de Reyes</span><span class="comp">Alejandro Blanco</span></li>
-        <li data-buscar="reo de muerte nicolas barbero rivas"><span class="num">51</span><span class="tit">Reo de Muerte</span><span class="comp">Nicolás Barbero Rivas</span></li>
-        <li data-buscar="resucito francisco jose gomez arguello wirtz"><span class="num">52</span><span class="tit">Resucitó</span><span class="comp">Francisco José Gómez Argüello Wirtz</span></li>
-        <li data-buscar="rey de los angeles jose manuel sanchez crespillo"><span class="num">53</span><span class="tit">Rey de los Ángeles</span><span class="comp">José Manuel Sánchez Crespillo</span></li>
-        <li data-buscar="rosario hnos jimenez cabeza hermanos jimenez-cabeza"><span class="num">54</span><span class="tit">Rosario</span><span class="comp">Hnos. Jiménez-Cabeza</span></li>
-        <li data-buscar="salud de san bernardo manuel rodriguez ruiz"><span class="num">55</span><span class="tit">Salud de San Bernardo</span><span class="comp">Manuel Rodríguez Ruiz</span></li>
-        <li data-buscar="salud para los enfermos francisco javier cebrero arias"><span class="num">56</span><span class="tit">Salud para los enfermos</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
-        <li data-tags="Propias" data-buscar="sentencia en santa maria francisco javier cebrero arias"><span class="num">57</span><span class="tit">Sentencia en Santa María</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
-        <li data-buscar="seres de luz anonimo"><span class="num">58</span><span class="tit">Seres de Luz</span><span class="comp">Anónimo</span></li>
-        <li data-buscar="senor de san roman emilio munoz serna"><span class="num">59</span><span class="tit">Señor de San Román</span><span class="comp">Emilio Muñoz Serna</span></li>
-        <li data-tags="Propias" data-buscar="tu divina mirada jose manuel sanchez crespillo"><span class="num">60</span><span class="tit">Tu Divina Mirada</span><span class="comp">José Manuel Sánchez Crespillo</span></li>
-        <li data-buscar="virgen de araceli juan lopez caballero"><span class="num">61</span><span class="tit">Virgen de Araceli</span><span class="comp">Juan López Caballero</span></li>
-        <li data-buscar="virgen de la estrella antonio jose mejias lopez arr. raul delgado perera"><span class="num">62</span><span class="tit">Virgen de la Estrella</span><span class="comp">Antonio José Mejías López Arr. Raúl Delgado Perera</span></li>
-        <li data-buscar="virgen de la hiniesta antonio gallego dianez"><span class="num">63</span><span class="tit">Virgen de la Hiniesta</span><span class="comp">Antonio Gallego Díanez</span></li>
-        <li data-buscar="virgen de las angustias manuel rodriguez ruiz"><span class="num">64</span><span class="tit">Virgen de las Angustias</span><span class="comp">Manuel Rodríguez Ruiz</span></li>
-        <li data-buscar="volver alejandro blanco"><span class="num">65</span><span class="tit">Volver</span><span class="comp">Alejandro Blanco</span></li>
-        <li data-buscar="volver a verte raul delgado perera"><span class="num">66</span><span class="tit">Volver a Verte</span><span class="comp">Raúl Delgado Perera</span></li>
-        <li data-buscar="y dicto sentencia ignacio garcia perez"><span class="num">67</span><span class="tit">Y Dictó Sentencia</span><span class="comp">Ignacio García Pérez</span></li>
-        <li data-buscar="¡crucificalo! cristobal lopez gandara"><span class="num">68</span><span class="tit">¡Crucifícalo!</span><span class="comp">Cristóbal López Gándara</span></li>
-        <li data-buscar="¡oh! bendita estrella jose manuel mena hervas"><span class="num">69</span><span class="tit">¡Oh! Bendita Estrella</span><span class="comp">José Manuel Mena Hervás</span></li>
-        <li data-buscar="¡oh! pecador frederik van pallandt - antonio amodeo ojeda"><span class="num">70</span><span class="tit">¡Oh! Pecador</span><span class="comp">Frederik Van Pallandt - Antonio Amodeo Ojeda</span></li>
-      
-    </ul>
+        <li data-buscar="a jesus por maria francisco javier cebrero arias"><span class="num">01</span><span class="tit">A Jesús por María</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
+        <li data-buscar="a la gloria miguel a. font"><span class="num">02</span><span class="tit">A la Gloria</span><span class="comp">Miguel A. Font</span></li>
+        <li data-tags="Propias" data-buscar="a mis pequenos jose manuel sanchez molero"><span class="num">03</span><span class="tit">A mis Pequeños</span><span class="comp">José Manuel Sánchez Molero</span></li>
+        <li data-buscar="al compas de la laguna miguel a. font y francisco carrasco"><span class="num">04</span><span class="tit">Al Compás de la Laguna</span><span class="comp">Miguel A. Font y Francisco Carrasco</span></li>
+        <li data-buscar="al rey de los reyes francisco javier cebrero arias"><span class="num">05</span><span class="tit">Al Rey de los Reyes</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
+        <li data-buscar="alma de dios manuel rodriguez ruiz"><span class="num">06</span><span class="tit">Alma de Dios</span><span class="comp">Manuel Rodríguez Ruiz</span></li>
+        <li data-buscar="beso y traicion jose manuel mena hervas"><span class="num">07</span><span class="tit">Beso y Traición</span><span class="comp">José Manuel Mena Hervás</span></li>
+        <li data-buscar="cerca de ti lowell mason"><span class="num">08</span><span class="tit">Cerca de ti</span><span class="comp">Lowell Mason</span></li>
+        <li data-buscar="cinco llagas antonio velasco arr. raul delgado perera"><span class="num">09</span><span class="tit">Cinco Llagas</span><span class="comp">Antonio Velasco Arr. Raúl Delgado Perera</span></li>
+        <li data-buscar="consuelo gitano antonio velasco"><span class="num">10</span><span class="tit">Consuelo Gitano</span><span class="comp">Antonio Velasco</span></li>
+        <li data-buscar="contigo francisco javier cebrero arias"><span class="num">11</span><span class="tit">Contigo</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
+        <li data-buscar="costaleros del amor alejandro moreno"><span class="num">12</span><span class="tit">Costaleros del Amor</span><span class="comp">Alejandro Moreno</span></li>
+        <li data-buscar="cristo de la salud y buen viaje antonio amodeo ojeda"><span class="num">13</span><span class="tit">Cristo de la Salud y Buen Viaje</span><span class="comp">Antonio Amodeo Ojeda</span></li>
+        <li data-buscar="dios cautivo jose manuel sanchez crespillo"><span class="num">14</span><span class="tit">Dios Cautivo</span><span class="comp">José Manuel Sánchez Crespillo</span></li>
+        <li data-tags="Propias" data-buscar="el sinodo ignacio garcia perez"><span class="num">15</span><span class="tit">El Sínodo</span><span class="comp">Ignacio García Pérez</span></li>
+        <li data-tags="Propias" data-buscar="el triunfo de la fe ignacio garcia perez"><span class="num">16</span><span class="tit">El Triunfo de la Fe</span><span class="comp">Ignacio García Pérez</span></li>
+        <li data-buscar="en la cena del senor jose manuel mena hervas"><span class="num">17</span><span class="tit">En la Cena del Señor</span><span class="comp">José Manuel Mena Hervás</span></li>
+        <li data-buscar="en la gloria dios te salve jose maria sanchez martin"><span class="num">18</span><span class="tit">En la gloria Dios te Salve</span><span class="comp">José María Sánchez Martín</span></li>
+        <li data-buscar="entrando en jerusalen jose manuel mena hervas"><span class="num">19</span><span class="tit">Entrando en Jerusalén</span><span class="comp">José Manuel Mena Hervás</span></li>
+        <li data-buscar="eterna alianza luis fernandez ramos"><span class="num">20</span><span class="tit">Eterna Alianza</span><span class="comp">Luis Fernández Ramos</span></li>
+        <li data-buscar="himno nacional de espana marcha real manuel de espinosa de los monteros bartolome perez casas francisco grau vergara"><span class="num">21</span><span class="tit">Himno Nacional de España (Marcha Real)</span><span class="comp">Manuel de Espinosa de los Monteros · armonización de Bartolomé Pérez Casas · revisión y orquestación de Francisco Grau Vergara (1997)</span></li>
+        <li data-tags="Propias" data-buscar="inri jose manuel sanchez molero"><span class="num">22</span><span class="tit">INRI</span><span class="comp">José Manuel Sánchez Molero</span></li>
+        <li data-buscar="jesus despojado gualberto garcia"><span class="num">23</span><span class="tit">Jesús Despojado</span><span class="comp">Gualberto García</span></li>
+        <li data-buscar="jesus en jerusalen david alvarez barroso"><span class="num">24</span><span class="tit">Jesús en Jerusalén</span><span class="comp">David Álvarez Barroso</span></li>
+        <li data-tags="Propia" data-buscar="la devocion de un pueblo jose manuel sanchez crespillo"><span class="num">25</span><span class="tit">La Devoción de un Pueblo</span><span class="comp">José Manuel Sánchez Crespillo</span></li>
+        <li data-buscar="la esencia de un barrio sergio larrinaga soler"><span class="num">26</span><span class="tit">La Esencia de un Barrio</span><span class="comp">Sergio Larrinaga Soler</span></li>
+        <li data-buscar="la esperanza de maria alejandro blanco"><span class="num">27</span><span class="tit">La Esperanza de María</span><span class="comp">Alejandro Blanco</span></li>
+        <li data-buscar="la oracion en el huerto agripino lozano perea"><span class="num">28</span><span class="tit">La Oración en el Huerto</span><span class="comp">Agripino Lozano Perea</span></li>
+        <li data-buscar="la saeta j.m. serrat"><span class="num">29</span><span class="tit">La Saeta</span><span class="comp">J.M. Serrat</span></li>
+        <li data-buscar="la salve mateo jose martin martin"><span class="num">30</span><span class="tit">La Salve</span><span class="comp">Mateo José Martín Martín</span></li>
+        <li data-buscar="melodias de viernes santo manuel j. guerrero"><span class="num">31</span><span class="tit">Melodías de Viernes Santo</span><span class="comp">Manuel J. Guerrero</span></li>
+        <li data-buscar="mi senor de la oracion ignacio garcia perez"><span class="num">32</span><span class="tit">Mi Señor de la Oración</span><span class="comp">Ignacio García Pérez</span></li>
+        <li data-buscar="nuestro padre jesus de la victoria jose manuel mena hervas"><span class="num">33</span><span class="tit">Nuestro Padre Jesús de la Victoria</span><span class="comp">José Manuel Mena Hervás</span></li>
+        <li data-buscar="nuestro senor ignacio garcia perez"><span class="num">34</span><span class="tit">Nuestro Señor</span><span class="comp">Ignacio García Pérez</span></li>
+        <li data-buscar="oracion jose manuel mena hervas"><span class="num">35</span><span class="tit">Oración</span><span class="comp">José Manuel Mena Hervás</span></li>
+        <li data-tags="Propia" data-buscar="padre mio manuel j. guerrero"><span class="num">36</span><span class="tit">Padre Mío</span><span class="comp">Manuel J. Guerrero</span></li>
+        <li data-buscar="patrem et filium juan carlos fernandez gutierrez y rafael garcia galan"><span class="num">37</span><span class="tit">Patrem et Filium</span><span class="comp">Juan Carlos Fernández Gutiérrez y Rafael García Galán</span></li>
+        <li data-buscar="pescador de hombres cesareo gabarain azurmendi"><span class="num">38</span><span class="tit">Pescador de Hombres</span><span class="comp">Cesáreo Gabaráin Azurmendi</span></li>
+        <li data-buscar="por los siglos de los siglos alejandro blanco"><span class="num">39</span><span class="tit">Por los Siglos de los Siglos</span><span class="comp">Alejandro Blanco</span></li>
+        <li data-buscar="prendimiento de jesus alejandro cubero romero"><span class="num">40</span><span class="tit">Prendimiento de Jesús</span><span class="comp">Alejandro Cubero Romero</span></li>
+        <li data-buscar="presentado a sevilla antonio jose lopez escalante"><span class="num">41</span><span class="tit">Presentado a Sevilla</span><span class="comp">Antonio José López Escalante</span></li>
+        <li data-tags="Propias" data-buscar="protegenos senor raul delgado perera"><span class="num">42</span><span class="tit">Protégenos Señor</span><span class="comp">Raúl Delgado Perera</span></li>
+        <li data-buscar="redencion emilio munoz serna"><span class="num">43</span><span class="tit">Redención</span><span class="comp">Emilio Muñoz Serna</span></li>
+        <li data-buscar="redencion, pasion y amargura jose manuel mena hervas"><span class="num">44</span><span class="tit">Redención, Pasión y Amargura</span><span class="comp">José Manuel Mena Hervás</span></li>
+        <li data-buscar="reina de reyes alejandro blanco"><span class="num">45</span><span class="tit">Reina de Reyes</span><span class="comp">Alejandro Blanco</span></li>
+        <li data-buscar="reo de muerte nicolas barbero rivas"><span class="num">46</span><span class="tit">Reo de Muerte</span><span class="comp">Nicolás Barbero Rivas</span></li>
+        <li data-buscar="resucito francisco jose gomez arguello wirtz"><span class="num">47</span><span class="tit">Resucitó</span><span class="comp">Francisco José Gómez Argüello Wirtz</span></li>
+        <li data-buscar="rey de los angeles jose manuel sanchez crespillo"><span class="num">48</span><span class="tit">Rey de los Ángeles</span><span class="comp">José Manuel Sánchez Crespillo</span></li>
+        <li data-buscar="rosario hnos jimenez cabeza hermanos jimenez-cabeza"><span class="num">49</span><span class="tit">Rosario</span><span class="comp">Hnos. Jiménez-Cabeza</span></li>
+        <li data-buscar="salud de san bernardo manuel rodriguez ruiz"><span class="num">50</span><span class="tit">Salud de San Bernardo</span><span class="comp">Manuel Rodríguez Ruiz</span></li>
+        <li data-buscar="salud para los enfermos francisco javier cebrero arias"><span class="num">51</span><span class="tit">Salud para los enfermos</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
+        <li data-tags="Propias" data-buscar="sentencia en santa maria francisco javier cebrero arias"><span class="num">52</span><span class="tit">Sentencia en Santa María</span><span class="comp">Francisco Javier Cebrero Arias</span></li>
+        <li data-buscar="seres de luz anonimo"><span class="num">53</span><span class="tit">Seres de Luz</span><span class="comp">Anónimo</span></li>
+        <li data-buscar="senor de san roman emilio munoz serna"><span class="num">54</span><span class="tit">Señor de San Román</span><span class="comp">Emilio Muñoz Serna</span></li>
+        <li data-tags="Propias" data-buscar="tu divina mirada jose manuel sanchez crespillo"><span class="num">55</span><span class="tit">Tu Divina Mirada</span><span class="comp">José Manuel Sánchez Crespillo</span></li>
+        <li data-buscar="virgen de araceli juan lopez caballero"><span class="num">56</span><span class="tit">Virgen de Araceli</span><span class="comp">Juan López Caballero</span></li>
+        <li data-buscar="virgen de la hiniesta antonio gallego dianez"><span class="num">57</span><span class="tit">Virgen de la Hiniesta</span><span class="comp">Antonio Gallego Díanez</span></li>
+        <li data-buscar="virgen de las angustias manuel rodriguez ruiz"><span class="num">58</span><span class="tit">Virgen de las Angustias</span><span class="comp">Manuel Rodríguez Ruiz</span></li>
+        <li data-buscar="volver alejandro blanco"><span class="num">59</span><span class="tit">Volver</span><span class="comp">Alejandro Blanco</span></li>
+        <li data-buscar="volver a verte raul delgado perera"><span class="num">60</span><span class="tit">Volver a Verte</span><span class="comp">Raúl Delgado Perera</span></li>
+        <li data-buscar="y dicto sentencia ignacio garcia perez"><span class="num">61</span><span class="tit">Y Dictó Sentencia</span><span class="comp">Ignacio García Pérez</span></li>
+        <li data-buscar="¡oh! bendita estrella jose manuel mena hervas"><span class="num">62</span><span class="tit">¡Oh! Bendita Estrella</span><span class="comp">José Manuel Mena Hervás</span></li>
+        <li data-buscar="¡oh! pecador frederik van pallandt - antonio amodeo ojeda"><span class="num">63</span><span class="tit">¡Oh! Pecador</span><span class="comp">Frederik Van Pallandt - Antonio Amodeo Ojeda</span></li>
+      </ul>
     <div class="sin-resultados" id="sinResultados">
       <p>Ninguna marcha coincide con esa búsqueda y los filtros activos.</p>
       <button type="button" class="btn-fantasma" id="limpiarFiltros">LIMPIAR BÚSQUEDA Y FILTROS</button>
@@ -3246,7 +3386,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
       <h2><span class="c1" style="display:block">Contrataciones</span></h2>
       <p class="texto">Ponemos nuestra música al servicio de las hermandades de Pasión y Gloria:
       acompañamientos en Semana Santa, procesiones de Gloria, cultos, conciertos y certámenes,
-      con la solemnidad y el respeto que merece cada titular y un repertorio cuidado de 70 marchas.
+      con la solemnidad y el respeto que merece cada titular y un repertorio cuidado de 63 marchas.
       Si vuestra hermandad desea contar con la agrupación, escribidnos con la fecha, la localidad
       y el acto; estudiaremos cada propuesta con el compromiso que merece.
       Para cualquier otro asunto, nuestro correo general es
@@ -3413,12 +3553,18 @@ html.movimiento-forzado{scroll-behavior:smooth}
      de cada marcha en data-tags (como llega en los datos), nunca de
      una lista de títulos. Si una marcha gana o pierde ese tag en una
      futura actualización del repertorio, todo lo sigue sin tocar
-     código. El tag se normaliza (mayúsculas y acentos) y admite
-     «Propia» o «Propias», solo o entre otros tags separados por comas. */
+     código. El tag se normaliza (mayúsculas, acentos y puntuación)
+     y se reconoce «Propia» o «Propias» como palabra completa dentro
+     de cualquier etiqueta que traigan los datos descargados, sola o
+     entre otras separadas por comas. Al re-renderizar desde los
+     datos, preparaFilas() recalcula con esto el sello, la clase, el
+     filtro PROPIAS, el contador «X de Y» y el texto «… son propias»:
+     nada de eso depende de la lista estática de respaldo. */
   function tieneTagPropias(li){
     return (li.dataset.tags||"").split(/[,;|]/).some(function(tag){
-      var t=normaliza(tag.trim());
-      return t==="propia"||t==="propias";
+      return normaliza(tag).split(" ").some(function(palabra){
+        return palabra==="propia"||palabra==="propias";
+      });
     });
   }
   /* ---------- índice de búsqueda y censo de autores ----------
@@ -3481,7 +3627,16 @@ html.movimiento-forzado{scroll-behavior:smooth}
     "ignacio garcia perez":["ignacio-garcia-perez","Ignacio García Pérez"],
     "amodeo ojeda":["antonio-amodeo-ojeda","Antonio Amodeo Ojeda"],
     "antonio amodeo":["antonio-amodeo-ojeda","Antonio Amodeo Ojeda"],
-    "antonio amodeo ojeda":["antonio-amodeo-ojeda","Antonio Amodeo Ojeda"]
+    "antonio amodeo ojeda":["antonio-amodeo-ojeda","Antonio Amodeo Ojeda"],
+    /* acentos tal como constan en el listado revisado, aunque los
+       datos descargados los traigan sin acentuar o desplazados */
+    "manuel rodriguez ruiz":["manuel-rodriguez-ruiz","Manuel Rodríguez Ruiz"],
+    "antonio velasco":["antonio-velasco","Antonio Velasco"],
+    "jose maria sanchez martin":["jose-maria-sanchez-martin","José María Sánchez Martín"],
+    "david alvarez barroso":["david-alvarez-barroso","David Álvarez Barroso"],
+    "cesareo gabarain azurmendi":["cesareo-gabarain-azurmendi","Cesáreo Gabaráin Azurmendi"],
+    "nicolas barbero rivas":["nicolas-barbero-rivas","Nicolás Barbero Rivas"],
+    "antonio gallego dianez":["antonio-gallego-dianez","Antonio Gallego Díanez"]
   };
   /* Autor y arreglista son roles distintos: tras «Arr.» nadie se
      convierte en autor principal de esa marcha. */
@@ -3565,7 +3720,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
       "siete","ocho","nueve","diez","once","doce","trece","catorce",
       "quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
     var nPropias=palabras[totalPropias]||String(totalPropias);
-    propiasTexto.innerHTML=totalPropias===1
+    propiasTexto.innerHTML=totalPropias<=1
       ? nPropias+" es <strong>propia</strong>"
       : nPropias+" son <strong>propias</strong>";
   }
@@ -3615,13 +3770,26 @@ html.movimiento-forzado{scroll-behavior:smooth}
     filtroAutor=autorPrevio&&autoresMap[autorPrevio]?autorPrevio:"";
     autorSelect.value=filtroAutor;
   }
+  /* los chips de compositores frecuentes también derivan del
+     listado presente: si un compositor no tiene ninguna marcha
+     en él, su chip desaparece (y si estaba activo, se limpia) */
+  chips.forEach(function(chip){
+    var filtro=chip.dataset.filtro||"";
+    if(!filtro||filtro==="__propia__") return;
+    var tokens=tokensDe(filtro);
+    var hay=filas.some(function(li){
+      return tokens.every(function(t){ return tokenCoincide(li,t); });
+    });
+    chip.hidden=!hay;
+    if(!hay&&filtroActivo===filtro) filtroActivo="";
+  });
   cuentaActual=filas.length;
   cuentaNum.textContent=filas.length;
   cuentaPalabra.textContent=filas.length===1?"MARCHA":"MARCHAS";
   cuentaSr.textContent=filas.length+(filas.length===1?" marcha":" marchas");
   }
   var cuentaActual=0, animCuenta=null, animAltura=null,
-      clones=[], timerFoco=null;
+      clones=[], timerFoco=null, timerAltura=null;
   preparaFilas();
   var CURVA_FLIP="cubic-bezier(.22,.75,.25,1)";
   /* Búsqueda por tokens en orden libre: cada palabra de la consulta
@@ -3696,6 +3864,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
           fila.getAnimations().forEach(function(a){ a.cancel(); });
       });
       limpiaClones();
+      clearTimeout(timerAltura); timerAltura=null;
       if(animAltura){ animAltura.cancel(); animAltura=null; }
       envoltura.style.height=alturaAntes+"px";
       envoltura.classList.add("filtrando");
@@ -3709,29 +3878,46 @@ html.movimiento-forzado{scroll-behavior:smooth}
     limpiar.classList.toggle("visible",!!q.value);
     pintaCuenta(visibles,animar?(tecleo?240:440):0);
     if(!animar){
+      clearTimeout(timerAltura); timerAltura=null;
+      if(animAltura){ animAltura.cancel(); animAltura=null; }
       envoltura.style.height="";
       envoltura.classList.remove("filtrando");
       requestAnimationFrame(function(){
         window.dispatchEvent(new Event("resize")); });
       return;
     }
-    /* posiciones finales y altura final, medidos sin pintar */
+    /* posiciones finales y altura final, medidos sin pintar y sin
+       el recorte de la transición: la altura final es la mayor de
+       la envoltura y del propio listado, para que al volver a
+       TODOS nunca se mida la altura pequeña del filtro */
+    envoltura.classList.remove("filtrando");
     envoltura.style.height="auto";
-    var alturaNueva=envoltura.offsetHeight;
+    var alturaNueva=Math.max(envoltura.offsetHeight,
+      lista.offsetHeight+(sin.classList.contains("visible")
+        ? sin.offsetHeight : 0));
     var rectDespues=filas.map(function(fila){
       return fila.hidden?null:fila.getBoundingClientRect(); });
     envoltura.style.height=alturaAntes+"px";
+    envoltura.classList.add("filtrando");
     void envoltura.offsetHeight;
     var durAltura=tecleo?330:580;
     if(Math.abs(alturaNueva-alturaAntes)>3){
-      animAltura=envoltura.animate(
+      var anim=envoltura.animate(
         [{height:alturaAntes+"px"},{height:alturaNueva+"px"}],
         {duration:durAltura,easing:CURVA_FLIP,fill:"forwards"});
-      animAltura.onfinish=function(){
+      animAltura=anim;
+      /* la limpieza no depende solo de onfinish: si la animación
+         no avisa al terminar, el temporizador devuelve igualmente
+         la altura automática completa y quita el recorte */
+      var limpiaAltura=function(){
+        if(animAltura!==anim) return;
         animAltura=null;
+        clearTimeout(timerAltura); timerAltura=null;
         envoltura.style.height="";
         envoltura.classList.remove("filtrando");
       };
+      anim.onfinish=limpiaAltura;
+      timerAltura=setTimeout(limpiaAltura,durAltura+120);
     }else{
       envoltura.style.height="";
       envoltura.classList.remove("filtrando");
@@ -3822,7 +4008,9 @@ html.movimiento-forzado{scroll-behavior:smooth}
   chips.forEach(function(c){
     c.addEventListener("click",function(){
       var nuevo=c.dataset.filtro||"";
-      if(nuevo===""){ filtroActivo=""; filtroAutor=""; }
+      /* TODOS lo limpia todo, también el texto de búsqueda, para
+         que la lista vuelva siempre a su tamaño completo */
+      if(nuevo===""){ q.value=""; filtroActivo=""; filtroAutor=""; }
       else if(nuevo==="__propia__"){ filtroActivo=nuevo; }
       else { filtroActivo=nuevo; filtroAutor=""; }
       pintaChips();
@@ -4061,27 +4249,84 @@ html.movimiento-forzado{scroll-behavior:smooth}
     if(meta) meta.setAttribute("content",meta.getAttribute("content")
       .replace(/repertorio de \d+ marchas/,"repertorio de "+n+" marchas"));
   }
+  /* REGLA — tag «repertorio.ss»: el repertorio público muestra
+     solo las marchas que se interpretan, marcadas con ese tag en
+     Glissandoo; las que ya no se tocan quedan fuera del listado,
+     del buscador, de los autores y de todos los contadores. El
+     tag se reconoce de forma tolerante (mayúsculas, acentos y
+     puntuación: «repertorio.ss», «Repertorio SS»…) y nunca se
+     muestra como texto visible. Si los datos llegan sin campo
+     de etiquetas en ninguna marcha (datos antiguos), se usa la
+     lista completa como antes; si traen etiquetas y ninguna
+     lleva el tag, el repertorio público queda vacío. */
+  function etiquetasDe(c){
+    /* el campo llega como «etiquetas»; se aceptan alias por si la
+       fuente lo renombra, para que tags como «Propia» o
+       «repertorio.ss» nunca se pierdan en el re-render */
+    var campo=c.etiquetas!=null?c.etiquetas:
+      (c.tags!=null?c.tags:(c.etiqueta!=null?c.etiqueta:c.tag));
+    var crudas=Array.isArray(campo)?campo:[campo];
+    var tags=[];
+    crudas.forEach(function(t){
+      if(t&&typeof t==="object")
+        t=t.nombre||t.name||t.etiqueta||t.tag||"";
+      String(t||"").split(/[,;|]/).forEach(function(parte){
+        parte=parte.trim();
+        if(parte) tags.push(parte);
+      });
+    });
+    return tags;
+  }
+  function esTagRepertorioSs(tag){
+    return normaliza(tag).replace(/ /g,"")==="repertorioss";
+  }
   function renderComposiciones(composiciones){
     if(!Array.isArray(composiciones)) return;
     var validas=composiciones.filter(function(c){
       return c&&c.titulo&&String(c.titulo).trim();
     });
     if(!validas.length) return;
+    var conEtiquetas=validas.some(function(c){
+      return etiquetasDe(c).length>0;
+    });
+    var publicas=conEtiquetas
+      ? validas.filter(function(c){
+          return etiquetasDe(c).some(esTagRepertorioSs);
+        })
+      : validas;
     var viejas=filas.slice();
     limpiaClones();
+    clearTimeout(timerAltura); timerAltura=null;
     if(animAltura){ animAltura.cancel(); animAltura=null; }
     envoltura.style.height="";
     envoltura.classList.remove("filtrando");
     lista.replaceChildren();
-    validas.forEach(function(c,i){
+    publicas.forEach(function(c,i){
       var li=document.createElement("li");
-      var etiquetas=Array.isArray(c.etiquetas)
-        ? c.etiquetas.join(", ") : String(c.etiquetas||"");
-      if(etiquetas.trim()) li.dataset.tags=etiquetas;
-      var autor=autorVisible(c.autor||"");
-      li.dataset.buscar=normaliza(String(c.titulo).trim()+" "+autor);
+      var etiquetas=etiquetasDe(c).filter(function(tag){
+        return !esTagRepertorioSs(tag);
+      }).join(", ");
+      if(etiquetas) li.dataset.tags=etiquetas;
+      /* correcciones confirmadas del listado impreso: si los datos
+         traen el autor vacío o una variante ya corregida, la fila
+         muestra el dato revisado, igual que el listado estático */
+      var titulo=String(c.titulo).trim(), autorCrudo=String(c.autor||"");
+      if(normaliza(titulo)==="cerca de ti"&&!autorCrudo.trim())
+        autorCrudo="Lowell Mason";
+      if(normaliza(titulo)==="rosario"&&
+         normaliza(autorCrudo).indexOf("jonathan")!==-1)
+        autorCrudo="Hnos. Jiménez-Cabeza";
+      if(normaliza(titulo)==="himno nacional"){
+        titulo="Himno Nacional de España (Marcha Real)";
+        if(!autorCrudo.trim()||normaliza(autorCrudo)==="viva espana")
+          autorCrudo="Manuel de Espinosa de los Monteros · "+
+            "armonización de Bartolomé Pérez Casas · revisión y "+
+            "orquestación de Francisco Grau Vergara (1997)";
+      }
+      var autor=autorVisible(autorCrudo);
+      li.dataset.buscar=normaliza(titulo+" "+autor);
       li.appendChild(el("span","num",(i+1<10?"0":"")+(i+1)));
-      li.appendChild(el("span","tit",String(c.titulo).trim()));
+      li.appendChild(el("span","tit",titulo));
       li.appendChild(el("span","comp",autor));
       lista.appendChild(li);
     });
@@ -4090,7 +4335,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
     if(registraFoco) registraFoco(filas);
     pintaChips();
     aplicaBusqueda("instantaneo");
-    actualizaContadoresMarchas(validas.length);
+    actualizaContadoresMarchas(publicas.length);
   }
   /* últimas publicaciones de Instagram: si los datos traen el campo
      «instagram» (fecha, tipo, url, texto e imagen de cada una), la
@@ -4231,7 +4476,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
     pideDatos("api/datos",6000,true)
       .catch(function(){
         return pideDatos(
-          "https://amexpiracion.es/datos.json",
+          "https://joseantonio1996.github.io/amexpiracion-bailen/datos.json",
           8000,false);
       })
       .then(function(datos){
@@ -4591,13 +4836,14 @@ html.movimiento-forzado{scroll-behavior:smooth}
   document.documentElement.classList.add("motion");
   var anosFondo=Array.prototype.slice.call(document.querySelectorAll(".hist-ano-fondo span"));
   var fotosHist=Array.prototype.slice.call(document.querySelectorAll(".hist-foto img[data-cap-img]"));
-  var pieHist=document.getElementById("pieHist");
-  var piesHist=["El banderín abre camino en Bailén",
-                "Tras el paso, la calle se hace silencio",
-                "El Cristo del remate, mirando a lo que viene"];
   var trazo=document.getElementById("trazo"), largoTrazo=0;
   if(trazo){ largoTrazo=trazo.getTotalLength();
     trazo.style.strokeDasharray=largoTrazo; trazo.style.strokeDashoffset=largoTrazo; }
+  /* el escudo real que se cose en la columna izquierda y las
+     puntadas del hilo lateral. Sin motor (movimiento reducido)
+     nada de esto se toca y el escudo queda completo y estático. */
+  var escudoHist=document.getElementById("escudoHistoria");
+  var puntadas=Array.prototype.slice.call(document.querySelectorAll(".puntada"));
   actosVivos=Array.prototype.slice.call(document.querySelectorAll(".acto"));
   var aplicadores={
     historia:function(p){
@@ -4618,14 +4864,20 @@ html.movimiento-forzado{scroll-behavior:smooth}
         img.style.filter="blur("+(Math.min(1,Math.abs(pos-i))*4.5).toFixed(2)+"px) saturate("+
           (1-Math.min(1,Math.abs(pos-i))*.22).toFixed(3)+")";
       });
-      if(pieHist && piesHist[activa]){
-        pieHist.textContent=piesHist[activa];
-        var cercania=clamp(1-Math.abs(pos-activa)*2);
-        pieHist.style.opacity=(.25+.75*cercania).toFixed(3);
-        pieHist.style.transform="translateY("+((1-cercania)*8).toFixed(1)+"px)";
-      }
       botonesAno.forEach(function(b,i){ b.classList.toggle("activo",i===activa); });
       if(trazo) trazo.style.strokeDashoffset=(largoTrazo*(1-p)).toFixed(1);
+      /* coser el escudo real: cada capítulo cose su tramo
+         (al llegar a 2027 está entero) y al retroceder el
+         scroll se deshace; la puntada i se clava justo al
+         entrar en ese capítulo */
+      if(escudoHist) escudoHist.style.setProperty("--cosido",
+        clamp((pos+1)/capitulos.length).toFixed(4));
+      puntadas.forEach(function(el,i){
+        var q=clamp((pos-i+.4)/.4);
+        el.style.opacity=(.25+.75*q).toFixed(3);
+        el.style.transform="translateY(-50%) rotate(45deg) scale("+(.65+.5*q).toFixed(3)+")";
+        el.style.background=q>=1?"var(--rojo)":"var(--negro)";
+      });
     },
     agenda:function(p){
       actosVivos.forEach(function(a,i){ a.classList.toggle("activo",p>=(i+.15)/actosVivos.length); });
