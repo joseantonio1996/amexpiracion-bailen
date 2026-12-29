@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T09:50:52Z",
+ "actualizado": "2026-12-29T17:41:21Z",
  "actuaciones": [
   {
    "titulo": "Cabalgata de Reyes",
@@ -279,7 +279,8 @@
     "Crespillo",
     "SS27",
     "nueva",
-    "repertorio.ss"
+    "repertorio.ss",
+    "Propia"
    ]
   },
   {
@@ -385,7 +386,8 @@
    "etiquetas": [
     "Manuel J. Guerrero",
     "repertorio.ss",
-    "2026"
+    "2026",
+    "Propia"
    ]
   },
   {
@@ -641,7 +643,8 @@
    "etiquetas": [
     "EncarnaciónSevilla",
     "2026",
-    "nueva"
+    "nueva",
+    "repertorio.ss"
    ]
   },
   {
