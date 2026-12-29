@@ -78,6 +78,15 @@ composiciones.sort(key=lambda x: x["titulo"].lower())
 
 datos = {"actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),
          "actuaciones": actuaciones, "composiciones": composiciones}
+# Conserva las 3 publicaciones de Instagram que mantiene la vigilancia:
+# regenerar agenda y repertorio nunca debe borrar ese campo.
+try:
+    with open("datos.json", encoding="utf-8") as f:
+        instagram = json.load(f).get("instagram")
+except (OSError, ValueError):
+    instagram = None
+if isinstance(instagram, list) and instagram:
+    datos["instagram"] = instagram[:3]
 with open("datos.json", "w", encoding="utf-8") as f:
     json.dump(datos, f, ensure_ascii=False, indent=1)
 print(f"{len(actuaciones)} actuaciones, {len(composiciones)} composiciones")
