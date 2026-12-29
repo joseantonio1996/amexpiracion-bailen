@@ -204,7 +204,7 @@ html.motion .proxima{transform:translateX(-50%) translateY(calc(var(--p)*16vh));
 .marquesina .contorno b{color:var(--rojo);-webkit-text-stroke:0;font-weight:800}
 /* ---------- 2 · historia fijada ---------- */
 .historia{background:linear-gradient(var(--negro),var(--negro2) 40%,var(--negro))}
-html.motion .historia{height:540svh}
+html.motion .historia{height:600svh}
 .hist-stage{display:grid;grid-template-columns:42% 58%;min-height:100svh}
 .hist-foto{position:relative;overflow:hidden;min-height:60vh}
 .hist-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
@@ -1068,7 +1068,7 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
   /* respaldo vh para navegadores de escritorio sin svh */
   html.motion .stage{height:100vh;height:100svh}
   html.motion .hero{height:260vh;height:260svh}
-  html.motion .historia{height:540vh;height:540svh}
+  html.motion .historia{height:600vh;height:600svh}
   html.motion .paso{height:230vh;height:230svh}
   html.motion .uniformidad{height:260vh;height:260svh}
   html.motion .detalles{height:200vh;height:200svh}
@@ -1154,7 +1154,7 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
    ============================================================ */
 @media (min-width:901px){
   html.motion .hero{height:205vh;height:205svh}
-  html.motion .historia{height:540vh;height:540svh}
+  html.motion .historia{height:600vh;height:600svh}
   html.motion .paso{height:175vh;height:175svh}
   html.motion .uniformidad{height:205vh;height:205svh}
   html.motion .detalles{height:160vh;height:160svh}
@@ -1172,7 +1172,7 @@ nav ul a,footer a,#puntos i,#puntos span,#volverArriba,.burger span{
 @media (max-width:900px){
   /* escenas fijadas: cada una se resuelve en media pantalla de recorrido */
   html.motion .hero{height:140svh}
-  html.motion .historia{height:440svh}
+  html.motion .historia{height:485svh}
   html.motion .paso{height:126svh}
   html.motion .uniformidad{height:140svh}
   html.motion .detalles{height:132svh}
@@ -2215,7 +2215,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
 .capitulos svg .base{stroke-dasharray:2 6}
 .capitulos svg .trazo{stroke-width:2;filter:drop-shadow(0 0 5px rgba(230,204,133,.5))}
 /* cada capítulo deja su puntada (rombo) sobre el hilo de la izquierda */
-.puntada{position:absolute;left:6px;top:calc(var(--i)*12.5%);z-index:2;
+.puntada{position:absolute;left:6px;top:calc(var(--i)*11.111%);z-index:2;
   width:9px;height:9px;pointer-events:none;background:var(--rojo);
   border:1px solid var(--oro2);transform:translateY(-50%) rotate(45deg)}
 /* velo sobre la foto para que el escudo se lea sin taparla entera */
@@ -2245,26 +2245,82 @@ html.movimiento-forzado{scroll-behavior:smooth}
   opacity:min(1,calc((1 - var(--cosido))*9))}
 .escudo-frente i{position:absolute;right:-4px;top:-5px;width:9px;height:9px;
   background:var(--rojo);border:1px solid var(--oro2);transform:rotate(45deg)}
+/* al llegar por un enlace la escena debe quedar fijada arriba del
+   todo: con margen de scroll la fila de años bajaba bajo el botón
+   flotante de contrataciones */
+#historia{scroll-margin-top:0}
 @media (max-width:900px){
   /* la columna de imágenes pasa a ser franja alta con el escudo,
      bajo la cabecera fija, y el cuerpo se compacta para que el
-     capítulo quepa entero sin solapar intro ni años */
-  .hist-stage{grid-template-rows:30svh 1fr}
-  .escudo-historia{--escudo-w:min(44vw,calc(22svh*.791));
-    --escudo-top:calc(3.4rem + (30svh - 3.4rem - var(--escudo-h))/2)}
-  .hist-cuerpo{padding-top:.7rem;padding-right:2.9rem}
-  .hist-cuerpo h2{font-size:1.65rem;margin:.3rem 0 .45rem}
+     capítulo quepa entero sin solapar intro ni años: el capítulo
+     va centrado en su hueco y si desborda se monta sobre ambos */
+  .hist-stage{grid-template-rows:27svh 1fr}
+  .escudo-historia{--escudo-w:min(42vw,calc(20.5svh*.791));
+    --escudo-top:calc(3.4rem + (27svh - 3.4rem - var(--escudo-h))/2)}
+  .hist-cuerpo{padding-top:.65rem;padding-right:2.75rem;
+    /* hueco inferior para el botón flotante y la barra del sistema */
+    padding-bottom:max(4.55rem,calc(env(safe-area-inset-bottom,0px) + 4.4rem),
+      calc(var(--bottom-padding,0px) + 4.1rem))}
+  .hist-cuerpo h2{font-size:1.6rem;margin:.25rem 0 .4rem}
   .hist-cuerpo h2 .linea{display:inline-block}
   .hist-cuerpo h2 .linea:first-child{margin-right:.26em}
-  .hist-cuerpo .texto{font-size:.82rem;line-height:1.45}
-  .capitulos{margin-top:.2rem;min-height:0}
-  .capitulo .ano{font-size:2rem}
-  .capitulo .ano.palabra{font-size:1.8rem}
-  .capitulo h3{margin:.5rem 0 .45rem}
-  .capitulo p{font-size:.88rem;line-height:1.48}
-  .hist-anos{margin-top:.5rem}
+  .hist-cuerpo .texto{font-size:.8rem;line-height:1.42}
+  /* el año en contorno queda tras el capítulo, no tras los botones */
+  .hist-ano-fondo{font-size:6.5rem;right:.1rem;bottom:6rem;opacity:.35}
+  .capitulos{margin-top:.15rem;min-height:0}
+  html.motion .capitulo{left:2.15rem}
+  .capitulo .ano{font-size:1.95rem}
+  .capitulo .ano.palabra{font-size:1.75rem}
+  .capitulo h3{margin:.45rem 0 .4rem}
+  .capitulo p{font-size:.86rem;line-height:1.45}
+  .capitulo .certamenes{font-size:.7rem;line-height:1.65}
+  .capitulo .hist-cierre{font-size:.88rem;line-height:1.45;padding-top:.7rem}
+  /* el capítulo de la Múlica lleva dos párrafos y título en dos
+     líneas: se compacta para no rozar intro ni botones */
+  .capitulo.extenso p:not(.ano){font-size:.8rem;line-height:1.37}
+  .capitulo.extenso .ano{font-size:1.6rem}
+  .capitulo.extenso h3{font-size:.72rem;letter-spacing:.22em}
+  .capitulo.extenso p+p{margin-top:.5rem}
+  .hist-anos{margin-top:.45rem}
   .hist-anos button{min-height:38px}
 }
+/* pantallas bajas (previsualización con barras, móviles cortos):
+   la franja de foto y la tipografía bajan un escalón más para que
+   ningún capítulo se monte sobre la intro o los años */
+@media (max-width:900px) and (max-height:780px){
+  .hist-stage{grid-template-rows:22svh 1fr}
+  .escudo-historia{--escudo-w:min(38vw,calc(15svh*.791));
+    --escudo-top:calc(3.4rem + (22svh - 3.4rem - var(--escudo-h))/2)}
+  .hist-cuerpo{padding-top:.5rem;
+    padding-bottom:max(4.3rem,calc(env(safe-area-inset-bottom,0px) + 4.15rem),
+      calc(var(--bottom-padding,0px) + 3.9rem))}
+  .hist-cuerpo h2{font-size:1.45rem;margin:.2rem 0 .3rem}
+  .hist-cuerpo .texto{font-size:.78rem;line-height:1.38}
+  .hist-ano-fondo{font-size:5.5rem;bottom:5rem}
+  .capitulo .ano{font-size:1.75rem}
+  .capitulo .ano.palabra{font-size:1.6rem}
+  .capitulo h3{font-size:.74rem;margin:.38rem 0 .32rem}
+  .capitulo p{font-size:.83rem;line-height:1.4}
+  .capitulo .certamenes{font-size:.68rem;line-height:1.55}
+  .capitulo .hist-cierre{font-size:.84rem;line-height:1.4}
+  .capitulo.extenso p:not(.ano){font-size:.78rem;line-height:1.34}
+  .capitulo.extenso .ano{font-size:1.5rem}
+  .capitulo.extenso h3{font-size:.68rem}
+  .hist-anos button{min-height:36px;padding:.4rem .55rem}
+}
+@media (max-width:900px) and (max-height:640px){
+  .hist-stage{grid-template-rows:19svh 1fr}
+  .escudo-historia{--escudo-w:min(34vw,calc(10.5svh*.791));
+    --escudo-top:calc(3.4rem + (19svh - 3.4rem - var(--escudo-h))/2)}
+  .hist-cuerpo h2{font-size:1.32rem}
+  .hist-cuerpo .texto{font-size:.76rem;line-height:1.34}
+  .capitulo .ano{font-size:1.6rem}
+  .capitulo .ano.palabra{font-size:1.45rem}
+  .capitulo p{font-size:.8rem;line-height:1.36}
+  .capitulo.extenso p:not(.ano){font-size:.76rem;line-height:1.32}
+  .capitulo.extenso .ano{font-size:1.4rem}
+}
+
 /* ============================================================
    Marchas destacadas · galería 3D (coverflow)
    Sustituye la sala con scroll lateral: ya no hay raíl que se
@@ -2448,6 +2504,7 @@ html.js .sala-pie{margin-top:.15rem}
       <img data-cap-img src="img/abce8fab74776141.webp" sizes="(max-width:900px) 100vw, 75svh" alt="La formación con tricornio siguiendo al paso por una calle estrecha al atardecer" loading="lazy" decoding="async">
       <img data-cap-img src="img/43e388f41370488d.webp" sizes="(max-width:900px) 100vw, 75svh" alt="Tríptico nocturno de un ensayo: cornetas en formación, detalle de un tambor con la inscripción Expiración y la percusión joven" loading="lazy" decoding="async">
       <img data-cap-img src="img/uniforme-gala-1280-v2.webp" sizes="(max-width:900px) 150vw, 115vw" alt="La formación de espaldas, con tricornio y uniforme de gala, siguiendo al paso de la Expiración por una calle de Bailén" loading="lazy" decoding="async">
+      <img data-cap-img src="img/historia-mulica-1048.webp" srcset="img/historia-mulica-640.webp 640w, img/historia-mulica-1048.webp 1048w" sizes="(max-width:900px) 100vw, 75svh" alt="El paso de Jesús a su Entrada en Jerusalén, «La Múlica», de noche durante su procesión extraordinaria de 2022" loading="lazy" decoding="async">
       <img data-cap-img src="img/637278394f91d487.webp" sizes="(max-width:900px) 100vw, 75svh" alt="Retablo cerámico del Santísimo Cristo de la Expiración junto a un farol encendido" loading="lazy" decoding="async">
       <img data-cap-img src="img/8472484e05f6f104.webp" sizes="(max-width:900px) 100vw, 75svh" alt="La calle llena tras el paso del Santísimo Cristo de la Expiración el Viernes Santo en Bailén" loading="lazy" decoding="async">
       <img data-cap-img src="img/20f2a70b357bc07c.webp" sizes="(max-width:900px) 100vw, 75svh" alt="Detalle en penumbra de un puño negro con el bordado EXP en oro y vivos burdeos y dorados, entre humo de incienso" loading="lazy" decoding="async">
@@ -2460,7 +2517,7 @@ html.js .sala-pie{margin-top:.15rem}
       </div>
     </figure>
     <div class="hist-cuerpo">
-      <p class="hist-ano-fondo contorno" aria-hidden="true"><span>2014</span><span>2016</span><span>2017</span><span>2019</span><span>2020</span><span>2022</span><span>Casa</span><span>Ruta</span><span>2027</span></p>
+      <p class="hist-ano-fondo contorno" aria-hidden="true"><span>2014</span><span>2016</span><span>2017</span><span>2019</span><span>2020</span><span>2022</span><span>2022</span><span>Casa</span><span>Ruta</span><span>2027</span></p>
       <p class="rotulo reveal"><span class="cap">01</span>Nuestra historia</p>
       <h2 class="reveal"><span class="linea"><span>Nace para</span></span><span class="linea" style="--d:.12s"><span><em>quedarse</em></span></span></h2>
       <p class="texto reveal">La Agrupación Musical Santísimo Cristo de la Expiración de Bailén es una formación
@@ -2481,6 +2538,7 @@ html.js .sala-pie{margin-top:.15rem}
         <span class="puntada" style="--i:6" aria-hidden="true"></span>
         <span class="puntada" style="--i:7" aria-hidden="true"></span>
         <span class="puntada" style="--i:8" aria-hidden="true"></span>
+        <span class="puntada" style="--i:9" aria-hidden="true"></span>
         <article class="capitulo activo">
           <p class="ano">20<i>14</i></p>
           <h3>Una nueva creación</h3>
@@ -2523,12 +2581,22 @@ html.js .sala-pie{margin-top:.15rem}
           de Jaén, el que viste actualmente, basado en el uniforme de gala de la Guardia Civil,
           con tricornio.</p>
         </article>
+        <article class="capitulo extenso">
+          <p class="ano">20<i>22</i></p>
+          <h3>Jesús a su Entrada en Jerusalén, «La Múlica»</h3>
+          <p>El 19 de noviembre de 2022, la Venerable Cofradía de los Siervos de Jesús a su
+          Entrada en Jerusalén y Nuestra Señora de la Piedad celebró su 75 aniversario
+          fundacional con una procesión extraordinaria.</p>
+          <p>Tras el segundo día del Triduo de Cristo Rey en la parroquia de Nuestra Señora
+          de la Encarnación, Jesús a su Entrada en Jerusalén, «La Múlica», recorrió Bailén
+          a los sones de la agrupación, visitando las casas de hermandad y las capillas de
+          las cofradías de Pasión.</p>
+        </article>
         <article class="capitulo">
           <p class="ano palabra">La casa</p>
           <h3>La ermita</h3>
-          <p>La ermita es el corazón de la agrupación: conciertos a su puerta, la escolta al Cristo
-          de la Expiración y, cada Jueves Santo desde por la mañana, el cortejo que acompaña a la
-          extraordinaria de la Múlica.</p>
+          <p>La ermita es el corazón de la agrupación: conciertos a su puerta y la escolta
+          al Cristo de la Expiración.</p>
         </article>
         <article class="capitulo">
           <p class="ano palabra">Caminos</p>
@@ -2549,16 +2617,17 @@ html.js .sala-pie{margin-top:.15rem}
           <strong>Gabriel Escabias</strong>.</p>
         </article>
       </div>
-      <div class="hist-anos" role="group" aria-label="Saltar a un año de la historia">
+      <div class="hist-anos" role="group" aria-label="Saltar a un capítulo de la historia">
         <button type="button" data-cap="0" class="activo">2014</button>
         <button type="button" data-cap="1">2016</button>
         <button type="button" data-cap="2">2017</button>
         <button type="button" data-cap="3">2019</button>
         <button type="button" data-cap="4">2020</button>
         <button type="button" data-cap="5">2022</button>
-        <button type="button" data-cap="6">Ermita</button>
-        <button type="button" data-cap="7">Caminos</button>
-        <button type="button" data-cap="8">2027</button>
+        <button type="button" data-cap="6">«La Múlica»</button>
+        <button type="button" data-cap="7">Ermita</button>
+        <button type="button" data-cap="8">Caminos</button>
+        <button type="button" data-cap="9">2027</button>
       </div>
     </div>
   </div>
