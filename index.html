@@ -2707,11 +2707,16 @@ html.js .sala-pie{margin-top:.15rem}
           a los sones de la agrupación, visitando las casas de hermandad y las capillas de
           las cofradías de Pasión.</p>
         </article>
-        <article class="capitulo">
+        <article class="capitulo extenso">
           <p class="ano palabra">La casa</p>
           <h3>La ermita</h3>
-          <p>La ermita es el corazón de la agrupación: conciertos a su puerta y la escolta
-          al Cristo de la Expiración.</p>
+          <p>Lugar de encuentro para la vida del cofrade de la Santísima Vera Cruz. Entre
+          sus muros de piedra, y bajo el cielo de un Bailén que se rinde a sus pies,
+          descansan las veneradas imágenes de nuestros amados titulares: el Santísimo
+          Cristo de la Expiración, Jesús de Medinaceli, Jesús del Consuelo orando en el
+          Huerto y María Santísima de los Siete Cuchillos.</p>
+          <p>Cada año descontamos los días que quedan para llegar a nuestra querida calle
+          «del Cristo» y renovar nuestra pasión por ellos.</p>
         </article>
         <article class="capitulo">
           <p class="ano palabra">Caminos</p>
@@ -5179,7 +5184,7 @@ html.js .sala-pie{margin-top:.15rem}
   var aplicadores={
     historia:function(p){
       var pos=p*(capitulos.length-1), activa=Math.round(pos);
-      escenaHist.classList.toggle("cap-extenso",pos>5.25&&pos<6.75);
+      escenaHist.classList.toggle("cap-extenso",pos>5.25&&pos<7.75);
       capitulos.forEach(function(cap,i){
         var d=pos-i, op=clamp(1-Math.abs(d)*1.7);
         cap.style.opacity=op;
