@@ -2275,7 +2275,7 @@ html.movimiento-forzado{scroll-behavior:smooth}
   .capitulo p{font-size:.86rem;line-height:1.45}
   .capitulo .certamenes{font-size:.7rem;line-height:1.65}
   .capitulo .hist-cierre{font-size:.88rem;line-height:1.45;padding-top:.7rem}
-  /* el capítulo de la Múlica lleva dos párrafos y título en dos
+  /* el capítulo de la Mulica lleva dos párrafos y título en dos
      líneas: se compacta para no rozar intro ni botones */
   .capitulo.extenso p:not(.ano){font-size:.8rem;line-height:1.37}
   .capitulo.extenso .ano{font-size:1.6rem}
@@ -2398,6 +2398,121 @@ html.js .sala-pie{margin-top:.15rem}
     filter:var(--filtro-sala,none)!important}
   html:not(.movimiento-forzado) .sala .sala-pieza .marco{animation:none!important}
 }
+/* ============================================================
+   Historia · capítulo extenso (la Mulica) en móvil
+   Es el único capítulo con dos párrafos y título en dos líneas:
+   centrado en su hueco desbordaba sobre la intro y sobre los
+   años. Al acercarse a él (clase .cap-extenso que pone el motor
+   de scroll) la escena le cede sitio: la franja de foto se
+   acorta, la intro se repliega y el titular baja un escalón,
+   con transición para que el cambio acompañe al crossfade.
+   Además los años pasan a rejilla fija de 5×2: antes envolvían
+   a una tercera fila en pantallas estrechas y robaban el hueco.
+   ============================================================ */
+@media (max-width:900px){
+  .hist-stage{transition:grid-template-rows .55s var(--ease)}
+  .escudo-caja{transition:width .55s var(--ease),top .55s var(--ease)}
+  .hist-cuerpo .texto{max-height:6rem;overflow:hidden;
+    transition:opacity .45s var(--ease),transform .45s var(--ease),
+      max-height .55s var(--ease)}
+  .hist-anos{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem}
+  .hist-anos button{padding:.45rem .15rem;white-space:nowrap;
+    font-size:.58rem;letter-spacing:.06em}
+  html.motion .historia.cap-extenso .hist-stage{grid-template-rows:20svh 1fr}
+  html.motion .historia.cap-extenso .escudo-historia{
+    --escudo-w:min(36vw,calc(13.5svh*.791));
+    --escudo-top:calc(3.4rem + (20svh - 3.4rem - var(--escudo-h))/2)}
+  html.motion .historia.cap-extenso .hist-cuerpo .texto{
+    max-height:0;opacity:0;transform:translateY(-8px)}
+  html.motion .historia.cap-extenso .hist-cuerpo h2{font-size:1.4rem}
+  .capitulo.extenso{padding-block:.3rem}
+  .capitulo.extenso p:not(.ano){font-size:.79rem;line-height:1.38}
+}
+@media (max-width:900px) and (max-height:780px){
+  html.motion .historia.cap-extenso .hist-stage{grid-template-rows:17svh 1fr}
+  html.motion .historia.cap-extenso .escudo-historia{
+    --escudo-w:min(32vw,calc(10.5svh*.791));
+    --escudo-top:calc(3.4rem + (17svh - 3.4rem - var(--escudo-h))/2)}
+  html.motion .historia.cap-extenso .hist-cuerpo h2{font-size:1.28rem}
+  .capitulo.extenso p:not(.ano){font-size:.76rem;line-height:1.34}
+  .capitulo.extenso .ano{font-size:1.42rem}
+  .capitulo.extenso h3{font-size:.66rem;letter-spacing:.18em;margin:.35rem 0 .3rem}
+}
+@media (max-width:900px) and (max-height:640px){
+  html.motion .historia.cap-extenso .hist-stage{grid-template-rows:15svh 1fr}
+  html.motion .historia.cap-extenso .escudo-historia{
+    --escudo-w:min(28vw,calc(8.5svh*.791));
+    --escudo-top:calc(3.4rem + (15svh - 3.4rem - var(--escudo-h))/2)}
+  .capitulo.extenso p:not(.ano){font-size:.74rem;line-height:1.32}
+  .capitulo.extenso .ano{font-size:1.3rem}
+}
+
+/* ============================================================
+   Móvil: el índice lateral deja de tapar la información.
+   Se reserva un canal fijo a la derecha para el raíl de
+   números (01–08) y todo el contenido de texto vive a su
+   izquierda: nada queda bajo el índice ni recortado por el
+   borde. En el repertorio el buscador ocupa todo el ancho
+   (el contador sube a la línea del rótulo), los chips caben
+   sin cortarse y cada autor va completo bajo su título.
+   ============================================================ */
+@media (max-width:1100px){
+  html,body{overflow-x:clip;max-width:100%}
+  #puntos{width:34px}
+  #puntos a{min-width:34px;width:34px}
+  /* canal del índice: los contenedores de texto se apartan */
+  .ancho{padding-right:calc(clamp(1.2rem,6vw,5rem) + 2.6rem)}
+  .agenda-grid,.gal-grid{padding-right:calc(clamp(1.2rem,6vw,5rem) + 2.6rem)}
+  .uni-nota{padding-right:calc(clamp(1.2rem,6vw,5rem) + 2.6rem)}
+  footer{padding-right:calc(clamp(1.2rem,6vw,5rem) + 2.6rem)}
+  .hist-cuerpo{padding-right:calc(clamp(1.4rem,5vw,4.5rem) + 2.6rem)}
+}
+@media (max-width:900px){
+  .ancho{padding-left:1.15rem;padding-right:calc(1.15rem + 2.6rem)}
+  .agenda-grid,.gal-grid{padding-left:1.15rem;
+    padding-right:calc(1.15rem + 2.6rem)}
+  .uni-nota{padding-left:1.15rem;padding-right:calc(1.15rem + 2.6rem)}
+  footer{padding-left:1.15rem;padding-right:calc(1.15rem + 2.6rem)}
+  .hist-cuerpo{padding-right:calc(1.3rem + 2.6rem)}
+
+  /* buscador: barra pegajosa dentro del canal, sin desbordar */
+  .buscador-barra{margin:0 -1.15rem;padding:.8rem 1.15rem .85rem}
+  .buscador .fila{display:block}
+  .buscador label{font-size:.58rem;letter-spacing:.18em;
+    padding-right:6.2rem}
+  .buscador .campo{width:100%}
+  .buscador input{width:100%;font-size:1.18rem}
+  /* contador en la línea del rótulo, a la derecha y entero */
+  .cuenta{position:absolute;top:.82rem;right:1.15rem;margin:0;
+    padding:0;font-size:.62rem;letter-spacing:.14em;white-space:nowrap}
+  .cuenta b{font-size:.92rem}
+  /* chips: tres columnas que encogen, texto que parte sin cortarse */
+  .filtros{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+  .filtros button{min-width:0;min-height:44px;padding:.4rem .25rem;
+    font-size:.53rem;letter-spacing:.05em;line-height:1.35;
+    overflow-wrap:break-word}
+  .filtros button.chip-propia{gap:.45em}
+
+  /* lista: número a la izquierda, título y autor apilados a
+     su derecha; el autor nunca queda bajo el índice */
+  .lista li{display:grid;grid-template-columns:2.9rem minmax(0,1fr);
+    column-gap:.7rem;row-gap:.12rem;align-items:baseline;
+    padding:.68rem .35rem .68rem 0}
+  .lista li:hover{padding-left:0}
+  html.motion .lista li.focus-item{transform:none}
+  .lista .num{grid-row:1/3;min-width:0}
+  .lista .tit{min-width:0;overflow-wrap:break-word}
+  .lista .comp{grid-column:2;margin:0;max-width:none;
+    text-align:left;font-size:.85rem;line-height:1.35;
+    overflow-wrap:break-word}
+  .leyenda-propia{row-gap:.3rem}
+  .leyenda-cuenta{margin-left:0}
+}
+@media (max-width:380px){
+  .buscador label{letter-spacing:.12em;padding-right:5.6rem}
+  .cuenta{letter-spacing:.08em}
+  .lista li{grid-template-columns:2.65rem minmax(0,1fr);column-gap:.55rem}
+}
 </style>
 </head>
 <body class="en-portada">
@@ -2504,7 +2619,7 @@ html.js .sala-pie{margin-top:.15rem}
       <img data-cap-img src="img/abce8fab74776141.webp" sizes="(max-width:900px) 100vw, 75svh" alt="La formación con tricornio siguiendo al paso por una calle estrecha al atardecer" loading="lazy" decoding="async">
       <img data-cap-img src="img/43e388f41370488d.webp" sizes="(max-width:900px) 100vw, 75svh" alt="Tríptico nocturno de un ensayo: cornetas en formación, detalle de un tambor con la inscripción Expiración y la percusión joven" loading="lazy" decoding="async">
       <img data-cap-img src="img/uniforme-gala-1280-v2.webp" sizes="(max-width:900px) 150vw, 115vw" alt="La formación de espaldas, con tricornio y uniforme de gala, siguiendo al paso de la Expiración por una calle de Bailén" loading="lazy" decoding="async">
-      <img data-cap-img src="img/historia-mulica-1048.webp" srcset="img/historia-mulica-640.webp 640w, img/historia-mulica-1048.webp 1048w" sizes="(max-width:900px) 100vw, 75svh" alt="El paso de Jesús a su Entrada en Jerusalén, «La Múlica», de noche durante su procesión extraordinaria de 2022" loading="lazy" decoding="async">
+      <img data-cap-img src="img/historia-mulica-1048.webp" srcset="img/historia-mulica-640.webp 640w, img/historia-mulica-1048.webp 1048w" sizes="(max-width:900px) 100vw, 75svh" alt="El paso de Jesús a su Entrada en Jerusalén, «La Mulica», de noche durante su procesión extraordinaria de 2022" loading="lazy" decoding="async">
       <img data-cap-img src="img/637278394f91d487.webp" sizes="(max-width:900px) 100vw, 75svh" alt="Retablo cerámico del Santísimo Cristo de la Expiración junto a un farol encendido" loading="lazy" decoding="async">
       <img data-cap-img src="img/8472484e05f6f104.webp" sizes="(max-width:900px) 100vw, 75svh" alt="La calle llena tras el paso del Santísimo Cristo de la Expiración el Viernes Santo en Bailén" loading="lazy" decoding="async">
       <img data-cap-img src="img/20f2a70b357bc07c.webp" sizes="(max-width:900px) 100vw, 75svh" alt="Detalle en penumbra de un puño negro con el bordado EXP en oro y vivos burdeos y dorados, entre humo de incienso" loading="lazy" decoding="async">
@@ -2583,12 +2698,12 @@ html.js .sala-pie{margin-top:.15rem}
         </article>
         <article class="capitulo extenso">
           <p class="ano">20<i>22</i></p>
-          <h3>Jesús a su Entrada en Jerusalén, «La Múlica»</h3>
+          <h3>Jesús a su Entrada en Jerusalén, «La Mulica»</h3>
           <p>El 19 de noviembre de 2022, la Venerable Cofradía de los Siervos de Jesús a su
           Entrada en Jerusalén y Nuestra Señora de la Piedad celebró su 75 aniversario
           fundacional con una procesión extraordinaria.</p>
           <p>Tras el segundo día del Triduo de Cristo Rey en la parroquia de Nuestra Señora
-          de la Encarnación, Jesús a su Entrada en Jerusalén, «La Múlica», recorrió Bailén
+          de la Encarnación, Jesús a su Entrada en Jerusalén, «La Mulica», recorrió Bailén
           a los sones de la agrupación, visitando las casas de hermandad y las capillas de
           las cofradías de Pasión.</p>
         </article>
@@ -2624,7 +2739,7 @@ html.js .sala-pie{margin-top:.15rem}
         <button type="button" data-cap="3">2019</button>
         <button type="button" data-cap="4">2020</button>
         <button type="button" data-cap="5">2022</button>
-        <button type="button" data-cap="6">«La Múlica»</button>
+        <button type="button" data-cap="6">«La Mulica»</button>
         <button type="button" data-cap="7">Ermita</button>
         <button type="button" data-cap="8">Caminos</button>
         <button type="button" data-cap="9">2027</button>
@@ -3484,13 +3599,13 @@ html.js .sala-pie{margin-top:.15rem}
           <span class="ig-ver">VER PUBLICACIÓN<span aria-hidden="true">↗</span></span>
         </span>
       </a>
-      <a class="ig-tarjeta" href="https://www.instagram.com/reel/DgnQGlftcAI/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel sobre la Múlica de Bailén, del 6 de diciembre de 2026 (se abre en una pestaña nueva)">
-        <img src="img/instagram-b48ceb0ed308badb.webp" sizes="(max-width:900px) 92vw, 380px" width="560" height="700" alt="El paso de la Múlica de noche, en el reel sobre su salida extraordinaria de 2022" loading="lazy" decoding="async">
+      <a class="ig-tarjeta" href="https://www.instagram.com/reel/DgnQGlftcAI/" target="_blank" rel="noopener" aria-label="Ver en Instagram el reel sobre la Mulica de Bailén, del 6 de diciembre de 2026 (se abre en una pestaña nueva)">
+        <img src="img/instagram-b48ceb0ed308badb.webp" sizes="(max-width:900px) 92vw, 380px" width="560" height="700" alt="El paso de la Mulica de noche, en el reel sobre su salida extraordinaria de 2022" loading="lazy" decoding="async">
         <span class="ig-velo" aria-hidden="true"></span>
         <span class="ig-top"><span class="ig-fecha"><time datetime="2026-12-06">06 · DIC · 2026</time></span><span class="ig-reel"><i aria-hidden="true"></i>REEL</span></span>
         <span class="ig-pie">
           <span class="ig-cuenta">@amexpiracionbailen</span>
-          <span class="ig-texto">La Múlica de Bailén llevo en el año 2022 agrupación musical por la salida extraordinaria…</span>
+          <span class="ig-texto">La Mulica de Bailén llevo en el año 2022 agrupación musical por la salida extraordinaria…</span>
           <span class="ig-ver">VER PUBLICACIÓN<span aria-hidden="true">↗</span></span>
         </span>
       </a>
@@ -5064,6 +5179,7 @@ html.js .sala-pie{margin-top:.15rem}
   var aplicadores={
     historia:function(p){
       var pos=p*(capitulos.length-1), activa=Math.round(pos);
+      escenaHist.classList.toggle("cap-extenso",pos>5.25&&pos<6.75);
       capitulos.forEach(function(cap,i){
         var d=pos-i, op=clamp(1-Math.abs(d)*1.7);
         cap.style.opacity=op;
