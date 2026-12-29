@@ -2513,6 +2513,39 @@ html.js .sala-pie{margin-top:.15rem}
   .cuenta{letter-spacing:.08em}
   .lista li{grid-template-columns:2.65rem minmax(0,1fr);column-gap:.55rem}
 }
+/* ============================================================
+   Raíl derecho móvil: la leyenda no se queda abierta.
+   En táctil el :hover se queda pegado al número tocado y la
+   leyenda seguía abierta junto a un número que ya no era el
+   activo, tapando el texto. Ahora en el raíl compacto el
+   hover no abre nada: la leyenda solo aparece, junto a su
+   número activo correcto, cuando la sección cambia (clase
+   .leyenda puesta por JS) y se cierra sola a los 1,8 s.
+   Con ratón fino sí se abre al pasar por encima, y con
+   teclado al recibir el foco visible.
+   ============================================================ */
+@media (max-width:1100px){
+  #puntos span{opacity:0;visibility:hidden;
+    transform:translate(6px,-50%);
+    transition:opacity .3s,transform .35s var(--ease-salida),
+      visibility 0s .35s;
+    background:rgba(14,12,10,.94);
+    border:1px solid rgba(201,162,75,.35);
+    font-size:.54rem;letter-spacing:.22em}
+  #puntos a:hover span{opacity:0;visibility:hidden;
+    transform:translate(6px,-50%)}
+  #puntos.leyenda a.activo span,
+  #puntos a:focus-visible span{opacity:1;visibility:visible;
+    transform:translate(0,-50%);
+    transition:opacity .3s,transform .35s var(--ease-salida),
+      visibility 0s}
+}
+@media (max-width:1100px) and (hover:hover) and (pointer:fine){
+  #puntos a:hover span{opacity:1;visibility:visible;
+    transform:translate(0,-50%);
+    transition:opacity .3s,transform .35s var(--ease-salida),
+      visibility 0s}
+}
 </style>
 </head>
 <body class="en-portada">
@@ -5090,13 +5123,47 @@ html.js .sala-pie{margin-top:.15rem}
   var etiqueta=document.getElementById("etiqueta");
   var enlacesNav=Array.prototype.slice.call(document.querySelectorAll("nav ul a"));
   var puntos=Array.prototype.slice.call(document.querySelectorAll("#puntos a"));
+  /* leyenda del raíl derecho móvil: solo junto al número activo
+     correcto, al cambiar de sección, y se cierra sola. Sin esto
+     el :hover táctil dejaba abierta la leyenda del número tocado
+     aunque el activo ya fuera otro. */
+  var puntosNav=document.getElementById("puntos"), activaId=null,
+      leyendaEspera=null, leyendaCierre=null;
+  function cierraLeyenda(){
+    if(puntosNav) puntosNav.classList.remove("leyenda");
+  }
+  function programaLeyenda(id){
+    if(!puntosNav) return;
+    cierraLeyenda();
+    clearTimeout(leyendaEspera); clearTimeout(leyendaCierre);
+    /* solo raíl compacto móvil, fuera de portada y con número */
+    if(window.innerWidth>1100 ||
+       document.body.classList.contains("en-portada") ||
+       !puntos.some(function(a){ return a.getAttribute("href")==="#"+id; }))
+      return;
+    /* espera a que el activo se asiente: al saltar por el índice
+       no parpadean las leyendas de las secciones de paso */
+    leyendaEspera=setTimeout(function(){
+      if(document.body.classList.contains("en-portada") ||
+         document.body.classList.contains("menu-abierto") ||
+         document.body.classList.contains("visor-abierto")) return;
+      puntosNav.classList.add("leyenda");
+      leyendaCierre=setTimeout(cierraLeyenda,1800);
+    },280);
+  }
   function marcaActiva(id){
+    var cambio=id!==activaId; activaId=id;
     enlacesNav.concat(puntos).forEach(function(a){
       var on=a.getAttribute("href")==="#"+id;
       a.classList.toggle("activo",on);
       if(on) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current");
     });
+    if(cambio) programaLeyenda(id);
   }
+  /* al tocar un número no queda enfocado: nada de leyenda pegada */
+  puntos.forEach(function(a){
+    a.addEventListener("click",function(){ a.blur(); });
+  });
   if("IntersectionObserver" in window){
     var io2=new IntersectionObserver(function(es){
       es.forEach(function(e){
