@@ -3,8 +3,11 @@
 // La clave de Glissandoo vive SOLO en el servidor, en la variable de
 // entorno GLISSANDOO_API_KEY. Nunca va en la página.
 // Devuelve actuaciones, composiciones y las 3 publicaciones de
-// Instagram más recientes. Instagram se sirve desde instagram.json
-// (junto a este archivo), refrescado en el servidor; sin claves en la web.
+// Instagram más recientes. Instagram se lee del datos.json público
+// del repositorio (actualizado por la vigilancia cada 6 horas), así
+// una publicación nueva entra en producción sin redesplegar en OVH;
+// si esa lectura falla o viene más antigua, se sirve instagram.json
+// (junto a este archivo) como respaldo. Sin claves en la web.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
@@ -92,6 +95,42 @@ $semilla = __DIR__ . '/instagram.json';
 if (is_readable($semilla)) {
     $leido = json_decode(file_get_contents($semilla), true);
     if (is_array($leido)) $instagram = array_slice($leido, 0, 3);
+}
+// Instagram al día desde el repositorio: la vigilancia solo tiene que
+// confirmar el cambio en GitHub; producción lo recoge en cada carga y
+// ya no hace falta relanzar el despliegue de OVH (ni su código por
+// correo) por cada publicación nueva.
+$base_repo = 'https://joseantonio1996.github.io/amexpiracion-bailen/';
+$ch = curl_init($base_repo . 'datos.json');
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 4,
+    CURLOPT_HTTPHEADER => ['Accept: application/json'],
+]);
+$res_repo = curl_exec($ch);
+$code_repo = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+curl_close($ch);
+if ($code_repo === 200 && $res_repo) {
+    $datos_repo = json_decode($res_repo, true);
+    $ig_repo = $datos_repo['instagram'] ?? null;
+    if (is_array($ig_repo) && count($ig_repo) >= 3) {
+        $ig_repo = array_slice($ig_repo, 0, 3);
+        $valido = true;
+        foreach ($ig_repo as $i => $pub) {
+            $url = $pub['url'] ?? '';
+            $img = $pub['imagen'] ?? '';
+            if (!preg_match('#^https://(www\.)?instagram\.com/#i', $url)
+                || !preg_match('#^(img|assets)/[^\s"\']+$#', $img)
+                || empty($pub['fecha'])) { $valido = false; break; }
+            $ig_repo[$i]['imagen'] = $base_repo . $img;
+        }
+        // Solo sustituye al respaldo si no viene más antiguo.
+        $fecha_repo = $ig_repo[0]['fecha'] ?? '';
+        $fecha_local = $instagram[0]['fecha'] ?? '';
+        if ($valido && strcmp((string) $fecha_repo, (string) $fecha_local) >= 0) {
+            $instagram = $ig_repo;
+        }
+    }
 }
 echo json_encode([
     'actualizado' => $ahora->format('Y-m-d\TH:i:s\Z'),
