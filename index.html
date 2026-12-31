@@ -3704,7 +3704,7 @@ html.js .sala-pie{margin-top:.15rem}
 <footer>
   <p class="firma">EXPIRACI<span>Ó</span>N</p>
   <p>Agrupación Musical Santísimo Cristo de la Expiración · Bailén (Jaén) · Creada en 2014<br>Fotografía · Sergio Anula · Antonio Piñero · J. Antonio Martínez · Manu Esteban<br>Web realizada por José Antonio Martínez Serrano</p>
-  <p><a href="https://www.instagram.com/amexpiracionbailen" target="_blank" rel="noopener">Instagram</a>·<a href="https://www.facebook.com/expiracionbailen" target="_blank" rel="noopener">Facebook</a>·<a href="https://x.com/AMExpiracionB" target="_blank" rel="noopener">X</a>·<a href="mailto:contrataciones@amexpiracion.es?subject=Contrataci%C3%B3n">contrataciones@amexpiracion.es</a>·<a href="mailto:info@amexpiracion.es">info@amexpiracion.es</a>·<a href="#inicio">Volver arriba ↑</a></p>
+  <p><a href="https://www.instagram.com/amexpiracionbailen" target="_blank" rel="noopener">Instagram</a>·<a href="https://www.facebook.com/expiracionbailen" target="_blank" rel="noopener">Facebook</a>·<a href="https://x.com/AMExpiracionB" target="_blank" rel="noopener">X</a>·<a href="mailto:contrataciones@amexpiracion.es?subject=Contrataci%C3%B3n">contrataciones@amexpiracion.es</a>·<a href="mailto:info@amexpiracion.es">info@amexpiracion.es</a>·<a href="#inicio">Volver arriba ↑</a>·<a href="#" data-legal="aviso">Aviso legal</a>·<a href="#" data-legal="privacidad">Privacidad</a></p>
 </footer>
 <div id="flotante" hidden>
   <a class="btn oro contratar-flotante" href="#contratar">CONTRATACIONES<span class="flecha-btn" aria-hidden="true">→</span></a>
@@ -5615,5 +5615,12 @@ html.js .sala-pie{margin-top:.15rem}
   }
 })();
 </script>
+
+<dialog id="legal-dialog" style="max-width:min(680px,92vw);max-height:86vh;overflow:auto;background:#171310;color:#f3ead9;border:1px solid #8a6d3b;border-radius:12px;padding:2rem;line-height:1.6">
+<button type="button" onclick="this.closest('dialog').close()" aria-label="Cerrar" style="float:right;background:none;border:0;color:inherit;font-size:1.4rem;cursor:pointer">×</button>
+<div id="legal-aviso"><h2>Aviso legal</h2><p>Titular: ASOC AGRUPACIÓN MUSICAL SANTÍSIMO CRISTO DE LA EXPIRACIÓN DE BAILÉN, CIF G22908453, domicilio en calle Nuestra Señora de Zocueca 1, 23710 Bailén (Jaén). Contacto: <a href="mailto:info@amexpiracion.es" style="color:#d8b36a">info@amexpiracion.es</a>.</p><p>Esta web tiene carácter informativo sobre la agrupación. Los contenidos, textos e imágenes pertenecen a sus respectivos autores y no pueden reutilizarse sin autorización.</p></div>
+<div id="legal-privacidad" hidden><h2>Privacidad</h2><p>Responsable: ASOC AGRUPACIÓN MUSICAL SANTÍSIMO CRISTO DE LA EXPIRACIÓN DE BAILÉN, CIF G22908453, calle Nuestra Señora de Zocueca 1, 23710 Bailén (Jaén), info@amexpiracion.es.</p><p>Esta web no tiene formularios, cookies ni analítica. Solo se tratan los datos que envíes voluntariamente por correo electrónico, para atender tu consulta o contratación. El alojamiento puede generar registros técnicos y las fuentes se cargan desde Google Fonts.</p><p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a info@amexpiracion.es.</p></div>
+</dialog>
+<script>document.querySelectorAll('[data-legal]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById('legal-dialog');document.getElementById('legal-aviso').hidden=a.dataset.legal!=='aviso';document.getElementById('legal-privacidad').hidden=a.dataset.legal!=='privacidad';d.showModal();});});</script>
 </body>
 </html>
